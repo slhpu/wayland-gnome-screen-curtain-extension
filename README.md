@@ -177,7 +177,19 @@ sudo apt update && sudo apt install git
 git clone https://github.com/slhpu/wayland-gnome-screen-curtain-extension.git ~/.local/share/gnome-shell/extensions/screen-curtain@accessibility.local
 ```
 
-The schema file should already be present in the schemas folder, you can check by looking for gschemas.compiled in the schemas folder, if it is not in the schemas folder or the extension erros then delete the file and compile the schema.
+The schemas file should already be compiled in the schemas folder, you can check for it by looking for gschemas.compiled in the schemas folder, run the following command
+
+```
+ls ~/.local/share/gnome-shell/extensions/screen-curtain@accessibility.local/schemas/
+```
+
+You should see the following output:
+
+```
+gschemas.compiled  org.gnome.shell.extensions.screen-curtain.gschema.xml
+```
+
+if `gschemas.compiled` is not their, compile the schema.
 
 ```
 glib-compile-schemas ~/.local/share/gnome-shell/extensions/screen-curtain@accessibility.local/schemas/
