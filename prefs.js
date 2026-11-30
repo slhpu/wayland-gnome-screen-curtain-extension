@@ -5,211 +5,20 @@ import Gdk from 'gi://Gdk';
 import GObject from 'gi://GObject';
 import { ExtensionPreferences, gettext as _ } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 
-const genParam = (type, name, ...dflt) => GObject.ParamSpec[type](name, name, name, GObject.ParamFlags.READWRITE, ...dflt);
+// Helper to build a GObject ParamSpec with consistent flags
+const genParam = (type, name, ...dflt) =>
+    GObject.ParamSpec[type](name, name, name, GObject.ParamFlags.READWRITE, ...dflt);
 
-export default class ScreenCurtainPreferences extends ExtensionPreferences {
-    fillPreferencesWindow(window) {
-        let settings = this.getSettings();
-        let page = new Adw.PreferencesPage();
-
-        // 1. Curtain Toggle Shortcut Group (First)
-        const deleteShortcutButton = new Gtk.Button({
-            icon_name: 'edit-delete-symbolic',
-            valign: Gtk.Align.CENTER,
-            css_classes: ['error'],
-            hexpand: false,
-            vexpand: false,
-            tooltip_text: 'Delete screen curtain toggle shortcut'
-        });
-
-        let groupCurtain = new Adw.PreferencesGroup({
-            title: 'Screen Curtain Toggle Shortcut',
-            header_suffix: deleteShortcutButton
-        });
-
-        const shortcutKeyBoard = new ShortcutSettingWidget(
-            settings,
-            'curtain-shortcut',
-            'Screen Curtain Toggle Keybind',
-            'Press Enter to set or change shortcut'
-        );
-
-        if (!shortcutKeyBoard.isAcceleratorSet()) {
-            deleteShortcutButton.visible = false;
-        }
-
-        deleteShortcutButton.connect('clicked', () => {
-            shortcutKeyBoard.resetAccelerator();
-        });
-
-        settings.connect('changed::curtain-shortcut', () => {
-            if (shortcutKeyBoard.isAcceleratorSet()) {
-                deleteShortcutButton.visible = true;
-            } else {
-                deleteShortcutButton.visible = false;
-            }
-        });
-
-        groupCurtain.add(shortcutKeyBoard);
-        page.add(groupCurtain);
-
-        // 2. Status Announcement Shortcut Group (Second)
-        const deleteStatusButton = new Gtk.Button({
-            icon_name: 'edit-delete-symbolic',
-            valign: Gtk.Align.CENTER,
-            css_classes: ['error'],
-            hexpand: false,
-            vexpand: false,
-            tooltip_text: 'Delete screen curtain status shortcut'
-        });
-
-        let groupStatus = new Adw.PreferencesGroup({
-            title: 'Screen Curtain Status Announcement Shortcut',
-            header_suffix: deleteStatusButton
-        });
-
-        const statusShortcutKeyBoard = new ShortcutSettingWidget(
-            settings,
-            'status-shortcut',
-            'Screen Curtain Status Announcement Keybind',
-            'Press Enter to set or change shortcut'
-        );
-
-        if (!statusShortcutKeyBoard.isAcceleratorSet()) {
-            deleteStatusButton.visible = false;
-        }
-
-        deleteStatusButton.connect('clicked', () => {
-            statusShortcutKeyBoard.resetAccelerator();
-        });
-
-        settings.connect('changed::status-shortcut', () => {
-            if (statusShortcutKeyBoard.isAcceleratorSet()) {
-                deleteStatusButton.visible = true;
-            } else {
-                deleteStatusButton.visible = false;
-            }
-        });
-
-        groupStatus.add(statusShortcutKeyBoard);
-        page.add(groupStatus);
-
-        // 3. Mouse Visibility Shortcut Group (Third)
-        const deleteMouseButton = new Gtk.Button({
-            icon_name: 'edit-delete-symbolic',
-            valign: Gtk.Align.CENTER,
-            css_classes: ['error'],
-            hexpand: false,
-            vexpand: false,
-            tooltip_text: 'Delete mouse visibility shortcut'
-        });
-
-        let groupMouse = new Adw.PreferencesGroup({
-            title: 'Mouse Visibility Shortcut',
-            header_suffix: deleteMouseButton
-        });
-
-        const mouseShortcutKeyBoard = new ShortcutSettingWidget(
-            settings,
-            'mouse-shortcut',
-            'Mouse Visibility Keybind',
-            'Press Enter to set or change shortcut'
-        );
-
-        if (!mouseShortcutKeyBoard.isAcceleratorSet()) {
-            deleteMouseButton.visible = false;
-        }
-
-        deleteMouseButton.connect('clicked', () => {
-            mouseShortcutKeyBoard.resetAccelerator();
-        });
-
-        settings.connect('changed::mouse-shortcut', () => {
-            if (mouseShortcutKeyBoard.isAcceleratorSet()) {
-                deleteMouseButton.visible = true;
-            } else {
-                deleteMouseButton.visible = false;
-            }
-        });
-
-        groupMouse.add(mouseShortcutKeyBoard);
-        page.add(groupMouse);
-
-        // 4. Pointer Inhibition Preference Group 
-        let inhibitionGroup = new Adw.PreferencesGroup({
-            title: 'Pointer Behavior',
-            description: 'Configure mouse cursor hiding and safety behaviour when the curtain is active'
-        });
-
-        let inhibitionRow = new Adw.SwitchRow({
-            title: 'Enable Pointer Inhibition & Custom Cursor',
-            subtitle: 'Hides system cursor and enables custom mouse handling when curtain is active'
-        });
-
-        settings.bind(
-            'pointer-inhibition',
-            inhibitionRow,
-            'active',
-            Gio.SettingsBindFlags.DEFAULT
-        );
-
-        inhibitionGroup.add(inhibitionRow);
-        page.add(inhibitionGroup);
-
-        // 5. Speech Settings Group 
-        let speechGroup = new Adw.PreferencesGroup({
-            title: 'Voice Rate Settings'
-        });
-
-        let rateRow = new Adw.ActionRow({
-            title: 'Voice Rate Adjustment',
-            subtitle: 'Alters the speech rate of the speech dispatcher voice output using up/down arrows or page up/page down'
-        });
-
-        let adjustment = new Gtk.Adjustment({
-            lower: -100,
-            upper: 100,
-            step_increment: 1,
-            page_increment: 5,
-            value: settings.get_int('speech-rate')
-        });
-
-        let scale = new Gtk.Scale({
-            orientation: Gtk.Orientation.HORIZONTAL,
-            adjustment: adjustment,
-            digits: 0,
-            value_pos: Gtk.PositionType.RIGHT,
-            draw_value: true,
-            hexpand: true,
-            valign: Gtk.Align.CENTER
-        });
-        scale.set_size_request(200, -1);
-
-        adjustment.connect('value-changed', (adj) => {
-            settings.set_int('speech-rate', Math.round(adj.get_value()));
-        });
-
-        rateRow.add_suffix(scale);
-        speechGroup.add(rateRow);
-        page.add(speechGroup);
-
-        window.add(page);
+// Custom row for capturing a GTK accelerator. Defined before use so the class exists
+// by the time fillPreferencesWindow() runs.
+const ShortcutSettingWidget = GObject.registerClass({
+    Properties: {
+        shortcut: genParam('string', 'shortcut', '')
+    },
+    Signals: {
+        changed: { param_types: [GObject.TYPE_STRING] }
     }
-}
-
-// Shortcut Setting Widget
-const ShortcutSettingWidget = class extends Adw.ActionRow {
-    static {
-        GObject.registerClass({
-            Properties: {
-                shortcut: genParam('string', 'shortcut', '')
-            },
-            Signals: {
-                changed: { param_types: [GObject.TYPE_STRING] }
-            }
-        }, this);
-    }
-
+}, class ShortcutSettingWidget extends Adw.ActionRow {
     constructor(settings, key, label, sublabel) {
         super({
             title: label,
@@ -217,6 +26,12 @@ const ShortcutSettingWidget = class extends Adw.ActionRow {
             activatable: true
         });
 
+        this._key = key;
+        this._settings = settings;
+        this._description = sublabel;
+        this._editor = null;
+
+        // Shows the current accelerator as keycaps on the right side of the row
         this.shortcutBox = new Gtk.Box({
             orientation: Gtk.Orientation.HORIZONTAL,
             halign: Gtk.Align.CENTER,
@@ -225,74 +40,152 @@ const ShortcutSettingWidget = class extends Adw.ActionRow {
             vexpand: false
         });
 
-        this._key = key;
-        this._settings = settings;
-        this._description = sublabel;
-
         this.shortLabel = new Gtk.ShortcutLabel({
-            disabled_text: 'New accelerator…',
+            disabled_text: _('Not set'),
             valign: Gtk.Align.CENTER,
             hexpand: false,
             vexpand: false
         });
-
         this.shortcutBox.append(this.shortLabel);
 
+        // Enter or a click on the row opens the capture dialog
         this.connect('activated', this._onActivated.bind(this));
+
+        // Keep the label in sync with the 'shortcut' property
         this.bind_property('shortcut', this.shortLabel, 'accelerator', GObject.BindingFlags.DEFAULT);
-        
-        let [savedAccel] = this._settings.get_strv(this._key);
+
+        const [savedAccel] = this._settings.get_strv(this._key);
         this.shortcut = savedAccel || '';
 
         this.add_suffix(this.shortcutBox);
     }
 
+    // True if a non-empty accelerator is stored in GSettings
     isAcceleratorSet() {
-        let [val] = this._settings.get_strv(this._key);
+        const [val] = this._settings.get_strv(this._key);
         return Boolean(val && val.trim() !== '');
     }
 
+    // Clear the shortcut (used by the delete button in the group header)
     resetAccelerator() {
-        this.saveShortcut(); 
+        this.clearShortcut();
     }
 
-    _onActivated(widget) {
+    // Open a small modal dialog that waits for the new key combination
+    _onActivated() {
+        // If the dialog is somehow already open, just bring it forward
+        if (this._editor) {
+            this._editor.present();
+            return;
+        }
+
         const ctl = new Gtk.EventControllerKey();
 
         const content = new Adw.StatusPage({
-            title: 'New accelerator…',
-            description: this._description,
+            title: _('New accelerator…'),
+            description: `${this._description}. ${_('Press Escape to cancel, or Backspace or Delete to clear.')}`,
             icon_name: 'preferences-desktop-keyboard-shortcuts-symbolic'
         });
 
+        // On-screen buttons: a mouse, keyboard and screen reader way to leave or clear that does
+        // NOT depend on the key capture below, so the dialog can never trap the user.
+        const cancelButton = new Gtk.Button({
+            label: _('Cancel'),
+            css_classes: ['pill']
+        });
+        const clearButton = new Gtk.Button({
+            label: _('Clear Shortcut'),
+            css_classes: ['pill', 'destructive-action']
+        });
+        cancelButton.connect('clicked', () => this._closeEditor());
+        clearButton.connect('clicked', () => this.clearShortcut());
+
+        const buttonBox = new Gtk.Box({
+            orientation: Gtk.Orientation.HORIZONTAL,
+            spacing: 12,
+            halign: Gtk.Align.CENTER
+        });
+        buttonBox.append(cancelButton);
+        buttonBox.append(clearButton);
+        content.child = buttonBox;
+        this._editorPage = content;
+
+        // Adw.Window has no titlebar of its own: wrap the content in a ToolbarView with a
+        // HeaderBar so there is a title, a close button and standard window chrome.
+        const toolbar = new Adw.ToolbarView({ content });
+        toolbar.add_top_bar(new Adw.HeaderBar());
+
         this._editor = new Adw.Window({
+            title: _('Set shortcut'),
             modal: true,
-            hide_on_close: true,
-            transient_for: widget.get_root(),
-            width_request: 480,
-            height_request: 320,
-            content
+            transient_for: this.get_root(),
+            default_width: 480,
+            default_height: 320,
+            content: toolbar
         });
 
+        // Forget the reference as soon as the window starts closing. 'close-request' is emitted
+        // synchronously by close()
+        const editor = this._editor;
+        editor.connect('close-request', () => {
+            if (this._editor === editor)
+                this._editor = null;
+            this._editorPage = null;
+            return false;
+        });
+
+        // CAPTURE phase: this controller sees every key BEFORE any child widget (such as the
+        // header bar's close button or the buttons above), so Escape, Backspace and Delete
+        // can never be swallowed
+        ctl.set_propagation_phase(Gtk.PropagationPhase.CAPTURE);
         this._editor.add_controller(ctl);
         ctl.connect('key-pressed', this._onKeyPressed.bind(this));
         this._editor.present();
     }
 
-    _onKeyPressed(_widget, keyval, keycode, state) {
+    // Safely close the dialog if it exists
+    _closeEditor() {
+        const editor = this._editor;
+        if (editor) {
+            // Clear the reference first, then close; close() destroys the window because
+            // hide_on_close is off
+            this._editor = null;
+            this._editorPage = null;
+            editor.close();
+        }
+    }
+
+    // GTK4 key-pressed handler: (controller, keyval, keycode, state)
+    _onKeyPressed(_controller, keyval, keycode, state) {
+        // Keep only the modifiers GTK cares about and ignore Caps Lock
         let mask = state & Gtk.accelerator_get_default_mod_mask();
         mask &= ~Gdk.ModifierType.LOCK_MASK;
 
+        // Plain Escape cancels without changing anything
         if (!mask && keyval === Gdk.KEY_Escape) {
-            this._editor.close();
+            this._closeEditor();
             return Gdk.EVENT_STOP;
         }
 
-        if (keyval === Gdk.KEY_BackSpace) {
-            this.saveShortcut(); 
+        // Unmodified Backspace or Delete clears the shortcut
+        if (mask === 0 && (keyval === Gdk.KEY_BackSpace ||
+                           keyval === Gdk.KEY_Delete ||
+                           keyval === Gdk.KEY_KP_Delete)) {
+            this.clearShortcut();
             return Gdk.EVENT_STOP;
         }
 
+        // Because we capture keys first, let plain Tab / Shift+Tab and Enter / Space through
+        // so a keyboard user can still move to and press the Cancel and Clear buttons.
+        const isNavigationKey = (keyval === Gdk.KEY_Tab || keyval === Gdk.KEY_ISO_Left_Tab) &&
+            (mask === 0 || mask === Gdk.ModifierType.SHIFT_MASK);
+        const isActivateKey = mask === 0 &&
+            (keyval === Gdk.KEY_Return || keyval === Gdk.KEY_KP_Enter || keyval === Gdk.KEY_space);
+        if (isNavigationKey || isActivateKey) {
+            return Gdk.EVENT_PROPAGATE;
+        }
+
+        // Ignore combinations that cannot be used as a global shortcut
         if (!this.isValidBinding(mask, keycode, keyval) || !this.isValidAccel(mask, keyval)) {
             return Gdk.EVENT_STOP;
         }
@@ -301,18 +194,32 @@ const ShortcutSettingWidget = class extends Adw.ActionRow {
         return Gdk.EVENT_STOP;
     }
 
-    saveShortcut(keyval, keycode, mask) {
-        if (!keyval && !keycode) {
-            this.shortcut = '';
-        } else {
-            this.shortcut = Gtk.accelerator_name_with_keycode(null, keyval, keycode, mask);
-        }
-
+    // Write the accelerator to the property and GSettings without touching the dialog
+    _writeShortcut(accel) {
+        this.shortcut = accel;
         this.emit('changed', this.shortcut);
-        this._settings.set_strv(this._key, [this.shortcut]);
-        this._editor.destroy();
+        // An empty list means "disabled"; [''] would be an invalid accelerator string
+        this._settings.set_strv(this._key, this.shortcut ? [this.shortcut] : []);
     }
 
+    // Store a newly captured shortcut and close the dialog
+    saveShortcut(keyval, keycode, mask) {
+        this._writeShortcut(Gtk.accelerator_name_with_keycode(null, keyval, keycode, mask));
+        this._closeEditor();
+    }
+
+    // Clear the shortcut but leave the dialog open so a new one can be captured right away.
+    // Also safe to call when no dialog is open (the header delete buttons).
+    clearShortcut() {
+        this._writeShortcut('');
+
+        if (this._editorPage) {
+            this._editorPage.description =
+                _('Shortcut cleared. Press a new key combination, or choose Cancel to close.');
+        }
+    }
+
+    // Keys that are never valid as (part of) a shortcut
     keyvalIsForbidden(keyval) {
         return [
             Gdk.KEY_Home,
@@ -330,16 +237,173 @@ const ShortcutSettingWidget = class extends Adw.ActionRow {
         ].includes(keyval);
     }
 
+    // Same rules GNOME Settings uses: a modifier is required, and Shift alone with a
+    // letter, digit or navigation key is not enough
     isValidBinding(mask, keycode, keyval) {
         return !(mask === 0 || (mask === Gdk.ModifierType.SHIFT_MASK && keycode !== 0 &&
-                 ((keyval >= Gdk.KEY_a && keyval <= Gdk.KEY_z) !== false ||
-                     (keyval >= Gdk.KEY_A && keyval <= Gdk.KEY_Z) !== false ||
-                     (keyval >= Gdk.KEY_0 && keyval <= Gdk.KEY_9) !== false ||
-                     (keyval === Gdk.KEY_space && mask === 0) || this.keyvalIsForbidden(keyval)))
+                 ((keyval >= Gdk.KEY_a && keyval <= Gdk.KEY_z) ||
+                  (keyval >= Gdk.KEY_A && keyval <= Gdk.KEY_Z) ||
+                  (keyval >= Gdk.KEY_0 && keyval <= Gdk.KEY_9) ||
+                  (keyval === Gdk.KEY_space && mask === 0) || this.keyvalIsForbidden(keyval)))
         );
     }
 
+    // Let GTK confirm the accelerator is valid (Tab with a modifier is allowed as well)
     isValidAccel(mask, keyval) {
         return Gtk.accelerator_valid(keyval, mask) || (keyval === Gdk.KEY_Tab && mask !== 0);
     }
-};
+});
+
+export default class ScreenCurtainPreferences extends ExtensionPreferences {
+    fillPreferencesWindow(window) {
+        const settings = this.getSettings();
+
+        // Keep the settings object alive for as long as the window exists
+        window._settings = settings;
+
+        // Signal handler ids to disconnect when the window closes
+        const signalIds = [];
+
+        // A page title and icon are what libadwaita shows in the view switcher / search
+        const page = new Adw.PreferencesPage({
+            title: _('General'),
+            icon_name: 'preferences-system-symbolic'
+        });
+
+        // 1. Curtain toggle shortcut
+        this._addShortcutGroup(page, settings, signalIds, {
+            key: 'curtain-shortcut',
+            groupTitle: _('Screen Curtain Toggle Shortcut'),
+            rowTitle: _('Screen Curtain Toggle Keybind'),
+            deleteLabel: _('Delete screen curtain toggle shortcut')
+        });
+
+        // 2. Status announcement shortcut
+        this._addShortcutGroup(page, settings, signalIds, {
+            key: 'status-shortcut',
+            groupTitle: _('Screen Curtain Status Announcement Shortcut'),
+            rowTitle: _('Screen Curtain Status Announcement Keybind'),
+            deleteLabel: _('Delete screen curtain status shortcut')
+        });
+
+        // 3. Mouse visibility shortcut
+        this._addShortcutGroup(page, settings, signalIds, {
+            key: 'mouse-shortcut',
+            groupTitle: _('Mouse Visibility Shortcut'),
+            rowTitle: _('Mouse Visibility Keybind'),
+            deleteLabel: _('Delete mouse visibility shortcut')
+        });
+
+        // 4. Pointer inhibition
+        const inhibitionGroup = new Adw.PreferencesGroup({
+            title: _('Pointer Behavior'),
+            description: _('Configure mouse cursor hiding and safety behaviour when the curtain is active')
+        });
+
+        const inhibitionRow = new Adw.SwitchRow({
+            title: _('Enable Pointer Inhibition & Custom Cursor'),
+            subtitle: _('Hides system cursor and enables custom mouse handling when curtain is active')
+        });
+
+        // Two-way binding between the switch and the GSettings boolean
+        settings.bind('pointer-inhibition', inhibitionRow, 'active', Gio.SettingsBindFlags.DEFAULT);
+
+        inhibitionGroup.add(inhibitionRow);
+        page.add(inhibitionGroup);
+
+        // 5. Voice rate
+        const speechGroup = new Adw.PreferencesGroup({
+            title: _('Voice Rate Settings')
+        });
+
+        const rateRow = new Adw.ActionRow({
+            title: _('Voice Rate Adjustment'),
+            subtitle: _('Alters the speech rate of the speech dispatcher voice output using up/down arrows or page up/page down')
+        });
+
+        // -100 (slowest) to 100 (fastest), the range spd-say accepts; 0 is the default rate
+        const adjustment = new Gtk.Adjustment({
+            lower: -100,
+            upper: 100,
+            step_increment: 1,
+            page_increment: 5
+        });
+
+        const scale = new Gtk.Scale({
+            orientation: Gtk.Orientation.HORIZONTAL,
+            adjustment,
+            digits: 0,
+            value_pos: Gtk.PositionType.RIGHT,
+            draw_value: true,
+            hexpand: true,
+            valign: Gtk.Align.CENTER,
+            width_request: 200
+        });
+        // Give the slider a name for screen readers (the row title is not inherited)
+        scale.update_property([Gtk.AccessibleProperty.LABEL], [_('Voice rate')]);
+
+        // Two-way binding; GSettings converts between the int key and the double value
+        settings.bind('speech-rate', adjustment, 'value', Gio.SettingsBindFlags.DEFAULT);
+
+        rateRow.add_suffix(scale);
+        // Clicking or activating the row now focuses the slider
+        rateRow.activatable_widget = scale;
+        speechGroup.add(rateRow);
+        page.add(speechGroup);
+
+        // Disconnect our settings handlers when the window closes so they do not outlive
+        // the widgets they update
+        window.connect('close-request', () => {
+            signalIds.forEach(id => settings.disconnect(id));
+            return false;
+        });
+
+        window.add(page);
+    }
+
+    // Build one preferences group containing a shortcut row and a delete button in its header.
+    _addShortcutGroup(page, settings, signalIds, { key, groupTitle, rowTitle, deleteLabel }) {
+        // Icon-only button that clears the shortcut; flat style fits a group header
+        const deleteButton = new Gtk.Button({
+            icon_name: 'edit-delete-symbolic',
+            valign: Gtk.Align.CENTER,
+            css_classes: ['flat'],
+            hexpand: false,
+            vexpand: false,
+            tooltip_text: deleteLabel
+        });
+        // Icon-only buttons need an explicit accessible label for screen readers
+        deleteButton.update_property([Gtk.AccessibleProperty.LABEL], [deleteLabel]);
+
+        const group = new Adw.PreferencesGroup({
+            title: groupTitle,
+            header_suffix: deleteButton
+        });
+
+        const shortcutRow = new ShortcutSettingWidget(
+            settings,
+            key,
+            rowTitle,
+            _('Press Enter to set or change shortcut')
+        );
+
+        // The delete button is only useful while a shortcut is actually set
+        const syncDeleteButton = () => {
+            deleteButton.visible = shortcutRow.isAcceleratorSet();
+        };
+        syncDeleteButton();
+
+        deleteButton.connect('clicked', () => {
+            shortcutRow.resetAccelerator();
+            // The button hides itself now, so move focus to the shortcut row instead of
+            // letting it fall to nowhere (important for keyboard and screen reader users)
+            shortcutRow.grab_focus();
+        });
+
+        // Keep the button in step with changes made elsewhere (dconf, another window)
+        signalIds.push(settings.connect(`changed::${key}`, syncDeleteButton));
+
+        group.add(shortcutRow);
+        page.add(group);
+    }
+}
