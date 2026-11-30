@@ -1,7 +1,7 @@
 /* Screen Curtain is an accessibility extension for Wayland in GNOME 50/51.
  It creates a pure black overlay actor group and reduces display brightness 
  to 0 via brightnessctl to protect visual privacy while offering screen reader feedback. 
- */
+*/
 
 import Gio from 'gi://Gio';
 import GLib from 'gi://GLib';
@@ -12,6 +12,17 @@ import Clutter from 'gi://Clutter';
 import GObject from 'gi://GObject';
 import { Extension } from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+
+// Values used for persisting/restoring brightness safely.
+// If we cannot learn a usable pre-curtain brightness, restore to this level
+// instead of leaving the panel at 0 forever.
+const FALLBACK_RESTORE_BRIGHTNESS = '50%';
+const STATE_DIR_NAME = 'screen-curtain';
+const STATE_FILE_NAME = 'saved-brightness.json';
+// Device names and values are passed to brightnessctl as argv, so validate them
+// (also protects against a tampered state file).
+const SAFE_DEVICE_RE = /^[A-Za-z0-9_.:@+][A-Za-z0-9_.:@+-]*$/;
+const SAFE_VALUE_RE = /^\d+%?$/;
 
 // MouseSpriteContent adapted from Soft Brightness Plus copied largely from cursor.js
 const MouseSpriteContent = GObject.registerClass({
@@ -98,10 +109,20 @@ export default class ScreenCurtainExtension extends Extension {
         this._cursorHidden = false;
         this._cursorUnfocusInhibited = false;
         this._userForcedMouseVisible = false;
+        // Track whether unredirect has been disabled so reference counts never leak
+        this._unredirectInhibited = false;
+        // Guard against re-entrant stage restacking and external GSettings sync loops
+        this._isRestacking = false;
+        this._restackLaterId = 0;
+        this._syncingSetting = false;
         this._idleInitId = 0;
         this._idleWakeId = 0;
+        // One-shot safety-net re-sync after unlock/resume
+        this._resyncTimeoutId = 0;
+        this._lockedChangedId = 0;
         this._windowCreatedIdleIds = new Set();
         this._brightnessGeneration = 0;
+        this._cancellable = new Gio.Cancellable();
         this._cursorTracker = global.backend.get_cursor_tracker
             ? global.backend.get_cursor_tracker()
             : Meta.CursorTracker.get_for_display(global.display);
@@ -109,6 +130,8 @@ export default class ScreenCurtainExtension extends Extension {
         // Map of backlight device name -> saved brightness string before curtain activation
         this._savedBrightnessMap = new Map();
         this._missingBrightnessCtlLogged = false;
+        // Reload values saved by a previous session that ended while dimmed
+        this._loadSavedBrightness();
 
         // Mouse cloning properties
         this._cursorSprite = null;
@@ -125,6 +148,15 @@ export default class ScreenCurtainExtension extends Extension {
             }
         });
 
+        // Keep internal curtain state synchronized if curtain-active changes externally
+        this._curtainActiveChangedId = this._settings.connect('changed::curtain-active', () => {
+            if (this._syncingSetting || !this._settings) return;
+            const desiredState = this._settings.get_boolean('curtain-active');
+            if (desiredState !== this._curtainActive) {
+                this._setCurtainState(desiredState);
+            }
+        });
+
         // Check if brightnessctl utility is installed in system path
         this._hasBrightnessCtl = GLib.find_program_in_path('brightnessctl') !== null;
 
@@ -136,33 +168,32 @@ export default class ScreenCurtainExtension extends Extension {
         this._resetGroupSize();
         global.stage.add_child(this._actorGroup);
 
-        // Track stage container changes to maintain top z-index positioning
-        const clutterContainer = Clutter.Container !== undefined;
+        // Connect directly to child-added/child-removed
         this._actorAddedConnection = global.stage.connect(
-            clutterContainer ? 'actor-added' : 'child-added',
-            this._restackOverlays.bind(this)
+            'child-added',
+            this._scheduleRestack.bind(this)
         );
         this._actorRemovedConnection = global.stage.connect(
-            clutterContainer ? 'actor-removed' : 'child-removed',
-            this._restackOverlays.bind(this)
+            'child-removed',
+            this._scheduleRestack.bind(this)
         );
 
         // Keep overlays properly stacked during full-screen window transitions
         this._inFullscreenChangedId = global.stage.connect('notify::in-fullscreen', () => {
             if (this._curtainActive) {
                 this._applyUnredirectInhibition(true);
-                this._restackOverlays();
+                this._scheduleRestack();
             }
         });
 
         // Enforce z-index stack handling when new windows spawn
-        this._windowCreatedId = global.display.connect('window-created', (_, window) => {
+        this._windowCreatedId = global.display.connect('window-created', (_, _window) => {
             if (this._curtainActive) {
                 const idleId = GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
                     this._windowCreatedIdleIds.delete(idleId);
                     if (this._curtainActive) {
                         this._applyUnredirectInhibition(true);
-                        this._restackOverlays();
+                        this._scheduleRestack();
                     }
                     return GLib.SOURCE_REMOVE;
                 });
@@ -176,7 +207,10 @@ export default class ScreenCurtainExtension extends Extension {
             this._settings,
             Meta.KeyBindingFlags.NONE,
             Shell.ActionMode.ALL,
-            () => this._setCurtainState(!this._curtainActive)
+            // Toggle the *wanted* state (the setting), not "overlays drawn".
+            // _curtainActive is false while locked, which used to make this
+            // shortcut say "on" and do nothing when pressed on the lock screen.
+            () => this._setCurtainState(!this._isCurtainWanted())
         );
 
         // Register status announcement shortcut keybinding
@@ -186,7 +220,10 @@ export default class ScreenCurtainExtension extends Extension {
             Meta.KeyBindingFlags.NONE,
             Shell.ActionMode.ALL,
             () => {
-                if (this._curtainActive) {
+                // Repair any drift between "wanted" and "drawn" before reporting
+                this._syncCurtain();
+                // Report the wanted state so it is still correct while locked
+                if (this._isCurtainWanted()) {
                     this._speakFeedback('Screen curtain is on');
                 } else {
                     this._speakFeedback('Screen curtain is off');
@@ -225,43 +262,32 @@ export default class ScreenCurtainExtension extends Extension {
         // Recompute curtain dimensions when display monitor configurations change
         this._monitorsChangedId = Main.layoutManager.connect('monitors-changed', () => {
             this._resetGroupSize();
-            if (this._curtainActive) {
-                this._drawCurtainLayers();
-            }
+            this._syncCurtain(true);
         });
 
-        // Handle Session Screen Shield / Lock Screen transitions safely
-        this._lockScreenSignalId = Main.screenShield.connect('active-changed', (_, isLocked) => {
-            if (isLocked) {
-                this._clearCurtainLayers();
-                this._restoreBrightness();
-            } else {
-                this._clearCurtainLayers();
-
-                if (this._idleWakeId) {
-                    GLib.source_remove(this._idleWakeId);
-                    this._idleWakeId = 0;
-                }
-
-                this._idleWakeId = GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
-                    this._idleWakeId = 0;
-                    if (this._settings && this._settings.get_boolean('curtain-active') && !Main.screenShield.locked) {
-                        this._drawCurtainLayers();
-                        this._setBrightnessToZero();
-                    }
-                    return GLib.SOURCE_REMOVE;
-                });
-            }
-        });
+        this._lockScreenSignalId = Main.screenShield?.connect(
+            'active-changed', () => this._onShieldActiveChanged()) ?? 0;
+        this._lockedChangedId = Main.screenShield?.connect(
+            'locked-changed', () => this._onShieldActiveChanged()) ?? 0;
 
         // Handle Suspend/Resume power states via system D-Bus signals
         this._setupSleepListener();
+
+        /*recover from an unclean exit (crash/logout while dimmed).
+         If values were saved but the curtain should not be on right now, put the
+         brightness back immediately. If the curtain IS wanted, keep the saved
+         originals: _setBrightnessToZero() will not overwrite them with 0.
+        */
+        if (this._savedBrightnessMap.size > 0 &&
+            (!this._settings.get_boolean('curtain-active') || this._isShieldUp())) {
+            this._restoreBrightness();
+        }
 
         // Restore active curtain state automatically if enabled upon session start
         if (this._settings.get_boolean('curtain-active')) {
             this._idleInitId = GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
                 this._idleInitId = 0;
-                if (this._settings && this._settings.get_boolean('curtain-active') && !Main.screenShield.locked) {
+                if (this._settings && this._settings.get_boolean('curtain-active') && !this._isShieldUp()) {
                     this._setCurtainState(true);
                 }
                 return GLib.SOURCE_REMOVE;
@@ -270,9 +296,25 @@ export default class ScreenCurtainExtension extends Extension {
     }
 
     disable() {
-        if (this._inhibitionChangedId) {
+        // Cancel any in-flight asynchronous subprocess operations immediately
+        if (this._cancellable) {
+            this._cancellable.cancel();
+            this._cancellable = null;
+        }
+
+        if (this._restackLaterId) {
+            global.compositor.get_laters().remove(this._restackLaterId);
+            this._restackLaterId = 0;
+        }
+
+        if (this._inhibitionChangedId && this._settings) {
             this._settings.disconnect(this._inhibitionChangedId);
             this._inhibitionChangedId = 0;
+        }
+
+        if (this._curtainActiveChangedId && this._settings) {
+            this._settings.disconnect(this._curtainActiveChangedId);
+            this._curtainActiveChangedId = 0;
         }
 
         // Clean up all background listeners, event connections, and timers
@@ -314,7 +356,17 @@ export default class ScreenCurtainExtension extends Extension {
             this._sleepSignalId = 0;
         }
 
-        if (this._lockScreenSignalId) {
+        if (this._resyncTimeoutId) {
+            GLib.source_remove(this._resyncTimeoutId);
+            this._resyncTimeoutId = 0;
+        }
+
+        if (this._lockedChangedId && Main.screenShield) {
+            Main.screenShield.disconnect(this._lockedChangedId);
+            this._lockedChangedId = 0;
+        }
+
+        if (this._lockScreenSignalId && Main.screenShield) {
             Main.screenShield.disconnect(this._lockScreenSignalId);
             this._lockScreenSignalId = 0;
         }
@@ -344,6 +396,148 @@ export default class ScreenCurtainExtension extends Extension {
         this._savedBrightnessMap.clear();
         this._hasBrightnessCtl = false;
         this._missingBrightnessCtlLogged = false;
+        this._isRestacking = false;
+    }
+
+    // True while the lock screen / screen shield is showing.
+    // `active` turns true as soon as the shield appears, before `locked` does.
+    _isShieldUp() {
+        const shield = Main.screenShield;
+        return !!shield && !!(shield.active || shield.locked);
+    }
+
+    // What the user WANTS (persisted setting), as opposed to
+    // `_curtainActive`, which only says whether overlays are drawn right now.
+    _isCurtainWanted() {
+        return this._settings ? this._settings.get_boolean('curtain-active') : this._curtainActive;
+    }
+
+    // React to the lock screen appearing or going away
+    _onShieldActiveChanged() {
+        if (!this._settings) return;
+
+        if (this._idleWakeId) {
+            GLib.source_remove(this._idleWakeId);
+            this._idleWakeId = 0;
+        }
+        if (this._resyncTimeoutId) {
+            GLib.source_remove(this._resyncTimeoutId);
+            this._resyncTimeoutId = 0;
+        }
+
+        // Always remove the overlay first so the lock/auth screen is visible
+        this._clearCurtainLayers();
+
+        if (this._isShieldUp()) {
+            // Lock screen is up: give the panel its brightness back
+            this._restoreBrightness();
+            return;
+        }
+
+        // Unlocked: re-apply the curtain if the user still wants it
+        this._scheduleSync();
+    }
+
+    /* Reconcile what is DRAWN with what SHOULD be drawn (wanted setting and
+     no lock screen). Safe to call any time: it only acts when the two disagree.
+     Draws if the curtain is wanted but missing or has the wrong number of overlays
+     (e.g. a draw bailed out because no monitors existed yet), clears it if it should
+     not be showing. forceRedraw rebuilds overlays for a changed monitor layout.
+    */ 
+    _syncCurtain(forceRedraw = false) {
+        if (!this._settings || !this._actorGroup) return;
+
+        const shouldShow = this._isCurtainWanted() && !this._isShieldUp();
+
+        if (shouldShow) {
+            const needsDraw = forceRedraw || !this._curtainActive ||
+                this._overlays.length !== Main.layoutManager.monitors.length;
+            if (needsDraw) {
+                this._drawCurtainLayers();
+                // Idempotent: originals already saved are never overwritten with 0
+                if (this._curtainActive)
+                    this._setBrightnessToZero();
+            }
+        } else if (this._curtainActive || this._overlays.length > 0) {
+            this._clearCurtainLayers();
+        }
+    }
+
+    // Sync on the next idle, then once more shortly after. Waking displays
+    // can report zero monitors or reconfigure late, so a single attempt can miss.
+    _scheduleSync() {
+        if (this._idleWakeId) {
+            GLib.source_remove(this._idleWakeId);
+            this._idleWakeId = 0;
+        }
+        if (this._resyncTimeoutId) {
+            GLib.source_remove(this._resyncTimeoutId);
+            this._resyncTimeoutId = 0;
+        }
+
+        this._idleWakeId = GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
+            this._idleWakeId = 0;
+            this._syncCurtain();
+            return GLib.SOURCE_REMOVE;
+        });
+
+        this._resyncTimeoutId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 1500, () => {
+            this._resyncTimeoutId = 0;
+            this._syncCurtain();
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+    // Location of the file that survives crashes/logouts
+    _getStateFilePath() {
+        return GLib.build_filenamev([GLib.get_user_state_dir(), STATE_DIR_NAME, STATE_FILE_NAME]);
+    }
+
+    // Write the saved-brightness map to disk (or delete the file when empty)
+    _persistSavedBrightness() {
+        const path = this._getStateFilePath();
+        try {
+            if (this._savedBrightnessMap.size === 0) {
+                if (GLib.file_test(path, GLib.FileTest.EXISTS))
+                    GLib.unlink(path);
+                return;
+            }
+            GLib.mkdir_with_parents(GLib.path_get_dirname(path), 0o700);
+            const json = JSON.stringify(Object.fromEntries(this._savedBrightnessMap));
+            GLib.file_set_contents(path, new TextEncoder().encode(json));
+        } catch (e) {
+            console.error(`ScreenCurtain: Failed to persist saved brightness: ${e.message}`);
+        }
+    }
+
+    // Load values left behind by a previous session, validating each one
+    _loadSavedBrightness() {
+        const path = this._getStateFilePath();
+        try {
+            if (!GLib.file_test(path, GLib.FileTest.EXISTS)) return;
+            const [ok, contents] = GLib.file_get_contents(path);
+            if (!ok) return;
+            const parsed = JSON.parse(new TextDecoder().decode(contents));
+            if (!parsed || typeof parsed !== 'object') return;
+            for (const [name, value] of Object.entries(parsed)) {
+                if (!SAFE_DEVICE_RE.test(name)) continue;
+                if (typeof value !== 'string' || !SAFE_VALUE_RE.test(value)) continue;
+                // A zero value in the file would restore to a black screen; ignore it
+                if (/^0+%?$/.test(value)) continue;
+                this._savedBrightnessMap.set(name, value);
+            }
+        } catch (e) {
+            console.error(`ScreenCurtain: Failed to load saved brightness: ${e.message}`);
+        }
+    }
+
+    // Remember the pre-curtain brightness for a device exactly once.
+    _rememberBrightness(name, current) {
+        if (this._savedBrightnessMap.has(name)) return;
+        // Reject any zero form ('0', '00', '0%') so we never persist a dark restore target
+        const usable = typeof current === 'string' && SAFE_VALUE_RE.test(current) && !/^0+%?$/.test(current);
+        this._savedBrightnessMap.set(name, usable ? current : FALLBACK_RESTORE_BRIGHTNESS);
+        this._persistSavedBrightness();
     }
 
     // Reset the size of the overlay across monitor layouts
@@ -362,27 +556,47 @@ export default class ScreenCurtainExtension extends Extension {
         }
     }
 
-    // Continue to Stack the Overlay above new Parent groups spawned in Global.stage
+    // Schedule restacking before redraw so stage child mutations never recurse synchronously
+    _scheduleRestack() {
+        if (this._restackLaterId || !this._actorGroup) return;
+        const laters = global.compositor.get_laters();
+        this._restackLaterId = laters.add(Meta.LaterType.BEFORE_REDRAW, () => {
+            this._restackLaterId = 0;
+            this._restackOverlays();
+            return GLib.SOURCE_REMOVE;
+        });
+    }
+
+
+    // Keep the overlay above everything in the global stage
     _restackOverlays() {
-        if (!this._actorGroup || !this._actorGroup.get_parent()) return;
+        if (this._isRestacking || !this._actorGroup || !this._actorGroup.get_parent()) return;
 
-        if (this._actorGroup.get_parent()) {
-            this._actorGroup.get_parent().set_child_above_sibling(this._actorGroup, null);
-        }
-
-        for (let i = 0; i < this._overlays.length; i++) {
-            if (this._overlays[i]) {
-                this._actorGroup.set_child_above_sibling(this._overlays[i], null);
+        this._isRestacking = true;
+        try {
+            const parent = this._actorGroup.get_parent();
+            if (parent) {
+                parent.set_child_above_sibling(this._actorGroup, null);
             }
-        }
 
-        if (this._cursorActor) {
-            this._actorGroup.set_child_above_sibling(this._cursorActor, null);
+            for (let i = 0; i < this._overlays.length; i++) {
+                if (this._overlays[i]) {
+                    this._actorGroup.set_child_above_sibling(this._overlays[i], null);
+                }
+            }
+
+            if (this._cursorActor) {
+                this._actorGroup.set_child_above_sibling(this._cursorActor, null);
+            }
+        } finally {
+            this._isRestacking = false;
         }
     }
 
-    // Toggle Wayland unredirect capability to prevent windows from bypassing compositor rendering
+    // Toggle Wayland unredirect capability idempotently to avoid unbalanced reference counts
     _applyUnredirectInhibition(inhibit) {
+        if (this._unredirectInhibited === inhibit) return;
+
         try {
             if (inhibit) {
                 if (global.compositor?.disable_unredirect !== undefined) {
@@ -397,6 +611,7 @@ export default class ScreenCurtainExtension extends Extension {
                     Meta.enable_unredirect_for_display(global.display);
                 }
             }
+            this._unredirectInhibited = inhibit;
         } catch (e) {
             console.error(`ScreenCurtain: Failed to toggle unredirect: ${e.message}`);
         }
@@ -431,51 +646,133 @@ export default class ScreenCurtainExtension extends Extension {
         return this._getBrightnessCtlBin() !== null;
     }
 
-    // Discover all backlight class devices via `brightnessctl -m -l -c backlight`
-    _getBacklightDevices() {
+    // Read backlight devices directly from /sys/class/backlight to avoid synchronous compositor blocking
+    _readSysfsBacklightDevices() {
+        const devices = [];
+        const basePath = '/sys/class/backlight';
+        if (!GLib.file_test(basePath, GLib.FileTest.EXISTS)) {
+            return devices;
+        }
+
+        // GLib.Dir.open() throws (GLib.FileError) if the directory is unreadable,
+        // so it must be guarded; callers then fall back to the brightnessctl listing.
+        let dir;
+        try {
+            dir = GLib.Dir.open(basePath, 0);
+        } catch (e) {
+            console.warn(`ScreenCurtain: Cannot open '${basePath}': ${e.message}`);
+            return devices;
+        }
+        if (!dir) return devices;
+
+        try {
+            let entry;
+            while ((entry = dir.read_name()) !== null) {
+                const brightnessPath = GLib.build_filenamev([basePath, entry, 'brightness']);
+                if (!GLib.file_test(brightnessPath, GLib.FileTest.EXISTS)) continue;
+
+                try {
+                    const [ok, contents] = GLib.file_get_contents(brightnessPath);
+                    if (ok && contents) {
+                        const current = new TextDecoder().decode(contents).trim();
+                        if (current.length > 0) {
+                            devices.push({ name: entry, current });
+                        }
+                    }
+                } catch (e) {
+                    // Skip this entry, but say why so a broken device is visible in the journal
+                    console.warn(`ScreenCurtain: Skipping unreadable backlight entry '${entry}': ${e.message}`);
+                }
+            }
+        } finally {
+            dir.close();
+        }
+        return devices;
+    }
+
+    // Discover all backlight class devices via brightnessctl asynchronously
+    _getBacklightDevicesAsync(callback) {
+        const sysfsDevices = this._readSysfsBacklightDevices();
+        if (sysfsDevices.length > 0) {
+            callback(sysfsDevices);
+            return;
+        }
+
         const bin = this._getBrightnessCtlBin();
-        if (!bin) return [];
+        if (!bin) {
+            callback([]);
+            return;
+        }
 
         try {
             const proc = Gio.Subprocess.new(
                 [bin, '-m', '-l', '-c', 'backlight'],
                 Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE
             );
-            const [ok, stdout, stderr] = proc.communicate_utf8(null, null);
-            const exitStatus = proc.get_exit_status();
-            if (!ok || !proc.get_successful()) {
-                console.error(
-                    `ScreenCurtain: brightnessctl list failed (exit ${exitStatus}): ${stderr ? stderr.trim() : 'no stderr'}`
-                );
-                return [];
-            }
-
-            const devices = [];
-            if (stdout) {
-                for (const rawLine of stdout.split('\n')) {
-                    const line = rawLine.trim();
-                    if (!line) continue;
-                    // Machine-readable (-m) format: device_name,class,current_brightness,percentage,max_brightness
-                    const parts = line.split(',');
-                    if (parts.length >= 3 && parts[1] === 'backlight' && parts[0]) {
-                        devices.push({
-                            name: parts[0],
-                            current: parts[2].trim(),
-                        });
+            proc.communicate_utf8_async(null, this._cancellable, (p, res) => {
+                try {
+                    const [, stdout, stderr] = p.communicate_utf8_finish(res);
+                    if (!p.get_successful()) {
+                        console.error(
+                            `ScreenCurtain: brightnessctl list failed (exit ${p.get_exit_status()}): ${stderr ? stderr.trim() : 'no stderr'}`
+                        );
+                        callback([]);
+                        return;
                     }
+
+                    const devices = [];
+                    if (stdout) {
+                        for (const rawLine of stdout.split('\n')) {
+                            const line = rawLine.trim();
+                            if (!line) continue;
+                            // Machine-readable (-m) format: device_name,class,current_brightness,percentage,max_brightness
+                            const parts = line.split(',');
+                            if (parts.length >= 3 && parts[1] === 'backlight' && parts[0]) {
+                                devices.push({
+                                    name: parts[0],
+                                    current: parts[2].trim(),
+                                });
+                            }
+                        }
+                    }
+                    callback(devices);
+                } catch (e) {
+                    if (!e.matches?.(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED)) {
+                        console.error(`ScreenCurtain: Failed to enumerate backlight devices: ${e.message}`);
+                    }
+                    callback([]);
                 }
-            }
-            return devices;
+            });
         } catch (e) {
-            console.error(`ScreenCurtain: Failed to enumerate backlight devices: ${e.message}`);
-            return [];
+            console.error(`ScreenCurtain: Failed to start brightnessctl list: ${e.message}`);
+            callback([]);
         }
     }
 
-    // Query current backlight intensity level using brightnessctl (for a specific device or default)
-    _getCurrentBrightness(device = null) {
+    // Query current backlight intensity level asynchronously using brightnessctl
+    _getCurrentBrightnessAsync(device, callback) {
+        if (device && device !== '__default__') {
+            const sysfsPath = GLib.build_filenamev(['/sys/class/backlight', device, 'brightness']);
+            if (GLib.file_test(sysfsPath, GLib.FileTest.EXISTS)) {
+                try {
+                    const [ok, contents] = GLib.file_get_contents(sysfsPath);
+                    if (ok && contents) {
+                        const val = new TextDecoder().decode(contents).trim();
+                        callback(val.length > 0 ? val : null);
+                        return;
+                    }
+                } catch (e) {
+                    // Recoverable: log it, then fall through to the brightnessctl subprocess below
+                    console.warn(`ScreenCurtain: sysfs brightness read failed for '${device}', falling back to brightnessctl: ${e.message}`);
+                }
+            }
+        }
+
         const bin = this._getBrightnessCtlBin();
-        if (!bin) return null;
+        if (!bin) {
+            callback(null);
+            return;
+        }
 
         try {
             const argv = device
@@ -485,26 +782,38 @@ export default class ScreenCurtainExtension extends Extension {
                 argv,
                 Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE
             );
-            const [ok, stdout, stderr] = proc.communicate_utf8(null, null);
-            const exitStatus = proc.get_exit_status();
-            if (!ok || !proc.get_successful()) {
-                console.error(
-                    `ScreenCurtain: brightnessctl get${device ? ` (${device})` : ''} failed (exit ${exitStatus}): ${stderr ? stderr.trim() : 'no stderr'}`
-                );
-                return null;
-            }
-            if (stdout) {
-                const val = stdout.trim();
-                return val.length > 0 ? val : null;
-            }
+            proc.communicate_utf8_async(null, this._cancellable, (p, res) => {
+                try {
+                    const [, stdout, stderr] = p.communicate_utf8_finish(res);
+                    if (!p.get_successful()) {
+                        console.error(
+                            `ScreenCurtain: brightnessctl get${device ? ` (${device})` : ''} failed (exit ${p.get_exit_status()}): ${stderr ? stderr.trim() : 'no stderr'}`
+                        );
+                        callback(null);
+                        return;
+                    }
+                    const val = stdout ? stdout.trim() : '';
+                    callback(val.length > 0 ? val : null);
+                } catch (e) {
+                    if (!e.matches?.(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED)) {
+                        console.error(`ScreenCurtain: Failed to get current brightness via brightnessctl: ${e.message}`);
+                    }
+                    callback(null);
+                }
+            });
         } catch (e) {
-            console.error(`ScreenCurtain: Failed to get current brightness via brightnessctl: ${e.message}`);
+            console.error(`ScreenCurtain: Failed to start brightnessctl get: ${e.message}`);
+            callback(null);
         }
-        return null;
     }
 
     // Execute brightnessctl configuration changes asynchronously with error logging
     _runBrightnessctl(value, device = null, generation = this._brightnessGeneration) {
+        // Never pass unvalidated strings to the subprocess argv
+        if (!SAFE_VALUE_RE.test(String(value)) || (device && !SAFE_DEVICE_RE.test(device))) {
+            console.error(`ScreenCurtain: Refusing unsafe brightnessctl arguments (${device}, ${value})`);
+            return;
+        }
         const bin = this._getBrightnessCtlBin();
         if (!bin) return;
 
@@ -516,7 +825,7 @@ export default class ScreenCurtainExtension extends Extension {
                 argv,
                 Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE
             );
-            proc.communicate_utf8_async(null, null, (p, res) => {
+            proc.communicate_utf8_async(null, this._cancellable, (p, res) => {
                 try {
                     const [, , stderr] = p.communicate_utf8_finish(res);
                     if (generation !== this._brightnessGeneration) {
@@ -529,7 +838,9 @@ export default class ScreenCurtainExtension extends Extension {
                         );
                     }
                 } catch (e) {
-                    console.error(`ScreenCurtain: brightnessctl set wait failed: ${e.message}`);
+                    if (!e.matches?.(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED)) {
+                        console.error(`ScreenCurtain: brightnessctl set wait failed: ${e.message}`);
+                    }
                 }
             });
         } catch (e) {
@@ -543,33 +854,40 @@ export default class ScreenCurtainExtension extends Extension {
 
         const generation = ++this._brightnessGeneration;
 
-        try {
-            const devices = this._getBacklightDevices();
+        this._getBacklightDevicesAsync((devices) => {
+            if (generation !== this._brightnessGeneration) return;
 
             if (devices.length > 0) {
                 for (const dev of devices) {
-                    // Only save non-zero brightness if we do not already have a saved value for this device
-                    if (!this._savedBrightnessMap.has(dev.name)) {
-                        const current = dev.current || this._getCurrentBrightness(dev.name);
-                        if (current !== null && current !== '0') {
-                            this._savedBrightnessMap.set(dev.name, current);
-                        }
+                    if (this._savedBrightnessMap.has(dev.name)) {
+                        // Already saved (e.g. recovered from disk): never overwrite with 0
+                        this._runBrightnessctl(0, dev.name, generation);
+                    } else if (dev.current && dev.current !== '0') {
+                        this._rememberBrightness(dev.name, dev.current);
+                        this._runBrightnessctl(0, dev.name, generation);
+                    } else {
+                        // Re-read the value; if it is still 0 or unreadable,
+                        // _rememberBrightness stores the fallback instead of nothing
+                        this._getCurrentBrightnessAsync(dev.name, (current) => {
+                            if (generation !== this._brightnessGeneration) return;
+                            this._rememberBrightness(dev.name, current);
+                            this._runBrightnessctl(0, dev.name, generation);
+                        });
                     }
-                    this._runBrightnessctl(0, dev.name, generation);
                 }
             } else {
                 // Fallback to default device if backlight class enumeration returned none
-                if (!this._savedBrightnessMap.has('__default__')) {
-                    const current = this._getCurrentBrightness(null);
-                    if (current !== null && current !== '0') {
-                        this._savedBrightnessMap.set('__default__', current);
-                    }
+                if (this._savedBrightnessMap.has('__default__')) {
+                    this._runBrightnessctl(0, null, generation);
+                } else {
+                    this._getCurrentBrightnessAsync(null, (current) => {
+                        if (generation !== this._brightnessGeneration) return;
+                        this._rememberBrightness('__default__', current);
+                        this._runBrightnessctl(0, null, generation);
+                    });
                 }
-                this._runBrightnessctl(0, null, generation);
             }
-        } catch (e) {
-            console.error(`ScreenCurtain: Failed to set brightness to zero: ${e.message}`);
-        }
+        });
     }
 
     // Restore hardware brightness back to original pre-curtain levels across all saved backlight devices
@@ -583,6 +901,8 @@ export default class ScreenCurtainExtension extends Extension {
                 this._runBrightnessctl(savedValue, targetDevice, generation);
             }
             this._savedBrightnessMap.clear();
+            // Values are restored, so drop the on-disk copy too
+            this._persistSavedBrightness();
         } catch (e) {
             console.error(`ScreenCurtain: Failed to restore brightness: ${e.message}`);
         }
@@ -604,20 +924,11 @@ export default class ScreenCurtainExtension extends Extension {
                     if (sleeping) {
                         this._restoreBrightness();
                         this._clearCurtainLayers();
-                    } else if (!Main.screenShield.locked) {
-                        if (this._idleWakeId) {
-                            GLib.source_remove(this._idleWakeId);
-                            this._idleWakeId = 0;
-                        }
-
-                        this._idleWakeId = GLib.idle_add(GLib.PRIORITY_DEFAULT, () => {
-                            this._idleWakeId = 0;
-                            if (this._settings && this._settings.get_boolean('curtain-active') && !Main.screenShield.locked) {
-                                this._drawCurtainLayers();
-                                this._setBrightnessToZero();
-                            }
-                            return GLib.SOURCE_REMOVE;
-                        });
+                    } else {
+                        // Resume. If the lock screen is up, the shield handler
+                        // takes over on unlock; otherwise redraw (with a retry) because
+                        // monitors may not be back yet. _syncCurtain checks all of this.
+                        this._scheduleSync();
                     }
                 }
             );
@@ -631,14 +942,19 @@ export default class ScreenCurtainExtension extends Extension {
         const persistedActive = this._settings ? this._settings.get_boolean('curtain-active') : this._curtainActive;
         if (this._curtainActive === active && persistedActive === active) return;
 
-        if (this._settings) {
-            this._settings.set_boolean('curtain-active', active);
+        if (this._settings && persistedActive !== active) {
+            this._syncingSetting = true;
+            try {
+                this._settings.set_boolean('curtain-active', active);
+            } finally {
+                this._syncingSetting = false;
+            }
         }
 
         if (active) {
             // Reset user-forced mouse preference to default (hidden/inhibited) when turning curtain on
             this._userForcedMouseVisible = false;
-            if (!Main.screenShield.locked) {
+            if (!this._isShieldUp()) {
                 this._drawCurtainLayers();
                 this._setBrightnessToZero();
             }
@@ -655,7 +971,7 @@ export default class ScreenCurtainExtension extends Extension {
     // Manages the actual inhibition state based on whether the curtain is active 
     // and whether the user explicitly forced mouse visibility via shortcut, using Soft Brightness + seat/cursor inhibition pattern.
     _updateMouseInhibitionState() {
-        if (!this._cursorTracker) return;
+        if (!this._cursorTracker || !this._settings) return;
 
         // If pointer inhibition is disabled in preferences, clear any active cloning/inhibition and return early
         const pointerInhibitionEnabled = this._settings.get_boolean('pointer-inhibition');
@@ -692,12 +1008,13 @@ export default class ScreenCurtainExtension extends Extension {
                 seat.uninhibit_unfocus();
                 this._cursorUnfocusInhibited = false;
             }
+            // Uninhibit cursor visibility so toggling the mouse visible works properly
             if (this._cursorHidden) {
                 this._cursorHidden = false;
                 this._cursorTracker.uninhibit_cursor_visibility();
             }
 
-            // Enable mouse cloning if the curtain is active and user forced mouse visible,
+            // Enable mouse cloning if the curtain is active and user forced mouse visible
             if (this._curtainActive && this._userForcedMouseVisible) {
                 this._enableCloningMouse();
             } else {
@@ -712,7 +1029,7 @@ export default class ScreenCurtainExtension extends Extension {
     }
 
     _enableCloningMouse() {
-        if (this._cursorWatch !== null) return;
+        if (this._cursorWatch !== null || !this._actorGroup) return;
         
         this._cursorSprite = new Clutter.Actor({ request_mode: Clutter.RequestMode.CONTENT_SIZE });
         this._cursorSprite.content = new MouseSpriteContent();
@@ -738,12 +1055,12 @@ export default class ScreenCurtainExtension extends Extension {
             this._cursorWatch.remove();
             this._cursorWatch = null;
 
-            if (this._cursorChangedConnection) {
+            if (this._cursorChangedConnection && this._cursorTracker) {
                 this._cursorTracker.disconnect(this._cursorChangedConnection);
                 this._cursorChangedConnection = null;
             }
 
-            if (this._cursorVisibilityChangedConnection) {
+            if (this._cursorVisibilityChangedConnection && this._cursorTracker) {
                 this._cursorTracker.disconnect(this._cursorVisibilityChangedConnection);
                 this._cursorVisibilityChangedConnection = null;
             }
@@ -793,7 +1110,7 @@ export default class ScreenCurtainExtension extends Extension {
     _drawCurtainLayers() {
         this._clearCurtainLayers();
 
-        if (Main.layoutManager.monitors.length === 0 || Main.screenShield.locked) return;
+        if (!this._actorGroup || Main.layoutManager.monitors.length === 0 || this._isShieldUp()) return;
 
         this._curtainActive = true;
 
@@ -815,7 +1132,7 @@ export default class ScreenCurtainExtension extends Extension {
             this._overlays.push(overlay);
         }
 
-        this._restackOverlays();
+        this._scheduleRestack();
 
         // Update mouse cursor visibility according to current rules
         this._updateMouseInhibitionState();
@@ -823,6 +1140,18 @@ export default class ScreenCurtainExtension extends Extension {
 
     // Clean up blackout actors and un-inhibit the mouse cursor (always visible when curtain is off)
     _clearCurtainLayers() {
+        // Skip work if no curtain state, overlays, cursor inhibition, or unredirect inhibition is active
+        if (
+            !this._curtainActive &&
+            this._overlays.length === 0 &&
+            !this._cursorHidden &&
+            !this._cursorUnfocusInhibited &&
+            !this._unredirectInhibited &&
+            !this._cursorActor
+        ) {
+            return;
+        }
+
         this._applyUnredirectInhibition(false);
 
         this._disableCloningMouse();
@@ -861,7 +1190,8 @@ export default class ScreenCurtainExtension extends Extension {
     // Call Speech Dispatcher (`spd-say`) to announce curtain state transitions
     _speakFeedback(message) {
         if (!this._settings) return;
-        const rate = this._settings.get_int('speech-rate').toString();
+        // spd-say accepts -100..100; clamp so an out-of-range setting cannot break speech
+        const rate = Math.max(-100, Math.min(100, this._settings.get_int('speech-rate'))).toString();
         const argv = ['spd-say', '-P', 'notification', '-r', rate, message];
 
         try {
@@ -870,11 +1200,14 @@ export default class ScreenCurtainExtension extends Extension {
                 flags: Gio.SubprocessFlags.NONE
             });
             proc.init(null);
-            proc.wait_async(null, (p, res) => {
+            proc.wait_async(this._cancellable, (p, res) => {
                 try {
                     p.wait_finish(res);
                 } catch (e) {
-                    // Handled
+                    // Cancellation during disable() is expected; report anything else
+                    if (!e.matches?.(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED)) {
+                        console.error(`ScreenCurtain: spd-say wait failed: ${e.message}`);
+                    }
                 }
             });
         } catch (e) {
