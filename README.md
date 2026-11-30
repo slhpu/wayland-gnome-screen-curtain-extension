@@ -12,23 +12,37 @@ To install the Gnome Extension Manager
 
 On fedora 44/45 via flatpak
 
-`flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo`
+```
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+```
 
 You can then search the software store for the gnome extension manager or run
 
-`flatpak install flathub com.mattjakeman.ExtensionManager`
+```
+flatpak install flathub com.mattjakeman.ExtensionManager
+```
 
 On Ubuntu 26.04 run
 
-`sudo apt update && sudo apt install gnome-shell-extension-manager`
+```
+sudo apt update && sudo apt install gnome-shell-extension-manager
+```
 
 This extension utilizes brightnessctl to dim the hardware backlight while the screen curtain is active. 
 
 Please ensure brightnessctl is installed via your system package manager 
 
-`sudo dnf install brightnessctl` on Fedora
+On Fedora
 
-`sudo apt update && sudo apt install brightnessctl` on Ubuntu
+```
+sudo dnf install brightnessctl
+``` 
+
+On Ubuntu
+
+```
+sudo apt update && sudo apt install brightnessctl
+``` 
 
 This is not a hard requirement, the extension will check your PATH environment variable to check if brightnessctl is installed and if it is not that code will not execute.
 
@@ -68,34 +82,50 @@ First install the Gnome Extension Manager
 
 On fedora 44/45 via flatpak
 
-`flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo`
+```
+flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+```
 
 You can then search the software store for the gnome extension manager or run
 
-`flatpak install flathub com.mattjakeman.ExtensionManager`
+```
+flatpak install flathub com.mattjakeman.ExtensionManager
+```
 
 On Ubuntu 26.04 run
 
-`sudo apt update && sudo apt install gnome-shell-extension-manager`
+```
+sudo apt update && sudo apt install gnome-shell-extension-manager
+```
 
 Ensure brightnessctl is installed on your system.
 
-`sudo dnf install brightnessctl` on fedora
+On fedora
 
-`sudo apt update && sudo apt install brightnessctl` on ubuntu
+```
+sudo dnf install brightnessctl
+``` 
 
+On ubuntu
 
+```
+sudo apt update && sudo apt install brightnessctl
+``` 
 
 Hardware Backlight & `brightnessctl` Permissions. 
 This extension checks whether `brightnessctl` is available in your `PATH`. If `brightnessctl` is not installed, the extension skips hardware backlight control automatically and runs without backlight errors. If `brightnessctl` is installed, permissions on your display backlight device may vary by distribution and driver (more common on Ubuntu than on Fedora. 
 
 1. Check for `brightnessctl` Errors With the extension enabled, monitor GNOME Shell logs while toggling the screen curtain:
 
-```journalctl /usr/bin/gnome-shell -f | grep -i ScreenCurtain``` 
+```
+journalctl /usr/bin/gnome-shell -f | grep -i ScreenCurtain
+``` 
 
 If you see permission errors such as:
 
-```ScreenCurtain: brightnessctl set 0 (amdgpu_bl1) failed (exit 1): Can't modify brightness: Permission denied``` 
+```
+ScreenCurtain: brightnessctl set 0 (amdgpu_bl1) failed (exit 1): Can't modify brightness: Permission denied
+``` 
 
 you can either configure permissions as shown below or uninstall brightnessctl if you prefer not to manage hardware backlight permissions.
 
@@ -103,19 +133,27 @@ you can either configure permissions as shown below or uninstall brightnessctl i
 
 Inspect existing backlight permissions and group ownership:
 
-```ls -l /sys/class/backlight/*/brightness``` 
+```
+ls -l /sys/class/backlight/*/brightness
+``` 
 
 Create a udev rule covering backlight devices with uaccess and the video group:
 
-```echo 'ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="*", TAG+="uaccess", GROUP="video", MODE="0660"' | sudo tee /etc/udev/rules.d/90-backlight-screen-curtain.rules``` 
+```
+echo 'ACTION=="add", SUBSYSTEM=="backlight", KERNEL=="*", TAG+="uaccess", GROUP="video", MODE="0660"' | sudo tee /etc/udev/rules.d/90-backlight-screen-curtain.rules
+``` 
 
 Reload and re-trigger the udev rules:
 
-```sudo udevadm control --reload-rules && sudo udevadm trigger --subsystem-match=backlight``` 
+```
+sudo udevadm control --reload-rules && sudo udevadm trigger --subsystem-match=backlight
+``` 
 
 Add your user account to the video group:
 
-```sudo usermod -aG video $USER``` 
+```
+sudo usermod -aG video $USER
+``` 
 
 Log out and log back in (or reboot) so session and group permissions take effect.
 
@@ -123,21 +161,35 @@ Next, clone or download this repository into your local GNOME extensions directo
 
 To run the below command, ensure git is installed first.
 
-`sudo dnf innstall git` on fedora.
+On fedora.
 
-`sudo apt update && sudo apt install git` on Ubuntu.
+```
+sudo dnf innstall git
+``` 
 
-`git clone https://github.com/slhpu/wayland-gnome-screen-curtain-extension.git ~/.local/share/gnome-shell/extensions/screen-curtain@accessibility.local`
+On Ubuntu.
+
+```
+sudo apt update && sudo apt install git
+``` 
+
+```
+git clone https://github.com/slhpu/wayland-gnome-screen-curtain-extension.git ~/.local/share/gnome-shell/extensions/screen-curtain@accessibility.local
+```
 
 The schema file should already be present in the schemas folder, you can check by looking for gschemas.compiled in the schemas folder, if it is not in the schemas folder or the extension erros then delete the file and compile the schema.
 
-`glib-compile-schemas ~/.local/share/gnome-shell/extensions/screen-curtain@accessibility.local/schemas/`
+```
+glib-compile-schemas ~/.local/share/gnome-shell/extensions/screen-curtain@accessibility.local/schemas/
+```
 
 Restart GNOME Shell or log out and back in.
 
 Enable the extension using Extension Manager or via terminal: 
 
-`gnome-extensions enable screen-curtain@accessibility.local`
+```
+gnome-extensions enable screen-curtain@accessibility.local
+```
 
 License: This project is licensed under the GNU General Public License v3.0.								
 
