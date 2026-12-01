@@ -76,6 +76,19 @@ Automatic sleep, suspend, and lock screen state safety handling.
 
 Speech Dispatcher audio feedback for curtain state changes.
 
+gettext locale language support for the following languages, although no guarantees on the translations:
+
+- Spanish
+- Italian
+- French
+- Russian
+- German
+- Brazilian Portuguese
+- Simplified Chinese
+- Polish
+- Swedish
+- Hindi
+
 Installation:
 
 First install the Gnome Extension Manager
