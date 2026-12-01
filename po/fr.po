@@ -1,0 +1,116 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: screen-curtain@accessibility.local\n"
+"POT-Creation-Date: 2026-12-01 03:56+0000\n"
+"PO-Revision-Date: 2026-12-01 03:56+0000\n"
+"Language: fr\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Screen curtain is on"
+msgstr "Le rideau d'écran est activé"
+
+msgid "Screen curtain is off"
+msgstr "Le rideau d'écran est désactivé"
+
+msgid "Pointer inhibition is disabled"
+msgstr "Le blocage du pointeur est désactivé"
+
+msgid "Mouse cursor visible"
+msgstr "Curseur de la souris visible"
+
+msgid "Mouse cursor hidden"
+msgstr "Curseur de la souris masqué"
+
+msgid "Screen curtain on"
+msgstr "Rideau d'écran activé"
+
+msgid "Screen curtain off"
+msgstr "Rideau d'écran désactivé"
+
+msgid "Not set"
+msgstr "Non défini"
+
+msgid "not set"
+msgstr "non défini"
+
+msgid "Current shortcut:"
+msgstr "Raccourci actuel :"
+
+msgid "New accelerator…"
+msgstr "Nouveau raccourci…"
+
+msgid "Press Escape to cancel, or Backspace or Delete to clear."
+msgstr "Appuyez sur Échap pour annuler, ou sur Retour arrière ou Suppr pour effacer."
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "Clear Shortcut"
+msgstr "Effacer le raccourci"
+
+msgid "Set shortcut"
+msgstr "Définir le raccourci"
+
+msgid "Shortcut cleared. Press a new key combination, or choose Cancel to close."
+msgstr "Raccourci effacé. Appuyez sur une nouvelle combinaison de touches, ou choisissez Annuler pour fermer."
+
+msgid "General"
+msgstr "Général"
+
+msgid "Screen Curtain Toggle Shortcut"
+msgstr "Raccourci d'activation du rideau d'écran"
+
+msgid "Screen Curtain Toggle Keybind"
+msgstr "Combinaison de touches d'activation du rideau d'écran"
+
+msgid "Delete screen curtain toggle shortcut"
+msgstr "Supprimer le raccourci d'activation du rideau d'écran"
+
+msgid "Screen Curtain Status Announcement Shortcut"
+msgstr "Raccourci d'annonce de l'état du rideau d'écran"
+
+msgid "Screen Curtain Status Announcement Keybind"
+msgstr "Combinaison de touches d'annonce de l'état du rideau d'écran"
+
+msgid "Delete screen curtain status shortcut"
+msgstr "Supprimer le raccourci d'état du rideau d'écran"
+
+msgid "Mouse Visibility Shortcut"
+msgstr "Raccourci de visibilité de la souris"
+
+msgid "Mouse Visibility Keybind"
+msgstr "Combinaison de touches de visibilité de la souris"
+
+msgid "Delete mouse visibility shortcut"
+msgstr "Supprimer le raccourci de visibilité de la souris"
+
+msgid "Pointer Behavior"
+msgstr "Comportement du pointeur"
+
+msgid "Configure mouse cursor hiding and safety behaviour when the curtain is active"
+msgstr "Configure le masquage du curseur de la souris et le comportement sécurisé lorsque le rideau est actif"
+
+msgid "Enable Pointer Inhibition & Custom Cursor"
+msgstr "Activer le blocage du pointeur et le curseur personnalisé"
+
+msgid "Hides system cursor and enables custom mouse handling when curtain is active"
+msgstr "Masque le curseur système et active le contrôle personnalisé de la souris lorsque le rideau est actif"
+
+msgid "Voice Rate Settings"
+msgstr "Réglages de la vitesse de la voix"
+
+msgid "Voice Rate Adjustment"
+msgstr "Réglage de la vitesse de la voix"
+
+msgid "Alters the speech rate of the speech dispatcher voice output using up/down arrows or page up/page down"
+msgstr "Modifie la vitesse de lecture de la voix Speech Dispatcher avec les flèches haut et bas ou Page précédente et Page suivante"
+
+msgid "Voice rate"
+msgstr "Vitesse de la voix"
+
+msgid "Press Enter to set or change shortcut"
+msgstr "Appuyez sur Entrée pour définir ou modifier le raccourci"

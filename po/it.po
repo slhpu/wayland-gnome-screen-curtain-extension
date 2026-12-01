@@ -1,0 +1,116 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: screen-curtain@accessibility.local\n"
+"POT-Creation-Date: 2026-12-01 03:56+0000\n"
+"PO-Revision-Date: 2026-12-01 03:56+0000\n"
+"Language: it\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Screen curtain is on"
+msgstr "La cortina dello schermo è attiva"
+
+msgid "Screen curtain is off"
+msgstr "La cortina dello schermo è disattivata"
+
+msgid "Pointer inhibition is disabled"
+msgstr "Il blocco del puntatore è disattivato"
+
+msgid "Mouse cursor visible"
+msgstr "Cursore del mouse visibile"
+
+msgid "Mouse cursor hidden"
+msgstr "Cursore del mouse nascosto"
+
+msgid "Screen curtain on"
+msgstr "Cortina dello schermo attiva"
+
+msgid "Screen curtain off"
+msgstr "Cortina dello schermo disattivata"
+
+msgid "Not set"
+msgstr "Non impostato"
+
+msgid "not set"
+msgstr "non impostato"
+
+msgid "Current shortcut:"
+msgstr "Scorciatoia attuale:"
+
+msgid "New accelerator…"
+msgstr "Nuova scorciatoia…"
+
+msgid "Press Escape to cancel, or Backspace or Delete to clear."
+msgstr "Premi Esc per annullare, oppure Backspace o Canc per cancellare."
+
+msgid "Cancel"
+msgstr "Annulla"
+
+msgid "Clear Shortcut"
+msgstr "Cancella scorciatoia"
+
+msgid "Set shortcut"
+msgstr "Imposta scorciatoia"
+
+msgid "Shortcut cleared. Press a new key combination, or choose Cancel to close."
+msgstr "Scorciatoia cancellata. Premi una nuova combinazione di tasti oppure scegli Annulla per chiudere."
+
+msgid "General"
+msgstr "Generale"
+
+msgid "Screen Curtain Toggle Shortcut"
+msgstr "Scorciatoia per attivare o disattivare la cortina dello schermo"
+
+msgid "Screen Curtain Toggle Keybind"
+msgstr "Combinazione di tasti per attivare o disattivare la cortina dello schermo"
+
+msgid "Delete screen curtain toggle shortcut"
+msgstr "Elimina la scorciatoia per attivare o disattivare la cortina dello schermo"
+
+msgid "Screen Curtain Status Announcement Shortcut"
+msgstr "Scorciatoia per annunciare lo stato della cortina dello schermo"
+
+msgid "Screen Curtain Status Announcement Keybind"
+msgstr "Combinazione di tasti per annunciare lo stato della cortina dello schermo"
+
+msgid "Delete screen curtain status shortcut"
+msgstr "Elimina la scorciatoia per lo stato della cortina dello schermo"
+
+msgid "Mouse Visibility Shortcut"
+msgstr "Scorciatoia per la visibilità del mouse"
+
+msgid "Mouse Visibility Keybind"
+msgstr "Combinazione di tasti per la visibilità del mouse"
+
+msgid "Delete mouse visibility shortcut"
+msgstr "Elimina la scorciatoia per la visibilità del mouse"
+
+msgid "Pointer Behavior"
+msgstr "Comportamento del puntatore"
+
+msgid "Configure mouse cursor hiding and safety behaviour when the curtain is active"
+msgstr "Configura come viene nascosto il cursore del mouse e il comportamento protettivo quando la cortina è attiva"
+
+msgid "Enable Pointer Inhibition & Custom Cursor"
+msgstr "Attiva il blocco del puntatore e il cursore personalizzato"
+
+msgid "Hides system cursor and enables custom mouse handling when curtain is active"
+msgstr "Nasconde il cursore di sistema e attiva il controllo personalizzato del mouse quando la cortina è attiva"
+
+msgid "Voice Rate Settings"
+msgstr "Impostazioni della velocità della voce"
+
+msgid "Voice Rate Adjustment"
+msgstr "Regolazione della velocità della voce"
+
+msgid "Alters the speech rate of the speech dispatcher voice output using up/down arrows or page up/page down"
+msgstr "Modifica la velocità di lettura della voce di Speech Dispatcher con le frecce su e giù o Pag su e Pag giù"
+
+msgid "Voice rate"
+msgstr "Velocità della voce"
+
+msgid "Press Enter to set or change shortcut"
+msgstr "Premi Invio per impostare o modificare la scorciatoia"

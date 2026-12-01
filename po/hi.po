@@ -1,0 +1,116 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: screen-curtain@accessibility.local\n"
+"POT-Creation-Date: 2026-12-01 04:27+0000\n"
+"PO-Revision-Date: 2026-12-01 06:28+0000\n"
+"Language: hi\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Screen curtain is on"
+msgstr "स्क्रीन कर्टेन चालू है"
+
+msgid "Screen curtain is off"
+msgstr "स्क्रीन कर्टेन बंद है"
+
+msgid "Pointer inhibition is disabled"
+msgstr "पॉइंटर रोकना बंद है"
+
+msgid "Mouse cursor visible"
+msgstr "माउस कर्सर दिखाई दे रहा है"
+
+msgid "Mouse cursor hidden"
+msgstr "माउस कर्सर छिपा हुआ है"
+
+msgid "Screen curtain on"
+msgstr "स्क्रीन कर्टेन चालू"
+
+msgid "Screen curtain off"
+msgstr "स्क्रीन कर्टेन बंद"
+
+msgid "Not set"
+msgstr "सेट नहीं है"
+
+msgid "not set"
+msgstr "सेट नहीं है"
+
+msgid "Current shortcut:"
+msgstr "वर्तमान शॉर्टकट:"
+
+msgid "New accelerator…"
+msgstr "नया शॉर्टकट…"
+
+msgid "Press Escape to cancel, or Backspace or Delete to clear."
+msgstr "रद्द करने के लिए Escape दबाएं, या साफ़ करने के लिए Backspace या Delete दबाएं।"
+
+msgid "Cancel"
+msgstr "रद्द करें"
+
+msgid "Clear Shortcut"
+msgstr "शॉर्टकट साफ़ करें"
+
+msgid "Set shortcut"
+msgstr "शॉर्टकट सेट करें"
+
+msgid "Shortcut cleared. Press a new key combination, or choose Cancel to close."
+msgstr "शॉर्टकट साफ़ हो गया। नई कुंजी दबाएं, या बंद करने के लिए रद्द करें चुनें।"
+
+msgid "General"
+msgstr "सामान्य"
+
+msgid "Screen Curtain Toggle Shortcut"
+msgstr "स्क्रीन कर्टेन बदलने का शॉर्टकट"
+
+msgid "Screen Curtain Toggle Keybind"
+msgstr "स्क्रीन कर्टेन बदलने की कुंजी"
+
+msgid "Delete screen curtain toggle shortcut"
+msgstr "स्क्रीन कर्टेन बदलने का शॉर्टकट हटाएं"
+
+msgid "Screen Curtain Status Announcement Shortcut"
+msgstr "स्क्रीन कर्टेन की स्थिति बताने का शॉर्टकट"
+
+msgid "Screen Curtain Status Announcement Keybind"
+msgstr "स्क्रीन कर्टेन की स्थिति बताने की कुंजी"
+
+msgid "Delete screen curtain status shortcut"
+msgstr "स्क्रीन कर्टेन स्थिति शॉर्टकट हटाएं"
+
+msgid "Mouse Visibility Shortcut"
+msgstr "माउस दृश्यता शॉर्टकट"
+
+msgid "Mouse Visibility Keybind"
+msgstr "माउस दृश्यता कुंजी"
+
+msgid "Delete mouse visibility shortcut"
+msgstr "माउस दृश्यता शॉर्टकट हटाएं"
+
+msgid "Pointer Behavior"
+msgstr "पॉइंटर व्यवहार"
+
+msgid "Configure mouse cursor hiding and safety behaviour when the curtain is active"
+msgstr "स्क्रीन कर्टेन चालू होने पर माउस कर्सर छिपाने और सुरक्षा व्यवहार की सेटिंग करता है"
+
+msgid "Enable Pointer Inhibition & Custom Cursor"
+msgstr "पॉइंटर रोकना और कस्टम कर्सर चालू करें"
+
+msgid "Hides system cursor and enables custom mouse handling when curtain is active"
+msgstr "स्क्रीन कर्टेन चालू होने पर सिस्टम कर्सर छिपाता है और कस्टम माउस नियंत्रण चालू करता है"
+
+msgid "Voice Rate Settings"
+msgstr "आवाज़ की गति सेटिंग्स"
+
+msgid "Voice Rate Adjustment"
+msgstr "आवाज़ की गति समायोजन"
+
+msgid "Alters the speech rate of the speech dispatcher voice output using up/down arrows or page up/page down"
+msgstr "ऊपर और नीचे तीर कुंजियों या Page Up और Page Down से Speech Dispatcher आवाज़ की गति बदलता है"
+
+msgid "Voice rate"
+msgstr "आवाज़ की गति"
+
+msgid "Press Enter to set or change shortcut"
+msgstr "शॉर्टकट सेट करने या बदलने के लिए Enter दबाएं"

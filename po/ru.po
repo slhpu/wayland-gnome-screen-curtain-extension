@@ -1,0 +1,116 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: screen-curtain@accessibility.local\n"
+"POT-Creation-Date: 2026-12-01 03:56+0000\n"
+"PO-Revision-Date: 2026-12-01 03:56+0000\n"
+"Language: ru\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Screen curtain is on"
+msgstr "Экранная шторка включена"
+
+msgid "Screen curtain is off"
+msgstr "Экранная шторка выключена"
+
+msgid "Pointer inhibition is disabled"
+msgstr "Блокировка указателя отключена"
+
+msgid "Mouse cursor visible"
+msgstr "Курсор мыши виден"
+
+msgid "Mouse cursor hidden"
+msgstr "Курсор мыши скрыт"
+
+msgid "Screen curtain on"
+msgstr "Экранная шторка включена"
+
+msgid "Screen curtain off"
+msgstr "Экранная шторка выключена"
+
+msgid "Not set"
+msgstr "Не задано"
+
+msgid "not set"
+msgstr "не задано"
+
+msgid "Current shortcut:"
+msgstr "Текущее сочетание клавиш:"
+
+msgid "New accelerator…"
+msgstr "Новое сочетание клавиш…"
+
+msgid "Press Escape to cancel, or Backspace or Delete to clear."
+msgstr "Нажмите Escape для отмены или Backspace либо Delete для очистки."
+
+msgid "Cancel"
+msgstr "Отмена"
+
+msgid "Clear Shortcut"
+msgstr "Очистить сочетание клавиш"
+
+msgid "Set shortcut"
+msgstr "Задать сочетание клавиш"
+
+msgid "Shortcut cleared. Press a new key combination, or choose Cancel to close."
+msgstr "Сочетание клавиш очищено. Нажмите новую комбинацию клавиш или выберите «Отмена», чтобы закрыть."
+
+msgid "General"
+msgstr "Общие"
+
+msgid "Screen Curtain Toggle Shortcut"
+msgstr "Сочетание клавиш для переключения экранной шторки"
+
+msgid "Screen Curtain Toggle Keybind"
+msgstr "Комбинация клавиш для переключения экранной шторки"
+
+msgid "Delete screen curtain toggle shortcut"
+msgstr "Удалить сочетание клавиш для переключения экранной шторки"
+
+msgid "Screen Curtain Status Announcement Shortcut"
+msgstr "Сочетание клавиш для озвучивания состояния экранной шторки"
+
+msgid "Screen Curtain Status Announcement Keybind"
+msgstr "Комбинация клавиш для озвучивания состояния экранной шторки"
+
+msgid "Delete screen curtain status shortcut"
+msgstr "Удалить сочетание клавиш для состояния экранной шторки"
+
+msgid "Mouse Visibility Shortcut"
+msgstr "Сочетание клавиш для видимости мыши"
+
+msgid "Mouse Visibility Keybind"
+msgstr "Комбинация клавиш для видимости мыши"
+
+msgid "Delete mouse visibility shortcut"
+msgstr "Удалить сочетание клавиш для видимости мыши"
+
+msgid "Pointer Behavior"
+msgstr "Поведение указателя"
+
+msgid "Configure mouse cursor hiding and safety behaviour when the curtain is active"
+msgstr "Настройка скрытия курсора мыши и защитного поведения при активной шторке"
+
+msgid "Enable Pointer Inhibition & Custom Cursor"
+msgstr "Включить блокировку указателя и собственный курсор"
+
+msgid "Hides system cursor and enables custom mouse handling when curtain is active"
+msgstr "Скрывает системный курсор и включает собственную обработку мыши, когда шторка активна"
+
+msgid "Voice Rate Settings"
+msgstr "Настройки скорости речи"
+
+msgid "Voice Rate Adjustment"
+msgstr "Регулировка скорости речи"
+
+msgid "Alters the speech rate of the speech dispatcher voice output using up/down arrows or page up/page down"
+msgstr "Изменяет скорость речи голоса Speech Dispatcher стрелками вверх и вниз или клавишами Page Up и Page Down"
+
+msgid "Voice rate"
+msgstr "Скорость речи"
+
+msgid "Press Enter to set or change shortcut"
+msgstr "Нажмите Enter, чтобы задать или изменить сочетание клавиш"

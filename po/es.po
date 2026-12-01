@@ -1,0 +1,116 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: screen-curtain@accessibility.local\n"
+"POT-Creation-Date: 2026-12-01 03:56+0000\n"
+"PO-Revision-Date: 2026-12-01 03:56+0000\n"
+"Language: es\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Screen curtain is on"
+msgstr "La cortina de pantalla está activada"
+
+msgid "Screen curtain is off"
+msgstr "La cortina de pantalla está desactivada"
+
+msgid "Pointer inhibition is disabled"
+msgstr "El bloqueo del puntero está desactivado"
+
+msgid "Mouse cursor visible"
+msgstr "Cursor del ratón visible"
+
+msgid "Mouse cursor hidden"
+msgstr "Cursor del ratón oculto"
+
+msgid "Screen curtain on"
+msgstr "Cortina de pantalla activada"
+
+msgid "Screen curtain off"
+msgstr "Cortina de pantalla desactivada"
+
+msgid "Not set"
+msgstr "Sin asignar"
+
+msgid "not set"
+msgstr "sin asignar"
+
+msgid "Current shortcut:"
+msgstr "Atajo actual:"
+
+msgid "New accelerator…"
+msgstr "Nuevo atajo…"
+
+msgid "Press Escape to cancel, or Backspace or Delete to clear."
+msgstr "Pulse Escape para cancelar, o Retroceso o Supr para borrar."
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Clear Shortcut"
+msgstr "Borrar atajo"
+
+msgid "Set shortcut"
+msgstr "Establecer atajo"
+
+msgid "Shortcut cleared. Press a new key combination, or choose Cancel to close."
+msgstr "Atajo borrado. Pulse una nueva combinación de teclas o elija Cancelar para cerrar."
+
+msgid "General"
+msgstr "General"
+
+msgid "Screen Curtain Toggle Shortcut"
+msgstr "Atajo para alternar la cortina de pantalla"
+
+msgid "Screen Curtain Toggle Keybind"
+msgstr "Combinación de teclas para alternar la cortina de pantalla"
+
+msgid "Delete screen curtain toggle shortcut"
+msgstr "Eliminar el atajo para alternar la cortina de pantalla"
+
+msgid "Screen Curtain Status Announcement Shortcut"
+msgstr "Atajo para anunciar el estado de la cortina de pantalla"
+
+msgid "Screen Curtain Status Announcement Keybind"
+msgstr "Combinación de teclas para anunciar el estado de la cortina de pantalla"
+
+msgid "Delete screen curtain status shortcut"
+msgstr "Eliminar el atajo del estado de la cortina de pantalla"
+
+msgid "Mouse Visibility Shortcut"
+msgstr "Atajo de visibilidad del ratón"
+
+msgid "Mouse Visibility Keybind"
+msgstr "Combinación de teclas de visibilidad del ratón"
+
+msgid "Delete mouse visibility shortcut"
+msgstr "Eliminar el atajo de visibilidad del ratón"
+
+msgid "Pointer Behavior"
+msgstr "Comportamiento del puntero"
+
+msgid "Configure mouse cursor hiding and safety behaviour when the curtain is active"
+msgstr "Configura cómo se oculta el cursor del ratón y el comportamiento seguro cuando la cortina está activa"
+
+msgid "Enable Pointer Inhibition & Custom Cursor"
+msgstr "Activar el bloqueo del puntero y el cursor personalizado"
+
+msgid "Hides system cursor and enables custom mouse handling when curtain is active"
+msgstr "Oculta el cursor del sistema y activa el control personalizado del ratón cuando la cortina está activa"
+
+msgid "Voice Rate Settings"
+msgstr "Ajustes de velocidad de voz"
+
+msgid "Voice Rate Adjustment"
+msgstr "Ajuste de la velocidad de voz"
+
+msgid "Alters the speech rate of the speech dispatcher voice output using up/down arrows or page up/page down"
+msgstr "Modifica la velocidad de lectura de la voz de Speech Dispatcher con las flechas arriba y abajo o Re Pág y Av Pág"
+
+msgid "Voice rate"
+msgstr "Velocidad de voz"
+
+msgid "Press Enter to set or change shortcut"
+msgstr "Pulse Intro para establecer o cambiar el atajo"

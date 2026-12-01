@@ -1,0 +1,116 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: screen-curtain@accessibility.local\n"
+"POT-Creation-Date: 2026-12-01 04:27+0000\n"
+"PO-Revision-Date: 2026-12-01 06:28+0000\n"
+"Language: zh_CN\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Screen curtain is on"
+msgstr "黑屏幕帘已开启"
+
+msgid "Screen curtain is off"
+msgstr "黑屏幕帘已关闭"
+
+msgid "Pointer inhibition is disabled"
+msgstr "指针锁定已关闭"
+
+msgid "Mouse cursor visible"
+msgstr "鼠标光标可见"
+
+msgid "Mouse cursor hidden"
+msgstr "鼠标光标已隐藏"
+
+msgid "Screen curtain on"
+msgstr "黑屏幕帘开启"
+
+msgid "Screen curtain off"
+msgstr "黑屏幕帘关闭"
+
+msgid "Not set"
+msgstr "未设置"
+
+msgid "not set"
+msgstr "未设置"
+
+msgid "Current shortcut:"
+msgstr "当前快捷键："
+
+msgid "New accelerator…"
+msgstr "新快捷键…"
+
+msgid "Press Escape to cancel, or Backspace or Delete to clear."
+msgstr "按 Escape 取消，或按 Backspace 或 Delete 清除。"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Clear Shortcut"
+msgstr "清除快捷键"
+
+msgid "Set shortcut"
+msgstr "设置快捷键"
+
+msgid "Shortcut cleared. Press a new key combination, or choose Cancel to close."
+msgstr "快捷键已清除。请按新的组合键，或选择取消以关闭。"
+
+msgid "General"
+msgstr "常规"
+
+msgid "Screen Curtain Toggle Shortcut"
+msgstr "切换黑屏幕帘快捷键"
+
+msgid "Screen Curtain Toggle Keybind"
+msgstr "切换黑屏幕帘按键"
+
+msgid "Delete screen curtain toggle shortcut"
+msgstr "删除切换黑屏幕帘快捷键"
+
+msgid "Screen Curtain Status Announcement Shortcut"
+msgstr "播报黑屏幕帘状态快捷键"
+
+msgid "Screen Curtain Status Announcement Keybind"
+msgstr "播报黑屏幕帘状态按键"
+
+msgid "Delete screen curtain status shortcut"
+msgstr "删除黑屏幕帘状态快捷键"
+
+msgid "Mouse Visibility Shortcut"
+msgstr "鼠标可见性快捷键"
+
+msgid "Mouse Visibility Keybind"
+msgstr "鼠标可见性按键"
+
+msgid "Delete mouse visibility shortcut"
+msgstr "删除鼠标可见性快捷键"
+
+msgid "Pointer Behavior"
+msgstr "指针行为"
+
+msgid "Configure mouse cursor hiding and safety behaviour when the curtain is active"
+msgstr "设置黑屏幕帘开启时的鼠标光标隐藏方式和安全行为"
+
+msgid "Enable Pointer Inhibition & Custom Cursor"
+msgstr "启用指针锁定和自定义光标"
+
+msgid "Hides system cursor and enables custom mouse handling when curtain is active"
+msgstr "黑屏幕帘开启时隐藏系统光标并启用自定义鼠标控制"
+
+msgid "Voice Rate Settings"
+msgstr "语速设置"
+
+msgid "Voice Rate Adjustment"
+msgstr "语速调整"
+
+msgid "Alters the speech rate of the speech dispatcher voice output using up/down arrows or page up/page down"
+msgstr "使用上下方向键或 Page Up 和 Page Down 调整 Speech Dispatcher 语音输出的速度"
+
+msgid "Voice rate"
+msgstr "语速"
+
+msgid "Press Enter to set or change shortcut"
+msgstr "按 Enter 设置或更改快捷键"

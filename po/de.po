@@ -1,0 +1,116 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: screen-curtain@accessibility.local\n"
+"POT-Creation-Date: 2026-12-01 03:56+0000\n"
+"PO-Revision-Date: 2026-12-01 03:56+0000\n"
+"Language: de\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Screen curtain is on"
+msgstr "Der Bildschirmvorhang ist an"
+
+msgid "Screen curtain is off"
+msgstr "Der Bildschirmvorhang ist aus"
+
+msgid "Pointer inhibition is disabled"
+msgstr "Zeigersperre ist deaktiviert"
+
+msgid "Mouse cursor visible"
+msgstr "Mauszeiger sichtbar"
+
+msgid "Mouse cursor hidden"
+msgstr "Mauszeiger ausgeblendet"
+
+msgid "Screen curtain on"
+msgstr "Bildschirmvorhang an"
+
+msgid "Screen curtain off"
+msgstr "Bildschirmvorhang aus"
+
+msgid "Not set"
+msgstr "Nicht festgelegt"
+
+msgid "not set"
+msgstr "nicht festgelegt"
+
+msgid "Current shortcut:"
+msgstr "Aktuelles Tastenkürzel:"
+
+msgid "New accelerator…"
+msgstr "Neues Tastenkürzel …"
+
+msgid "Press Escape to cancel, or Backspace or Delete to clear."
+msgstr "Drücken Sie Esc zum Abbrechen oder Backspace bzw. Entf zum Löschen."
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Clear Shortcut"
+msgstr "Tastenkürzel löschen"
+
+msgid "Set shortcut"
+msgstr "Tastenkürzel festlegen"
+
+msgid "Shortcut cleared. Press a new key combination, or choose Cancel to close."
+msgstr "Tastenkürzel gelöscht. Drücken Sie eine neue Tastenkombination oder wählen Sie »Abbrechen«, um zu schließen."
+
+msgid "General"
+msgstr "Allgemein"
+
+msgid "Screen Curtain Toggle Shortcut"
+msgstr "Tastenkürzel zum Umschalten des Bildschirmvorhangs"
+
+msgid "Screen Curtain Toggle Keybind"
+msgstr "Tastenkombination zum Umschalten des Bildschirmvorhangs"
+
+msgid "Delete screen curtain toggle shortcut"
+msgstr "Tastenkürzel zum Umschalten des Bildschirmvorhangs löschen"
+
+msgid "Screen Curtain Status Announcement Shortcut"
+msgstr "Tastenkürzel zur Statusansage des Bildschirmvorhangs"
+
+msgid "Screen Curtain Status Announcement Keybind"
+msgstr "Tastenkombination zur Statusansage des Bildschirmvorhangs"
+
+msgid "Delete screen curtain status shortcut"
+msgstr "Tastenkürzel für den Status des Bildschirmvorhangs löschen"
+
+msgid "Mouse Visibility Shortcut"
+msgstr "Tastenkürzel für die Mauszeigersichtbarkeit"
+
+msgid "Mouse Visibility Keybind"
+msgstr "Tastenkombination für die Mauszeigersichtbarkeit"
+
+msgid "Delete mouse visibility shortcut"
+msgstr "Tastenkürzel für die Mauszeigersichtbarkeit löschen"
+
+msgid "Pointer Behavior"
+msgstr "Zeigerverhalten"
+
+msgid "Configure mouse cursor hiding and safety behaviour when the curtain is active"
+msgstr "Legt das Ausblenden des Mauszeigers und das Sicherheitsverhalten bei aktivem Bildschirmvorhang fest"
+
+msgid "Enable Pointer Inhibition & Custom Cursor"
+msgstr "Zeigersperre und eigenen Mauszeiger aktivieren"
+
+msgid "Hides system cursor and enables custom mouse handling when curtain is active"
+msgstr "Blendet den Systemmauszeiger aus und aktiviert eine eigene Maussteuerung, solange der Vorhang aktiv ist"
+
+msgid "Voice Rate Settings"
+msgstr "Einstellungen zur Sprechgeschwindigkeit"
+
+msgid "Voice Rate Adjustment"
+msgstr "Sprechgeschwindigkeit anpassen"
+
+msgid "Alters the speech rate of the speech dispatcher voice output using up/down arrows or page up/page down"
+msgstr "Ändert die Sprechgeschwindigkeit der Speech-Dispatcher-Stimme mit den Pfeiltasten nach oben und unten oder Bild auf und Bild ab"
+
+msgid "Voice rate"
+msgstr "Sprechgeschwindigkeit"
+
+msgid "Press Enter to set or change shortcut"
+msgstr "Drücken Sie die Eingabetaste, um das Tastenkürzel festzulegen oder zu ändern"

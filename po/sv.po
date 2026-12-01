@@ -1,0 +1,116 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: screen-curtain@accessibility.local\n"
+"POT-Creation-Date: 2026-12-01 04:27+0000\n"
+"PO-Revision-Date: 2026-12-01 04:27+0000\n"
+"Language: sv\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Screen curtain is on"
+msgstr "Skärmridån är på"
+
+msgid "Screen curtain is off"
+msgstr "Skärmridån är av"
+
+msgid "Pointer inhibition is disabled"
+msgstr "Pekarspärren är inaktiverad"
+
+msgid "Mouse cursor visible"
+msgstr "Muspekaren är synlig"
+
+msgid "Mouse cursor hidden"
+msgstr "Muspekaren är dold"
+
+msgid "Screen curtain on"
+msgstr "Skärmridå på"
+
+msgid "Screen curtain off"
+msgstr "Skärmridå av"
+
+msgid "Not set"
+msgstr "Inte angiven"
+
+msgid "not set"
+msgstr "inte angiven"
+
+msgid "Current shortcut:"
+msgstr "Aktuell genväg:"
+
+msgid "New accelerator…"
+msgstr "Ny genväg…"
+
+msgid "Press Escape to cancel, or Backspace or Delete to clear."
+msgstr "Tryck på Escape för att avbryta, eller Backspace eller Delete för att rensa."
+
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgid "Clear Shortcut"
+msgstr "Rensa genväg"
+
+msgid "Set shortcut"
+msgstr "Ange genväg"
+
+msgid "Shortcut cleared. Press a new key combination, or choose Cancel to close."
+msgstr "Genvägen har rensats. Tryck på en ny tangentkombination eller välj Avbryt för att stänga."
+
+msgid "General"
+msgstr "Allmänt"
+
+msgid "Screen Curtain Toggle Shortcut"
+msgstr "Genväg för att växla skärmridån"
+
+msgid "Screen Curtain Toggle Keybind"
+msgstr "Tangentkombination för att växla skärmridån"
+
+msgid "Delete screen curtain toggle shortcut"
+msgstr "Ta bort genvägen för att växla skärmridån"
+
+msgid "Screen Curtain Status Announcement Shortcut"
+msgstr "Genväg för att läsa upp skärmridåns status"
+
+msgid "Screen Curtain Status Announcement Keybind"
+msgstr "Tangentkombination för att läsa upp skärmridåns status"
+
+msgid "Delete screen curtain status shortcut"
+msgstr "Ta bort genvägen för skärmridåns status"
+
+msgid "Mouse Visibility Shortcut"
+msgstr "Genväg för muspekarens synlighet"
+
+msgid "Mouse Visibility Keybind"
+msgstr "Tangentkombination för muspekarens synlighet"
+
+msgid "Delete mouse visibility shortcut"
+msgstr "Ta bort genvägen för muspekarens synlighet"
+
+msgid "Pointer Behavior"
+msgstr "Pekarbeteende"
+
+msgid "Configure mouse cursor hiding and safety behaviour when the curtain is active"
+msgstr "Ställer in hur muspekaren döljs och hur skyddet fungerar när skärmridån är aktiv"
+
+msgid "Enable Pointer Inhibition & Custom Cursor"
+msgstr "Aktivera pekarspärr och egen pekare"
+
+msgid "Hides system cursor and enables custom mouse handling when curtain is active"
+msgstr "Döljer systempekaren och aktiverar egen mushantering när skärmridån är aktiv"
+
+msgid "Voice Rate Settings"
+msgstr "Inställningar för talhastighet"
+
+msgid "Voice Rate Adjustment"
+msgstr "Justering av talhastighet"
+
+msgid "Alters the speech rate of the speech dispatcher voice output using up/down arrows or page up/page down"
+msgstr "Ändrar talhastigheten för Speech Dispatcher-rösten med upp- och nedpilarna eller Page Up och Page Down"
+
+msgid "Voice rate"
+msgstr "Talhastighet"
+
+msgid "Press Enter to set or change shortcut"
+msgstr "Tryck på Enter för att ange eller ändra genvägen"

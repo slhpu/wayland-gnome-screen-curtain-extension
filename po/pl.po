@@ -1,0 +1,116 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: screen-curtain@accessibility.local\n"
+"POT-Creation-Date: 2026-12-01 04:27+0000\n"
+"PO-Revision-Date: 2026-12-01 04:27+0000\n"
+"Language: pl\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+msgid "Screen curtain is on"
+msgstr "Kurtyna ekranu jest włączona"
+
+msgid "Screen curtain is off"
+msgstr "Kurtyna ekranu jest wyłączona"
+
+msgid "Pointer inhibition is disabled"
+msgstr "Blokada wskaźnika jest wyłączona"
+
+msgid "Mouse cursor visible"
+msgstr "Kursor myszy widoczny"
+
+msgid "Mouse cursor hidden"
+msgstr "Kursor myszy ukryty"
+
+msgid "Screen curtain on"
+msgstr "Kurtyna ekranu włączona"
+
+msgid "Screen curtain off"
+msgstr "Kurtyna ekranu wyłączona"
+
+msgid "Not set"
+msgstr "Nie ustawiono"
+
+msgid "not set"
+msgstr "nie ustawiono"
+
+msgid "Current shortcut:"
+msgstr "Bieżący skrót:"
+
+msgid "New accelerator…"
+msgstr "Nowy skrót…"
+
+msgid "Press Escape to cancel, or Backspace or Delete to clear."
+msgstr "Naciśnij Escape, aby anulować, lub Backspace albo Delete, aby wyczyścić."
+
+msgid "Cancel"
+msgstr "Anuluj"
+
+msgid "Clear Shortcut"
+msgstr "Wyczyść skrót"
+
+msgid "Set shortcut"
+msgstr "Ustaw skrót"
+
+msgid "Shortcut cleared. Press a new key combination, or choose Cancel to close."
+msgstr "Skrót wyczyszczony. Naciśnij nową kombinację klawiszy lub wybierz Anuluj, aby zamknąć."
+
+msgid "General"
+msgstr "Ogólne"
+
+msgid "Screen Curtain Toggle Shortcut"
+msgstr "Skrót przełączający kurtynę ekranu"
+
+msgid "Screen Curtain Toggle Keybind"
+msgstr "Kombinacja klawiszy przełączająca kurtynę ekranu"
+
+msgid "Delete screen curtain toggle shortcut"
+msgstr "Usuń skrót przełączający kurtynę ekranu"
+
+msgid "Screen Curtain Status Announcement Shortcut"
+msgstr "Skrót odczytujący stan kurtyny ekranu"
+
+msgid "Screen Curtain Status Announcement Keybind"
+msgstr "Kombinacja klawiszy odczytująca stan kurtyny ekranu"
+
+msgid "Delete screen curtain status shortcut"
+msgstr "Usuń skrót stanu kurtyny ekranu"
+
+msgid "Mouse Visibility Shortcut"
+msgstr "Skrót widoczności myszy"
+
+msgid "Mouse Visibility Keybind"
+msgstr "Kombinacja klawiszy widoczności myszy"
+
+msgid "Delete mouse visibility shortcut"
+msgstr "Usuń skrót widoczności myszy"
+
+msgid "Pointer Behavior"
+msgstr "Zachowanie wskaźnika"
+
+msgid "Configure mouse cursor hiding and safety behaviour when the curtain is active"
+msgstr "Określa ukrywanie kursora myszy i zachowanie bezpieczeństwa, gdy kurtyna jest aktywna"
+
+msgid "Enable Pointer Inhibition & Custom Cursor"
+msgstr "Włącz blokadę wskaźnika i własny kursor"
+
+msgid "Hides system cursor and enables custom mouse handling when curtain is active"
+msgstr "Ukrywa kursor systemowy i włącza własną obsługę myszy, gdy kurtyna jest aktywna"
+
+msgid "Voice Rate Settings"
+msgstr "Ustawienia szybkości mowy"
+
+msgid "Voice Rate Adjustment"
+msgstr "Regulacja szybkości mowy"
+
+msgid "Alters the speech rate of the speech dispatcher voice output using up/down arrows or page up/page down"
+msgstr "Zmienia szybkość mowy głosu Speech Dispatcher strzałkami w górę i w dół lub klawiszami Page Up i Page Down"
+
+msgid "Voice rate"
+msgstr "Szybkość mowy"
+
+msgid "Press Enter to set or change shortcut"
+msgstr "Naciśnij Enter, aby ustawić lub zmienić skrót"
