@@ -10,7 +10,7 @@ import Meta from 'gi://Meta';
 import Shell from 'gi://Shell';
 import Clutter from 'gi://Clutter';
 import GObject from 'gi://GObject';
-import { Extension } from 'resource:///org/gnome/shell/extensions/extension.js';
+import { Extension, gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
 // Values used for persisting/restoring brightness safely.
@@ -224,9 +224,9 @@ export default class ScreenCurtainExtension extends Extension {
                 this._syncCurtain();
                 // Report the wanted state so it is still correct while locked
                 if (this._isCurtainWanted()) {
-                    this._speakFeedback('Screen curtain is on');
+                    this._speakFeedback(_('Screen curtain is on'));
                 } else {
-                    this._speakFeedback('Screen curtain is off');
+                    this._speakFeedback(_('Screen curtain is off'));
                 }
             }
         );
@@ -239,7 +239,7 @@ export default class ScreenCurtainExtension extends Extension {
             Shell.ActionMode.ALL,
             () => {
                 if (!this._settings.get_boolean('pointer-inhibition')) {
-                    this._speakFeedback('Pointer inhibition is disabled');
+                    this._speakFeedback(_('Pointer inhibition is disabled'));
                     return;
                 }
 
@@ -248,13 +248,13 @@ export default class ScreenCurtainExtension extends Extension {
                     this._userForcedMouseVisible = !this._userForcedMouseVisible;
                     this._updateMouseInhibitionState();
                     if (this._userForcedMouseVisible) {
-                        this._speakFeedback('mouse cursor visible');
+                        this._speakFeedback(_('Mouse cursor visible'));
                     } else {
-                        this._speakFeedback('mouse cursor hidden');
+                        this._speakFeedback(_('Mouse cursor hidden'));
                     }
                 } else {
                     // When curtain is off, shortcut output must be "screen curtain is off"
-                    this._speakFeedback('screen curtain is off');
+                    this._speakFeedback(_('Screen curtain is off'));
                 }
             }
         );
@@ -958,13 +958,13 @@ export default class ScreenCurtainExtension extends Extension {
                 this._drawCurtainLayers();
                 this._setBrightnessToZero();
             }
-            this._speakFeedback('Screen curtain on');
+            this._speakFeedback(_('Screen curtain on'));
         } else {
             // Guarantee mouse is always visible when turning the curtain off
             this._userForcedMouseVisible = false;
             this._restoreBrightness();
             this._clearCurtainLayers();
-            this._speakFeedback('Screen curtain off');
+            this._speakFeedback(_('Screen curtain off'));
         }
     }
 
@@ -1192,7 +1192,7 @@ export default class ScreenCurtainExtension extends Extension {
         if (!this._settings) return;
         // spd-say accepts -100..100; clamp so an out-of-range setting cannot break speech
         const rate = Math.max(-100, Math.min(100, this._settings.get_int('speech-rate'))).toString();
-        const argv = ['spd-say', '-P', 'notification', '-r', rate, message];
+        const argv = ['spd-say', '-P', 'notification', '-r', rate, '--', message];
 
         try {
             let proc = new Gio.Subprocess({
