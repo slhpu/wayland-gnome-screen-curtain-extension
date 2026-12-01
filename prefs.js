@@ -1,4 +1,5 @@
 import Gio from 'gi://Gio';
+import GLib from 'gi://GLib';
 import Adw from 'gi://Adw';
 import Gtk from 'gi://Gtk';
 import Gdk from 'gi://Gdk';
@@ -40,7 +41,7 @@ const ShortcutSettingWidget = GObject.registerClass({
             vexpand: false
         });
 
-        this.shortLabel = new Gtk.ShortcutLabel({
+        this.shortLabel = new Adw.ShortcutLabel({
             disabled_text: _('Not set'),
             valign: Gtk.Align.CENTER,
             hexpand: false,
@@ -54,10 +55,29 @@ const ShortcutSettingWidget = GObject.registerClass({
         // Keep the label in sync with the 'shortcut' property
         this.bind_property('shortcut', this.shortLabel, 'accelerator', GObject.BindingFlags.DEFAULT);
 
+        // Screen readers do not read suffix widgets, so mirror the shortcut into the visible
+        // subtitle (which Orca does read) whenever it changes
+        this.connect('notify::shortcut', () => this._updateSubtitle());
+
         const [savedAccel] = this._settings.get_strv(this._key);
         this.shortcut = savedAccel || '';
+        this._updateSubtitle();
 
         this.add_suffix(this.shortcutBox);
+    }
+
+    // Show the current shortcut in the subtitle so Orca speaks it when the row is focused
+    _updateSubtitle() {
+        let current = _('not set');
+        if (this.shortcut) {
+            const [ok, keyval, mods] = Gtk.accelerator_parse(this.shortcut);
+            if (ok && keyval)
+                current = Gtk.accelerator_get_label(keyval, mods);
+        }
+
+        // Subtitles are parsed as Pango markup, so escape characters such as < and &
+        this.subtitle = GLib.markup_escape_text(
+            `${_('Current shortcut:')} ${current}. ${this._description}`, -1);
     }
 
     // True if a non-empty accelerator is stored in GSettings
@@ -73,9 +93,9 @@ const ShortcutSettingWidget = GObject.registerClass({
 
     // Open a small modal dialog that waits for the new key combination
     _onActivated() {
-        // If the dialog is somehow already open, just bring it forward
+        // If the dialog is somehow already open, just move focus back into it
         if (this._editor) {
-            this._editor.present();
+            this._editor.grab_focus();
             return;
         }
 
@@ -110,28 +130,26 @@ const ShortcutSettingWidget = GObject.registerClass({
         content.child = buttonBox;
         this._editorPage = content;
 
-        // Adw.Window has no titlebar of its own: wrap the content in a ToolbarView with a
-        // HeaderBar so there is a title, a close button and standard window chrome.
+        // Adw.Dialog has no titlebar of its own: wrap the content in a ToolbarView with a
+        // HeaderBar so there is a title and a close button.
         const toolbar = new Adw.ToolbarView({ content });
         toolbar.add_top_bar(new Adw.HeaderBar());
 
-        this._editor = new Adw.Window({
+        // Adw.Dialog is modal and attached to its parent by present(), so no transient_for
+        this._editor = new Adw.Dialog({
             title: _('Set shortcut'),
-            modal: true,
-            transient_for: this.get_root(),
-            default_width: 480,
-            default_height: 320,
-            content: toolbar
+            content_width: 480,
+            content_height: 320,
+            child: toolbar
         });
 
-        // Forget the reference as soon as the window starts closing. 'close-request' is emitted
-        // synchronously by close()
+        // Forget the references once the dialog has closed ('closed' fires after any close,
+        // including the header bar button and Escape)
         const editor = this._editor;
-        editor.connect('close-request', () => {
+        editor.connect('closed', () => {
             if (this._editor === editor)
                 this._editor = null;
             this._editorPage = null;
-            return false;
         });
 
         // CAPTURE phase: this controller sees every key BEFORE any child widget (such as the
@@ -140,15 +158,14 @@ const ShortcutSettingWidget = GObject.registerClass({
         ctl.set_propagation_phase(Gtk.PropagationPhase.CAPTURE);
         this._editor.add_controller(ctl);
         ctl.connect('key-pressed', this._onKeyPressed.bind(this));
-        this._editor.present();
+        this._editor.present(this.get_root());
     }
 
     // Safely close the dialog if it exists
     _closeEditor() {
         const editor = this._editor;
         if (editor) {
-            // Clear the reference first, then close; close() destroys the window because
-            // hide_on_close is off
+            // Clear the references first, then close the dialog
             this._editor = null;
             this._editorPage = null;
             editor.close();
