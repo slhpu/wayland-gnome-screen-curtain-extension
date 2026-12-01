@@ -4,5 +4,6 @@
 	"description": "Draws an opaque black curtain over the screen layer with adjustable Speech Dispatcher feedback.",
 	"shell-version": [ "50", "51" ],
 	"url": "",
+	"gettext-domain": "screen-curtain@accessibility.local",
 	"settings-schema": "org.gnome.shell.extensions.screen-curtain" 
 }
