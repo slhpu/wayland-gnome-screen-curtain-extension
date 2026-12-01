@@ -173,6 +173,8 @@ On Ubuntu.
 sudo apt update && sudo apt install git
 ``` 
 
+Now clone the repository.
+
 ```
 git clone https://github.com/slhpu/wayland-gnome-screen-curtain-extension.git ~/.local/share/gnome-shell/extensions/screen-curtain@accessibility.local
 ```
@@ -189,7 +191,7 @@ You should see the following output:
 gschemas.compiled  org.gnome.shell.extensions.screen-curtain.gschema.xml
 ```
 
-if `gschemas.compiled` is not their, compile the schema.
+if `gschemas.compiled` is not there, compile the schema.
 
 ```
 glib-compile-schemas ~/.local/share/gnome-shell/extensions/screen-curtain@accessibility.local/schemas/
@@ -208,10 +210,6 @@ Helpful Wayland Orca tips:
 1. Orca does not work perfectly in Wayland yet, so it's useful to have a reset script tied to a keyboard shortcut, I use the below script, which you can copy and save, then give it execute permissions:
 
 ```
-chmod +x name-of-script.sh
-```
-
-```
 #!/bin/bash
 pkill -9 -u "$USER" -x orca
 pkill -9 -u "$USER" -f 'speech-dispatcher'
@@ -222,6 +220,13 @@ sleep 1
 # spd-say -r 60 "speech reset" >/dev/null 2>&1
 setsid orca >/dev/null 2>&1 &
 ```
+
+Save this script somewhere useful like a Scripts folder in your home directory, navigate to that directory and run.
+
+```
+chmod +x name-of-script.sh
+```
+
 Go to settings > Keyboard > Keyboard Shortcuts > Custom Keyboard Shortcuts
 
 Add a new shortcut and call it what you want, in the command field enter the full path to the script e.g. /home/YOUR_USER_NAME/Scripts/name-of-script.sh
