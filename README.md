@@ -49,19 +49,33 @@ This is not a hard requirement, the extension will check your PATH environment v
 Depending on your system and hardware backlight device brighnessctl may not have the permissions to run from within the extension even if it is installed. You can check this after installing the extension by following the installation instructions.
 
 ## Features:
+
 - Customizable keyboard shortcuts in preferences to toggle the screen curtain and check the screen curtain state.
+
 By default these are:
+
 Toggle screen curtain; `Ctrl + Alt + M`
+
 Check screen curtain status; `Ctrl + Super + M`
+
 - Customizable keyboard shortcut in preferences to toggle mouse inhibition while the curtain is active.
+
 By default this is: `Ctrl + Alt + U`
+
 - Toggle switch in preferences to disable or enable mouse inhibition entirely for mouse tracking and flat review if you ever run into any issues.
+
 - Customizable voice rate slider in preferences to change the voice rate.
+
 - Pure black curtain overlays mapped across all active monitors.
+
 - Hardware backlight dimming via brightnessctl integration.
+
 - Wayland unredirect inhibition to prevent fullscreen windows from bypassing the compositor layer.
+
 - Automatic sleep, suspend, and lock screen state safety handling.
+
 - Speech Dispatcher audio feedback for curtain state changes.
+
 - gettext locale language support for the following languages, although no guarantees on the translations:
     - Spanish
     - Italian
