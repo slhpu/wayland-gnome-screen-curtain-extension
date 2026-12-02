@@ -3,7 +3,7 @@
 	"name": "Screen Curtain Layer", 
 	"description": "Draws an opaque black curtain over the screen layer with adjustable Speech Dispatcher feedback.",
 	"shell-version": [ "50", "51" ],
-	"url": "",
+	"url": "https://github.com/slhpu/wayland-gnome-screen-curtain-extension",
 	"gettext-domain": "screen-curtain@accessibility.local",
 	"settings-schema": "org.gnome.shell.extensions.screen-curtain" 
 }
