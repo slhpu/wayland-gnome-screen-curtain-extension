@@ -1,10 +1,10 @@
-Wayland Screen Curtain for Accessibility and Privacy
+# Wayland Screen Curtain for Accessibility and Privacy
 
 A GNOME Shell extension built for Wayland compositors that creates a pure black screen blackout overlay, dims the hardware backlight while the screen curtain is active using brightnessctl, suppresses mouse cursor visibility, and delivers Speech Dispatcher audio feedback.
 
-Prerequisites:
+## Prerequisites:
 
-Wayland session, this has only been tested for gnome 50 and 51, but may also work on earlier gnome wayland sessions if you change the metadata.json file to accommodate the version.
+Gnome Wayland session, this has only been tested for gnome 50 and 51, but may also work on earlier gnome wayland sessions if you change the metadata.json file to accommodate the version.
 
 Gnome Extension Manager, you will need the extension manager installed to access the preferences window.
 
@@ -48,48 +48,33 @@ This is not a hard requirement, the extension will check your PATH environment v
 
 Depending on your system and hardware backlight device brighnessctl may not have the permissions to run from within the extension even if it is installed. You can check this after installing the extension by following the installation instructions.
 
-Features:
-
-Customizable keyboard shortcuts in preferences to toggle the screen curtain and check the screen curtain state.
-
+## Features:
+- Customizable keyboard shortcuts in preferences to toggle the screen curtain and check the screen curtain state.
 By default these are:
-
 Toggle screen curtain; `Ctrl + Alt + M`
-
 Check screen curtain status; `Ctrl + Super + M`
-
-Customizable keyboard shortcut in preferences to toggle mouse inhibition while the curtain is active.
-
+- Customizable keyboard shortcut in preferences to toggle mouse inhibition while the curtain is active.
 By default this is: `Ctrl + Alt + U`
+- Toggle switch in preferences to disable or enable mouse inhibition entirely for mouse tracking and flat review if you ever run into any issues.
+- Customizable voice rate slider in preferences to change the voice rate.
+- Pure black curtain overlays mapped across all active monitors.
+- Hardware backlight dimming via brightnessctl integration.
+- Wayland unredirect inhibition to prevent fullscreen windows from bypassing the compositor layer.
+- Automatic sleep, suspend, and lock screen state safety handling.
+- Speech Dispatcher audio feedback for curtain state changes.
+- gettext locale language support for the following languages, although no guarantees on the translations:
+    - Spanish
+    - Italian
+    - French
+    - Russian
+    - German
+    - Brazilian Portuguese
+    - Simplified Chinese
+    - Polish
+    - Swedish
+    - Hindi
 
-Toggle switch in preferences to disable or enable mouse inhibition entirely for mouse tracking and flat review if you ever run into any issues.
-
-Customizable voice rate slider in preferences to change the voice rate.
-
-Pure black curtain overlays mapped across all active monitors.
-
-Hardware backlight dimming via brightnessctl integration.
-
-Wayland unredirect inhibition to prevent fullscreen windows from bypassing the compositor layer.
-
-Automatic sleep, suspend, and lock screen state safety handling.
-
-Speech Dispatcher audio feedback for curtain state changes.
-
-gettext locale language support for the following languages, although no guarantees on the translations:
-
-- Spanish
-- Italian
-- French
-- Russian
-- German
-- Brazilian Portuguese
-- Simplified Chinese
-- Polish
-- Swedish
-- Hindi
-
-Installation:
+## Installation:
 
 First install the Gnome Extension Manager
 
@@ -218,7 +203,7 @@ Enable the extension using Extension Manager or via terminal:
 gnome-extensions enable screen-curtain@accessibility.local
 ```
 
-Helpful Wayland Orca tips:
+## Helpful Wayland Orca tips:
 
 1. Orca does not work perfectly in Wayland yet, so it's useful to have a reset script tied to a keyboard shortcut, I use the below script, which you can copy and save, then give it execute permissions:
 
@@ -250,9 +235,13 @@ Choose a keyboard shortcut and press add.
 
 Go to Orca settings > Commands > Flat Review > Show Flat Review Contents and set a shortcut for it.
 
-License: This project is licensed under the GNU General Public License v3.0.								
+## License 
 
-About: This extension was built using the help of AI tools, but has been checked and edited by the author.
+This project is licensed under the GNU General Public License v3.0.								
+
+## About 
+
+This extension was built using the help of AI tools, but has been checked and edited by the author.
 
 I will not be updating this extension regularly except for my own personal use as I do not have the time or expertise to commit to professional level extension maintenance.
 If you would like to fork this extension and package it for download in the gnome extension manager then please feel free to do so with my thanks.
