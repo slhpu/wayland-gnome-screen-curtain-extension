@@ -87,6 +87,7 @@ By default this is: `Ctrl + Alt + U`
     - Polish
     - Swedish
     - Hindi
+    - Arabic
 
 ## Installation:
 
