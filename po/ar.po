@@ -1,0 +1,169 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: screen-curtain@accessibility.local\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 09:54+1000\n"
+"PO-Revision-Date: 2026-12-03 10:17+1000\n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
+"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
+
+#: extension.js:227
+msgid "Screen curtain is on"
+msgstr "ستارة الشاشة قيد التشغيل"
+
+#: extension.js:229 extension.js:257
+msgid "Screen curtain is off"
+msgstr "ستارة الشاشة متوقفة"
+
+#: extension.js:242
+msgid "Pointer inhibition is disabled"
+msgstr "منع المؤشر معطّل"
+
+#: extension.js:251
+msgid "Mouse cursor visible"
+msgstr "مؤشر الماوس مرئي"
+
+#: extension.js:253
+msgid "Mouse cursor hidden"
+msgstr "مؤشر الماوس مخفي"
+
+#: extension.js:961
+msgid "Screen curtain on"
+msgstr "ستارة الشاشة قيد التشغيل"
+
+#: extension.js:967
+msgid "Screen curtain off"
+msgstr "ستارة الشاشة متوقفة"
+
+#: prefs.js:45
+msgid "Not set"
+msgstr "غير معيّن"
+
+#: prefs.js:71
+msgid "not set"
+msgstr "غير معيّن"
+
+#: prefs.js:80
+msgid "Current shortcut:"
+msgstr "الاختصار الحالي:"
+
+#: prefs.js:105
+msgid "New accelerator..."
+msgstr "اختصار جديد…"
+
+#: prefs.js:106
+msgid "Press Escape to cancel, or Backspace or Delete to clear."
+msgstr "اضغط على Escape للإلغاء، أو Backspace أو Delete للمسح."
+
+#: prefs.js:113
+msgid "Cancel"
+msgstr "إلغاء"
+
+#: prefs.js:117
+msgid "Clear Shortcut"
+msgstr "مسح الاختصار"
+
+#: prefs.js:140
+msgid "Set shortcut"
+msgstr "تعيين الاختصار"
+
+#: prefs.js:246
+msgid ""
+"That key combination is already in use. Press a different one, or choose "
+"Cancel to close."
+msgstr ""
+"تركيبة المفاتيح هذه مستخدمة بالفعل. اضغط على تركيبة أخرى، أو اختر إلغاء "
+"للإغلاق."
+
+#: prefs.js:274
+msgid ""
+"Shortcut cleared. Press a new key combination, or choose Cancel to close."
+msgstr ""
+"تم مسح الاختصار. اضغط على تركيبة مفاتيح جديدة، أو اختر إلغاء للإغلاق."
+
+#: prefs.js:465
+msgid "General"
+msgstr "عام"
+
+#: prefs.js:472
+msgid "Screen Curtain Toggle Shortcut"
+msgstr "اختصار تبديل ستارة الشاشة"
+
+#: prefs.js:473
+msgid "Screen Curtain Toggle Keybind"
+msgstr "مفتاح تبديل ستارة الشاشة"
+
+#: prefs.js:474
+msgid "Delete screen curtain toggle shortcut"
+msgstr "حذف اختصار تبديل ستارة الشاشة"
+
+#: prefs.js:480
+msgid "Screen Curtain Status Announcement Shortcut"
+msgstr "اختصار نطق حالة ستارة الشاشة"
+
+#: prefs.js:481
+msgid "Screen Curtain Status Announcement Keybind"
+msgstr "مفتاح نطق حالة ستارة الشاشة"
+
+#: prefs.js:482
+msgid "Delete screen curtain status shortcut"
+msgstr "حذف اختصار حالة ستارة الشاشة"
+
+#: prefs.js:488
+msgid "Mouse Visibility Shortcut"
+msgstr "اختصار إظهار مؤشر الماوس"
+
+#: prefs.js:489
+msgid "Mouse Visibility Keybind"
+msgstr "مفتاح إظهار مؤشر الماوس"
+
+#: prefs.js:490
+msgid "Delete mouse visibility shortcut"
+msgstr "حذف اختصار إظهار مؤشر الماوس"
+
+#: prefs.js:495
+msgid "Pointer Behavior"
+msgstr "سلوك المؤشر"
+
+#: prefs.js:496
+msgid ""
+"Configure mouse cursor hiding and safety behaviour when the curtain is active"
+msgstr "ضبط إخفاء مؤشر الماوس والسلوك الآمن عندما تكون الستارة نشطة"
+
+#: prefs.js:500
+msgid "Enable Pointer Inhibition & Custom Cursor"
+msgstr "تفعيل منع المؤشر والمؤشر المخصص"
+
+#: prefs.js:501
+msgid ""
+"Hides system cursor and enables custom mouse handling when curtain is active"
+msgstr "يخفي مؤشر النظام ويفعّل المعالجة المخصصة للماوس عندما تكون الستارة نشطة"
+
+#: prefs.js:512
+msgid "Voice Rate Settings"
+msgstr "إعدادات سرعة الصوت"
+
+#: prefs.js:516
+msgid "Voice Rate Adjustment"
+msgstr "ضبط سرعة الصوت"
+
+#: prefs.js:517
+msgid ""
+"Alters the speech rate of the speech dispatcher voice output using up/down "
+"arrows or page up/page down"
+msgstr ""
+"يغيّر سرعة نطق صوت Speech Dispatcher باستخدام الأسهم لأعلى ولأسفل أو "
+"مفتاحي Page Up وPage Down"
+
+#: prefs.js:539
+msgid "Voice rate"
+msgstr "سرعة الصوت"
+
+#: prefs.js:583
+msgid "Press Enter to set or change shortcut"
+msgstr "اضغط على Enter لتعيين الاختصار أو تغييره"
