@@ -1,116 +1,175 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: screen-curtain@accessibility.local\n"
-"POT-Creation-Date: 2026-12-01 04:27+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 09:54+1000\n"
 "PO-Revision-Date: 2026-12-01 04:27+0000\n"
-"Language: pl\n"
 "Language-Team: \n"
+"Language: pl\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
+"|| n%100>=20) ? 1 : 2);\n"
 
+#: extension.js:227
 msgid "Screen curtain is on"
 msgstr "Kurtyna ekranu jest włączona"
 
+#: extension.js:229 extension.js:257
 msgid "Screen curtain is off"
 msgstr "Kurtyna ekranu jest wyłączona"
 
+#: extension.js:242
 msgid "Pointer inhibition is disabled"
 msgstr "Blokada wskaźnika jest wyłączona"
 
+#: extension.js:251
 msgid "Mouse cursor visible"
 msgstr "Kursor myszy widoczny"
 
+#: extension.js:253
 msgid "Mouse cursor hidden"
 msgstr "Kursor myszy ukryty"
 
+#: extension.js:961
 msgid "Screen curtain on"
 msgstr "Kurtyna ekranu włączona"
 
+#: extension.js:967
 msgid "Screen curtain off"
 msgstr "Kurtyna ekranu wyłączona"
 
+#: prefs.js:45
 msgid "Not set"
 msgstr "Nie ustawiono"
 
+#: prefs.js:71
 msgid "not set"
 msgstr "nie ustawiono"
 
+#: prefs.js:80
 msgid "Current shortcut:"
 msgstr "Bieżący skrót:"
 
+#: prefs.js:105
 msgid "New accelerator…"
 msgstr "Nowy skrót…"
 
+#: prefs.js:106
 msgid "Press Escape to cancel, or Backspace or Delete to clear."
-msgstr "Naciśnij Escape, aby anulować, lub Backspace albo Delete, aby wyczyścić."
+msgstr ""
+"Naciśnij Escape, aby anulować, lub Backspace albo Delete, aby wyczyścić."
 
+#: prefs.js:113
 msgid "Cancel"
 msgstr "Anuluj"
 
+#: prefs.js:117
 msgid "Clear Shortcut"
 msgstr "Wyczyść skrót"
 
+#: prefs.js:140
 msgid "Set shortcut"
 msgstr "Ustaw skrót"
 
-msgid "Shortcut cleared. Press a new key combination, or choose Cancel to close."
-msgstr "Skrót wyczyszczony. Naciśnij nową kombinację klawiszy lub wybierz Anuluj, aby zamknąć."
+#: prefs.js:246
+msgid ""
+"That key combination is already in use. Press a different one, or choose "
+"Cancel to close."
+msgstr ""
+"Ta kombinacja klawiszy jest już używana. Naciśnij inną lub wybierz Anuluj, "
+"aby zamknąć."
 
+#: prefs.js:274
+msgid ""
+"Shortcut cleared. Press a new key combination, or choose Cancel to close."
+msgstr ""
+"Skrót wyczyszczony. Naciśnij nową kombinację klawiszy lub wybierz Anuluj, "
+"aby zamknąć."
+
+#: prefs.js:465
 msgid "General"
 msgstr "Ogólne"
 
+#: prefs.js:472
 msgid "Screen Curtain Toggle Shortcut"
 msgstr "Skrót przełączający kurtynę ekranu"
 
+#: prefs.js:473
 msgid "Screen Curtain Toggle Keybind"
 msgstr "Kombinacja klawiszy przełączająca kurtynę ekranu"
 
+#: prefs.js:474
 msgid "Delete screen curtain toggle shortcut"
 msgstr "Usuń skrót przełączający kurtynę ekranu"
 
+#: prefs.js:480
 msgid "Screen Curtain Status Announcement Shortcut"
 msgstr "Skrót odczytujący stan kurtyny ekranu"
 
+#: prefs.js:481
 msgid "Screen Curtain Status Announcement Keybind"
 msgstr "Kombinacja klawiszy odczytująca stan kurtyny ekranu"
 
+#: prefs.js:482
 msgid "Delete screen curtain status shortcut"
 msgstr "Usuń skrót stanu kurtyny ekranu"
 
+#: prefs.js:488
 msgid "Mouse Visibility Shortcut"
 msgstr "Skrót widoczności myszy"
 
+#: prefs.js:489
 msgid "Mouse Visibility Keybind"
 msgstr "Kombinacja klawiszy widoczności myszy"
 
+#: prefs.js:490
 msgid "Delete mouse visibility shortcut"
 msgstr "Usuń skrót widoczności myszy"
 
+#: prefs.js:495
 msgid "Pointer Behavior"
 msgstr "Zachowanie wskaźnika"
 
-msgid "Configure mouse cursor hiding and safety behaviour when the curtain is active"
-msgstr "Określa ukrywanie kursora myszy i zachowanie bezpieczeństwa, gdy kurtyna jest aktywna"
+#: prefs.js:496
+msgid ""
+"Configure mouse cursor hiding and safety behaviour when the curtain is active"
+msgstr ""
+"Określa ukrywanie kursora myszy i zachowanie bezpieczeństwa, gdy kurtyna "
+"jest aktywna"
 
+#: prefs.js:500
 msgid "Enable Pointer Inhibition & Custom Cursor"
 msgstr "Włącz blokadę wskaźnika i własny kursor"
 
-msgid "Hides system cursor and enables custom mouse handling when curtain is active"
-msgstr "Ukrywa kursor systemowy i włącza własną obsługę myszy, gdy kurtyna jest aktywna"
+#: prefs.js:501
+msgid ""
+"Hides system cursor and enables custom mouse handling when curtain is active"
+msgstr ""
+"Ukrywa kursor systemowy i włącza własną obsługę myszy, gdy kurtyna jest "
+"aktywna"
 
+#: prefs.js:512
 msgid "Voice Rate Settings"
 msgstr "Ustawienia szybkości mowy"
 
+#: prefs.js:516
 msgid "Voice Rate Adjustment"
 msgstr "Regulacja szybkości mowy"
 
-msgid "Alters the speech rate of the speech dispatcher voice output using up/down arrows or page up/page down"
-msgstr "Zmienia szybkość mowy głosu Speech Dispatcher strzałkami w górę i w dół lub klawiszami Page Up i Page Down"
+#: prefs.js:517
+msgid ""
+"Alters the speech rate of the speech dispatcher voice output using up/down "
+"arrows or page up/page down"
+msgstr ""
+"Zmienia szybkość mowy głosu Speech Dispatcher strzałkami w górę i w dół lub "
+"klawiszami Page Up i Page Down"
 
+#: prefs.js:539
 msgid "Voice rate"
 msgstr "Szybkość mowy"
 
+#: prefs.js:583
 msgid "Press Enter to set or change shortcut"
 msgstr "Naciśnij Enter, aby ustawić lub zmienić skrót"

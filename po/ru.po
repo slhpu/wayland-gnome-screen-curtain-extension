@@ -1,116 +1,173 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: screen-curtain@accessibility.local\n"
-"POT-Creation-Date: 2026-12-01 03:56+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 09:54+1000\n"
 "PO-Revision-Date: 2026-12-01 03:56+0000\n"
-"Language: ru\n"
 "Language-Team: \n"
+"Language: ru\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
+#: extension.js:227
 msgid "Screen curtain is on"
 msgstr "Экранная шторка включена"
 
+#: extension.js:229 extension.js:257
 msgid "Screen curtain is off"
 msgstr "Экранная шторка выключена"
 
+#: extension.js:242
 msgid "Pointer inhibition is disabled"
 msgstr "Блокировка указателя отключена"
 
+#: extension.js:251
 msgid "Mouse cursor visible"
 msgstr "Курсор мыши виден"
 
+#: extension.js:253
 msgid "Mouse cursor hidden"
 msgstr "Курсор мыши скрыт"
 
+#: extension.js:961
 msgid "Screen curtain on"
 msgstr "Экранная шторка включена"
 
+#: extension.js:967
 msgid "Screen curtain off"
 msgstr "Экранная шторка выключена"
 
+#: prefs.js:45
 msgid "Not set"
 msgstr "Не задано"
 
+#: prefs.js:71
 msgid "not set"
 msgstr "не задано"
 
+#: prefs.js:80
 msgid "Current shortcut:"
 msgstr "Текущее сочетание клавиш:"
 
+#: prefs.js:105
 msgid "New accelerator…"
 msgstr "Новое сочетание клавиш…"
 
+#: prefs.js:106
 msgid "Press Escape to cancel, or Backspace or Delete to clear."
 msgstr "Нажмите Escape для отмены или Backspace либо Delete для очистки."
 
+#: prefs.js:113
 msgid "Cancel"
 msgstr "Отмена"
 
+#: prefs.js:117
 msgid "Clear Shortcut"
 msgstr "Очистить сочетание клавиш"
 
+#: prefs.js:140
 msgid "Set shortcut"
 msgstr "Задать сочетание клавиш"
 
-msgid "Shortcut cleared. Press a new key combination, or choose Cancel to close."
-msgstr "Сочетание клавиш очищено. Нажмите новую комбинацию клавиш или выберите «Отмена», чтобы закрыть."
+#: prefs.js:246
+msgid ""
+"That key combination is already in use. Press a different one, or choose "
+"Cancel to close."
+msgstr ""
+"Эта комбинация клавиш уже используется. Нажмите другую или выберите "
+"«Отмена», чтобы закрыть."
 
+#: prefs.js:274
+msgid ""
+"Shortcut cleared. Press a new key combination, or choose Cancel to close."
+msgstr ""
+"Сочетание клавиш очищено. Нажмите новую комбинацию клавиш или выберите "
+"«Отмена», чтобы закрыть."
+
+#: prefs.js:465
 msgid "General"
 msgstr "Общие"
 
+#: prefs.js:472
 msgid "Screen Curtain Toggle Shortcut"
 msgstr "Сочетание клавиш для переключения экранной шторки"
 
+#: prefs.js:473
 msgid "Screen Curtain Toggle Keybind"
 msgstr "Комбинация клавиш для переключения экранной шторки"
 
+#: prefs.js:474
 msgid "Delete screen curtain toggle shortcut"
 msgstr "Удалить сочетание клавиш для переключения экранной шторки"
 
+#: prefs.js:480
 msgid "Screen Curtain Status Announcement Shortcut"
 msgstr "Сочетание клавиш для озвучивания состояния экранной шторки"
 
+#: prefs.js:481
 msgid "Screen Curtain Status Announcement Keybind"
 msgstr "Комбинация клавиш для озвучивания состояния экранной шторки"
 
+#: prefs.js:482
 msgid "Delete screen curtain status shortcut"
 msgstr "Удалить сочетание клавиш для состояния экранной шторки"
 
+#: prefs.js:488
 msgid "Mouse Visibility Shortcut"
 msgstr "Сочетание клавиш для видимости мыши"
 
+#: prefs.js:489
 msgid "Mouse Visibility Keybind"
 msgstr "Комбинация клавиш для видимости мыши"
 
+#: prefs.js:490
 msgid "Delete mouse visibility shortcut"
 msgstr "Удалить сочетание клавиш для видимости мыши"
 
+#: prefs.js:495
 msgid "Pointer Behavior"
 msgstr "Поведение указателя"
 
-msgid "Configure mouse cursor hiding and safety behaviour when the curtain is active"
-msgstr "Настройка скрытия курсора мыши и защитного поведения при активной шторке"
+#: prefs.js:496
+msgid ""
+"Configure mouse cursor hiding and safety behaviour when the curtain is active"
+msgstr ""
+"Настройка скрытия курсора мыши и защитного поведения при активной шторке"
 
+#: prefs.js:500
 msgid "Enable Pointer Inhibition & Custom Cursor"
 msgstr "Включить блокировку указателя и собственный курсор"
 
-msgid "Hides system cursor and enables custom mouse handling when curtain is active"
-msgstr "Скрывает системный курсор и включает собственную обработку мыши, когда шторка активна"
+#: prefs.js:501
+msgid ""
+"Hides system cursor and enables custom mouse handling when curtain is active"
+msgstr ""
+"Скрывает системный курсор и включает собственную обработку мыши, когда "
+"шторка активна"
 
+#: prefs.js:512
 msgid "Voice Rate Settings"
 msgstr "Настройки скорости речи"
 
+#: prefs.js:516
 msgid "Voice Rate Adjustment"
 msgstr "Регулировка скорости речи"
 
-msgid "Alters the speech rate of the speech dispatcher voice output using up/down arrows or page up/page down"
-msgstr "Изменяет скорость речи голоса Speech Dispatcher стрелками вверх и вниз или клавишами Page Up и Page Down"
+#: prefs.js:517
+msgid ""
+"Alters the speech rate of the speech dispatcher voice output using up/down "
+"arrows or page up/page down"
+msgstr ""
+"Изменяет скорость речи голоса Speech Dispatcher стрелками вверх и вниз или "
+"клавишами Page Up и Page Down"
 
+#: prefs.js:539
 msgid "Voice rate"
 msgstr "Скорость речи"
 
+#: prefs.js:583
 msgid "Press Enter to set or change shortcut"
 msgstr "Нажмите Enter, чтобы задать или изменить сочетание клавиш"

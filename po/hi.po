@@ -1,116 +1,167 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: screen-curtain@accessibility.local\n"
-"POT-Creation-Date: 2026-12-01 04:27+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 09:54+1000\n"
 "PO-Revision-Date: 2026-12-01 06:28+0000\n"
-"Language: hi\n"
 "Language-Team: \n"
+"Language: hi\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: extension.js:227
 msgid "Screen curtain is on"
 msgstr "स्क्रीन कर्टेन चालू है"
 
+#: extension.js:229 extension.js:257
 msgid "Screen curtain is off"
 msgstr "स्क्रीन कर्टेन बंद है"
 
+#: extension.js:242
 msgid "Pointer inhibition is disabled"
 msgstr "पॉइंटर रोकना बंद है"
 
+#: extension.js:251
 msgid "Mouse cursor visible"
 msgstr "माउस कर्सर दिखाई दे रहा है"
 
+#: extension.js:253
 msgid "Mouse cursor hidden"
 msgstr "माउस कर्सर छिपा हुआ है"
 
+#: extension.js:961
 msgid "Screen curtain on"
 msgstr "स्क्रीन कर्टेन चालू"
 
+#: extension.js:967
 msgid "Screen curtain off"
 msgstr "स्क्रीन कर्टेन बंद"
 
+#: prefs.js:45
 msgid "Not set"
 msgstr "सेट नहीं है"
 
+#: prefs.js:71
 msgid "not set"
 msgstr "सेट नहीं है"
 
+#: prefs.js:80
 msgid "Current shortcut:"
 msgstr "वर्तमान शॉर्टकट:"
 
+#: prefs.js:105
 msgid "New accelerator…"
 msgstr "नया शॉर्टकट…"
 
+#: prefs.js:106
 msgid "Press Escape to cancel, or Backspace or Delete to clear."
 msgstr "रद्द करने के लिए Escape दबाएं, या साफ़ करने के लिए Backspace या Delete दबाएं।"
 
+#: prefs.js:113
 msgid "Cancel"
 msgstr "रद्द करें"
 
+#: prefs.js:117
 msgid "Clear Shortcut"
 msgstr "शॉर्टकट साफ़ करें"
 
+#: prefs.js:140
 msgid "Set shortcut"
 msgstr "शॉर्टकट सेट करें"
 
-msgid "Shortcut cleared. Press a new key combination, or choose Cancel to close."
+#: prefs.js:246
+msgid ""
+"That key combination is already in use. Press a different one, or choose "
+"Cancel to close."
+msgstr ""
+"वह कुंजी संयोजन पहले से उपयोग में है। कोई अन्य दबाएं, या बंद करने के लिए रद्द करें चुनें।"
+
+#: prefs.js:274
+msgid ""
+"Shortcut cleared. Press a new key combination, or choose Cancel to close."
 msgstr "शॉर्टकट साफ़ हो गया। नई कुंजी दबाएं, या बंद करने के लिए रद्द करें चुनें।"
 
+#: prefs.js:465
 msgid "General"
 msgstr "सामान्य"
 
+#: prefs.js:472
 msgid "Screen Curtain Toggle Shortcut"
 msgstr "स्क्रीन कर्टेन बदलने का शॉर्टकट"
 
+#: prefs.js:473
 msgid "Screen Curtain Toggle Keybind"
 msgstr "स्क्रीन कर्टेन बदलने की कुंजी"
 
+#: prefs.js:474
 msgid "Delete screen curtain toggle shortcut"
 msgstr "स्क्रीन कर्टेन बदलने का शॉर्टकट हटाएं"
 
+#: prefs.js:480
 msgid "Screen Curtain Status Announcement Shortcut"
 msgstr "स्क्रीन कर्टेन की स्थिति बताने का शॉर्टकट"
 
+#: prefs.js:481
 msgid "Screen Curtain Status Announcement Keybind"
 msgstr "स्क्रीन कर्टेन की स्थिति बताने की कुंजी"
 
+#: prefs.js:482
 msgid "Delete screen curtain status shortcut"
 msgstr "स्क्रीन कर्टेन स्थिति शॉर्टकट हटाएं"
 
+#: prefs.js:488
 msgid "Mouse Visibility Shortcut"
 msgstr "माउस दृश्यता शॉर्टकट"
 
+#: prefs.js:489
 msgid "Mouse Visibility Keybind"
 msgstr "माउस दृश्यता कुंजी"
 
+#: prefs.js:490
 msgid "Delete mouse visibility shortcut"
 msgstr "माउस दृश्यता शॉर्टकट हटाएं"
 
+#: prefs.js:495
 msgid "Pointer Behavior"
 msgstr "पॉइंटर व्यवहार"
 
-msgid "Configure mouse cursor hiding and safety behaviour when the curtain is active"
+#: prefs.js:496
+msgid ""
+"Configure mouse cursor hiding and safety behaviour when the curtain is active"
 msgstr "स्क्रीन कर्टेन चालू होने पर माउस कर्सर छिपाने और सुरक्षा व्यवहार की सेटिंग करता है"
 
+#: prefs.js:500
 msgid "Enable Pointer Inhibition & Custom Cursor"
 msgstr "पॉइंटर रोकना और कस्टम कर्सर चालू करें"
 
-msgid "Hides system cursor and enables custom mouse handling when curtain is active"
-msgstr "स्क्रीन कर्टेन चालू होने पर सिस्टम कर्सर छिपाता है और कस्टम माउस नियंत्रण चालू करता है"
+#: prefs.js:501
+msgid ""
+"Hides system cursor and enables custom mouse handling when curtain is active"
+msgstr ""
+"स्क्रीन कर्टेन चालू होने पर सिस्टम कर्सर छिपाता है और कस्टम माउस नियंत्रण चालू करता है"
 
+#: prefs.js:512
 msgid "Voice Rate Settings"
 msgstr "आवाज़ की गति सेटिंग्स"
 
+#: prefs.js:516
 msgid "Voice Rate Adjustment"
 msgstr "आवाज़ की गति समायोजन"
 
-msgid "Alters the speech rate of the speech dispatcher voice output using up/down arrows or page up/page down"
-msgstr "ऊपर और नीचे तीर कुंजियों या Page Up और Page Down से Speech Dispatcher आवाज़ की गति बदलता है"
+#: prefs.js:517
+msgid ""
+"Alters the speech rate of the speech dispatcher voice output using up/down "
+"arrows or page up/page down"
+msgstr ""
+"ऊपर और नीचे तीर कुंजियों या Page Up और Page Down से Speech Dispatcher आवाज़ की गति "
+"बदलता है"
 
+#: prefs.js:539
 msgid "Voice rate"
 msgstr "आवाज़ की गति"
 
+#: prefs.js:583
 msgid "Press Enter to set or change shortcut"
 msgstr "शॉर्टकट सेट करने या बदलने के लिए Enter दबाएं"

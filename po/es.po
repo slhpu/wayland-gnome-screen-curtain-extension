@@ -1,116 +1,174 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: screen-curtain@accessibility.local\n"
-"POT-Creation-Date: 2026-12-01 03:56+0000\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 09:54+1000\n"
 "PO-Revision-Date: 2026-12-01 03:56+0000\n"
-"Language: es\n"
 "Language-Team: \n"
+"Language: es\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: extension.js:227
 msgid "Screen curtain is on"
 msgstr "La cortina de pantalla está activada"
 
+#: extension.js:229 extension.js:257
 msgid "Screen curtain is off"
 msgstr "La cortina de pantalla está desactivada"
 
+#: extension.js:242
 msgid "Pointer inhibition is disabled"
 msgstr "El bloqueo del puntero está desactivado"
 
+#: extension.js:251
 msgid "Mouse cursor visible"
 msgstr "Cursor del ratón visible"
 
+#: extension.js:253
 msgid "Mouse cursor hidden"
 msgstr "Cursor del ratón oculto"
 
+#: extension.js:961
 msgid "Screen curtain on"
 msgstr "Cortina de pantalla activada"
 
+#: extension.js:967
 msgid "Screen curtain off"
 msgstr "Cortina de pantalla desactivada"
 
+#: prefs.js:45
 msgid "Not set"
 msgstr "Sin asignar"
 
+#: prefs.js:71
 msgid "not set"
 msgstr "sin asignar"
 
+#: prefs.js:80
 msgid "Current shortcut:"
 msgstr "Atajo actual:"
 
+#: prefs.js:105
 msgid "New accelerator…"
 msgstr "Nuevo atajo…"
 
+#: prefs.js:106
 msgid "Press Escape to cancel, or Backspace or Delete to clear."
 msgstr "Pulse Escape para cancelar, o Retroceso o Supr para borrar."
 
+#: prefs.js:113
 msgid "Cancel"
 msgstr "Cancelar"
 
+#: prefs.js:117
 msgid "Clear Shortcut"
 msgstr "Borrar atajo"
 
+#: prefs.js:140
 msgid "Set shortcut"
 msgstr "Establecer atajo"
 
-msgid "Shortcut cleared. Press a new key combination, or choose Cancel to close."
-msgstr "Atajo borrado. Pulse una nueva combinación de teclas o elija Cancelar para cerrar."
+#: prefs.js:246
+msgid ""
+"That key combination is already in use. Press a different one, or choose "
+"Cancel to close."
+msgstr ""
+"Esa combinación de teclas ya está en uso. Pulse otra o elija Cancelar para "
+"cerrar."
 
+#: prefs.js:274
+msgid ""
+"Shortcut cleared. Press a new key combination, or choose Cancel to close."
+msgstr ""
+"Atajo borrado. Pulse una nueva combinación de teclas o elija Cancelar para "
+"cerrar."
+
+#: prefs.js:465
 msgid "General"
 msgstr "General"
 
+#: prefs.js:472
 msgid "Screen Curtain Toggle Shortcut"
 msgstr "Atajo para alternar la cortina de pantalla"
 
+#: prefs.js:473
 msgid "Screen Curtain Toggle Keybind"
 msgstr "Combinación de teclas para alternar la cortina de pantalla"
 
+#: prefs.js:474
 msgid "Delete screen curtain toggle shortcut"
 msgstr "Eliminar el atajo para alternar la cortina de pantalla"
 
+#: prefs.js:480
 msgid "Screen Curtain Status Announcement Shortcut"
 msgstr "Atajo para anunciar el estado de la cortina de pantalla"
 
+#: prefs.js:481
 msgid "Screen Curtain Status Announcement Keybind"
-msgstr "Combinación de teclas para anunciar el estado de la cortina de pantalla"
+msgstr ""
+"Combinación de teclas para anunciar el estado de la cortina de pantalla"
 
+#: prefs.js:482
 msgid "Delete screen curtain status shortcut"
 msgstr "Eliminar el atajo del estado de la cortina de pantalla"
 
+#: prefs.js:488
 msgid "Mouse Visibility Shortcut"
 msgstr "Atajo de visibilidad del ratón"
 
+#: prefs.js:489
 msgid "Mouse Visibility Keybind"
 msgstr "Combinación de teclas de visibilidad del ratón"
 
+#: prefs.js:490
 msgid "Delete mouse visibility shortcut"
 msgstr "Eliminar el atajo de visibilidad del ratón"
 
+#: prefs.js:495
 msgid "Pointer Behavior"
 msgstr "Comportamiento del puntero"
 
-msgid "Configure mouse cursor hiding and safety behaviour when the curtain is active"
-msgstr "Configura cómo se oculta el cursor del ratón y el comportamiento seguro cuando la cortina está activa"
+#: prefs.js:496
+msgid ""
+"Configure mouse cursor hiding and safety behaviour when the curtain is active"
+msgstr ""
+"Configura cómo se oculta el cursor del ratón y el comportamiento seguro "
+"cuando la cortina está activa"
 
+#: prefs.js:500
 msgid "Enable Pointer Inhibition & Custom Cursor"
 msgstr "Activar el bloqueo del puntero y el cursor personalizado"
 
-msgid "Hides system cursor and enables custom mouse handling when curtain is active"
-msgstr "Oculta el cursor del sistema y activa el control personalizado del ratón cuando la cortina está activa"
+#: prefs.js:501
+msgid ""
+"Hides system cursor and enables custom mouse handling when curtain is active"
+msgstr ""
+"Oculta el cursor del sistema y activa el control personalizado del ratón "
+"cuando la cortina está activa"
 
+#: prefs.js:512
 msgid "Voice Rate Settings"
 msgstr "Ajustes de velocidad de voz"
 
+#: prefs.js:516
 msgid "Voice Rate Adjustment"
 msgstr "Ajuste de la velocidad de voz"
 
-msgid "Alters the speech rate of the speech dispatcher voice output using up/down arrows or page up/page down"
-msgstr "Modifica la velocidad de lectura de la voz de Speech Dispatcher con las flechas arriba y abajo o Re Pág y Av Pág"
+#: prefs.js:517
+msgid ""
+"Alters the speech rate of the speech dispatcher voice output using up/down "
+"arrows or page up/page down"
+msgstr ""
+"Modifica la velocidad de lectura de la voz de Speech Dispatcher con las "
+"flechas arriba y abajo o Re Pág y Av Pág"
 
+#: prefs.js:539
 msgid "Voice rate"
 msgstr "Velocidad de voz"
 
+#: prefs.js:583
 msgid "Press Enter to set or change shortcut"
 msgstr "Pulse Intro para establecer o cambiar el atajo"
