@@ -8,41 +8,11 @@ Gnome Wayland session, this has only been tested for gnome 50 and 51, but may al
 
 Gnome Extension Manager, you will need the extension manager installed to access the preferences window.
 
-To install the Gnome Extension Manager
-
-On fedora 44/45 via flatpak
-
-```
-flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
-```
-
-You can then search the software store for the gnome extension manager or run
-
-```
-flatpak install flathub com.mattjakeman.ExtensionManager
-```
-
-On Ubuntu 26.04 run
-
-```
-sudo apt update && sudo apt install gnome-shell-extension-manager
-```
+Follow the installation instructions to install it on your system.
 
 This extension utilizes brightnessctl to dim the hardware backlight while the screen curtain is active. 
 
-Please ensure brightnessctl is installed via your system package manager 
-
-On Fedora
-
-```
-sudo dnf install brightnessctl
-``` 
-
-On Ubuntu
-
-```
-sudo apt update && sudo apt install brightnessctl
-``` 
+Please ensure brightnessctl is installed via your system package manager, you will find steps in the installation instructions. 
 
 This is not a hard requirement, the extension will check your PATH environment variable to check if brightnessctl is installed and if it is not that code will not execute.
 
@@ -190,24 +160,6 @@ Now clone the repository.
 
 ```
 git clone https://github.com/slhpu/wayland-gnome-screen-curtain-extension.git ~/.local/share/gnome-shell/extensions/screen-curtain@accessibility.local
-```
-
-The schemas file should already be compiled in the schemas folder, you can check for it by looking for gschemas.compiled in the schemas folder, run the following command
-
-```
-ls ~/.local/share/gnome-shell/extensions/screen-curtain@accessibility.local/schemas/
-```
-
-You should see the following output:
-
-```
-gschemas.compiled  org.gnome.shell.extensions.screen-curtain.gschema.xml
-```
-
-if `gschemas.compiled` is not there, compile the schema.
-
-```
-glib-compile-schemas ~/.local/share/gnome-shell/extensions/screen-curtain@accessibility.local/schemas/
 ```
 
 Restart GNOME Shell or log out and back in.
