@@ -968,6 +968,15 @@ export default class ScreenCurtainExtension extends Extension {
         }
     }
 
+    // GNOME 51 (mutter 51) removed Clutter.get_default_backend(). Use the stage's
+    // Clutter.Context backend when available and fall back for GNOME 50 and older.
+    _getDefaultSeat() {
+        const backend = global.stage.context?.get_backend
+            ? global.stage.context.get_backend()
+            : Clutter.get_default_backend();
+        return backend.get_default_seat();
+    }
+
     // Manages the actual inhibition state based on whether the curtain is active 
     // and whether the user explicitly forced mouse visibility via shortcut, using Soft Brightness + seat/cursor inhibition pattern.
     _updateMouseInhibitionState() {
@@ -975,7 +984,7 @@ export default class ScreenCurtainExtension extends Extension {
 
         // If pointer inhibition is disabled in preferences, clear any active cloning/inhibition and return early
         const pointerInhibitionEnabled = this._settings.get_boolean('pointer-inhibition');
-        const seat = Clutter.get_default_backend().get_default_seat();
+        const seat = this._getDefaultSeat();
 
         if (!pointerInhibitionEnabled) {
             this._disableCloningMouse();
@@ -1167,7 +1176,7 @@ export default class ScreenCurtainExtension extends Extension {
         this._overlays = [];
         this._curtainActive = false;
 
-        const seat = Clutter.get_default_backend().get_default_seat();
+        const seat = this._getDefaultSeat();
 
         if (seat && this._cursorUnfocusInhibited) {
             seat.uninhibit_unfocus();
