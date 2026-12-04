@@ -218,6 +218,44 @@ Enable the extension using Extension Manager or via terminal:
 gnome-extensions enable screen-curtain@accessibility.local
 ```
 
+## Update and Fresh Install
+
+To update the extension use the following command:
+
+```
+git -C ~/.local/share/gnome-shell/extensions/screen-curtain@accessibility.local pull
+```
+
+To do a fresh install follow these steps:
+
+- Make a backup of the extension just in case:
+
+  ```
+  mkdir -p ~/Extensions/
+  ```
+
+  ```
+  cp -r ~/.local/share/gnome-shell/extensions/screen-curtain@accessibility.local ~/Extensions/
+  ```
+
+- Delete the original extension folder:
+
+  ```
+  rm -rf ~/.local/share/gnome-shell/extensions/screen-curtain@accessibility.local
+  ```
+
+- Remove dconf settings:
+
+  ```
+  dconf reset -f /org/gnome/shell/extensionn/screen-curtain/
+  ```
+
+- Re-clone the extension:
+
+  ```
+  git clone https://github.com/slhpu/wayland-gnome-screen-curtain-extension.git ~/.local/share/gnome-shell/extensions/screen-curtain@accessibility.local
+  ```
+
 ## Helpful Wayland Orca tips:
 
 1. Orca does not work perfectly in Wayland yet, so it's useful to have a reset script tied to a keyboard shortcut, I use the below script, which you can copy and save, then give it execute permissions:
