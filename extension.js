@@ -130,6 +130,7 @@ export default class ScreenCurtainExtension extends Extension {
         // Map of backlight device name -> saved brightness string before curtain activation
         this._savedBrightnessMap = new Map();
         this._missingBrightnessCtlLogged = false;
+        this._missingSeatLogged = false;
         // Reload values saved by a previous session that ended while dimmed
         this._loadSavedBrightness();
 
@@ -971,10 +972,16 @@ export default class ScreenCurtainExtension extends Extension {
     // GNOME 51 (mutter 51) removed Clutter.get_default_backend(). Use the stage's
     // Clutter.Context backend when available and fall back for GNOME 50 and older.
     _getDefaultSeat() {
-        const backend = global.stage.context?.get_backend
+        const backend = global.stage?.context?.get_backend
             ? global.stage.context.get_backend()
-            : Clutter.get_default_backend();
-        return backend.get_default_seat();
+            : Clutter.get_default_backend?.();
+        const seat = backend?.get_default_seat?.() ?? null;
+        // Callers already skip a null seat; log once so a silent failure is visible
+        if (!seat && !this._missingSeatLogged) {
+            console.warn('ScreenCurtain: could not get the default seat; unfocus inhibition skipped');
+            this._missingSeatLogged = true;
+        }
+        return seat;
     }
 
     // Manages the actual inhibition state based on whether the curtain is active 
