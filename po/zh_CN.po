@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: screen-curtain@accessibility.local\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 09:54+1000\n"
+"POT-Creation-Date: 2026-12-05 14:54+1000\n"
 "PO-Revision-Date: 2026-12-01 06:28+0000\n"
 "Language-Team: \n"
 "Language: zh_CN\n"
@@ -11,40 +11,37 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
-#: extension.js:227
+#: extension.js:247
 msgid "Screen curtain is on"
 msgstr "黑屏幕帘已开启"
 
-#: extension.js:229 extension.js:257
+#. When curtain is off, shortcut output must be "screen curtain is off"
+#: extension.js:249 extension.js:277
 msgid "Screen curtain is off"
 msgstr "黑屏幕帘已关闭"
 
-#: extension.js:242
+#: extension.js:262
 msgid "Pointer inhibition is disabled"
 msgstr "指针锁定已关闭"
 
-#: extension.js:251
+#: extension.js:271
 msgid "Mouse cursor visible"
 msgstr "鼠标光标可见"
 
-#: extension.js:253
+#: extension.js:273
 msgid "Mouse cursor hidden"
 msgstr "鼠标光标已隐藏"
 
-#: extension.js:961
+#: extension.js:1110
 msgid "Screen curtain on"
 msgstr "黑屏幕帘开启"
 
-#: extension.js:967
+#: extension.js:1116
 msgid "Screen curtain off"
 msgstr "黑屏幕帘关闭"
 
-#: prefs.js:45
+#: prefs.js:45 prefs.js:71
 msgid "Not set"
-msgstr "未设置"
-
-#: prefs.js:71
-msgid "not set"
 msgstr "未设置"
 
 #: prefs.js:80
@@ -75,8 +72,7 @@ msgstr "设置快捷键"
 msgid ""
 "That key combination is already in use. Press a different one, or choose "
 "Cancel to close."
-msgstr ""
-"该组合键已被占用。请按下其他组合键，或选择“取消”以关闭。"
+msgstr "该组合键已被占用。请按下其他组合键，或选择“取消”以关闭。"
 
 #: prefs.js:274
 msgid ""
@@ -142,24 +138,44 @@ msgid ""
 msgstr "黑屏幕帘开启时隐藏系统光标并启用自定义鼠标控制"
 
 #: prefs.js:512
+msgid "Brightness"
+msgstr "亮度"
+
+#: prefs.js:513
+msgid "Turn this off if you have problems with screen brightness"
+msgstr "如果屏幕亮度出现问题，请关闭此项"
+
+#: prefs.js:517
+msgid "Dim Backlight with brightnessctl"
+msgstr "使用 brightnessctl 调暗背光"
+
+#: prefs.js:518
+msgid ""
+"Turns the screen backlight down to zero while the curtain is on. When off, "
+"only the black overlay hides the screen, and brightness is left alone"
+msgstr ""
+"在黑屏幕帘开启时将屏幕背光降至零。关闭时，仅由黑色遮罩层隐藏屏幕，亮度保持不变"
+
+#: prefs.js:528
 msgid "Voice Rate Settings"
 msgstr "语速设置"
 
-#: prefs.js:516
+#: prefs.js:532
 msgid "Voice Rate Adjustment"
 msgstr "语速调整"
 
-#: prefs.js:517
+#: prefs.js:533
 msgid ""
 "Alters the speech rate of the speech dispatcher voice output using up/down "
 "arrows or page up/page down"
 msgstr ""
 "使用上下方向键或 Page Up 和 Page Down 调整 Speech Dispatcher 语音输出的速度"
 
-#: prefs.js:539
+#. Give the slider a name for screen readers (the row title is not inherited)
+#: prefs.js:555
 msgid "Voice rate"
 msgstr "语速"
 
-#: prefs.js:583
+#: prefs.js:599
 msgid "Press Enter to set or change shortcut"
 msgstr "按 Enter 设置或更改快捷键"

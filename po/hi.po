@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: screen-curtain@accessibility.local\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 09:54+1000\n"
+"POT-Creation-Date: 2026-12-05 14:54+1000\n"
 "PO-Revision-Date: 2026-12-01 06:28+0000\n"
 "Language-Team: \n"
 "Language: hi\n"
@@ -11,40 +11,37 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: extension.js:227
+#: extension.js:247
 msgid "Screen curtain is on"
 msgstr "स्क्रीन कर्टेन चालू है"
 
-#: extension.js:229 extension.js:257
+#. When curtain is off, shortcut output must be "screen curtain is off"
+#: extension.js:249 extension.js:277
 msgid "Screen curtain is off"
 msgstr "स्क्रीन कर्टेन बंद है"
 
-#: extension.js:242
+#: extension.js:262
 msgid "Pointer inhibition is disabled"
 msgstr "पॉइंटर रोकना बंद है"
 
-#: extension.js:251
+#: extension.js:271
 msgid "Mouse cursor visible"
 msgstr "माउस कर्सर दिखाई दे रहा है"
 
-#: extension.js:253
+#: extension.js:273
 msgid "Mouse cursor hidden"
 msgstr "माउस कर्सर छिपा हुआ है"
 
-#: extension.js:961
+#: extension.js:1110
 msgid "Screen curtain on"
 msgstr "स्क्रीन कर्टेन चालू"
 
-#: extension.js:967
+#: extension.js:1116
 msgid "Screen curtain off"
 msgstr "स्क्रीन कर्टेन बंद"
 
-#: prefs.js:45
+#: prefs.js:45 prefs.js:71
 msgid "Not set"
-msgstr "सेट नहीं है"
-
-#: prefs.js:71
-msgid "not set"
 msgstr "सेट नहीं है"
 
 #: prefs.js:80
@@ -75,8 +72,7 @@ msgstr "शॉर्टकट सेट करें"
 msgid ""
 "That key combination is already in use. Press a different one, or choose "
 "Cancel to close."
-msgstr ""
-"वह कुंजी संयोजन पहले से उपयोग में है। कोई अन्य दबाएं, या बंद करने के लिए रद्द करें चुनें।"
+msgstr "वह कुंजी संयोजन पहले से उपयोग में है। कोई अन्य दबाएं, या बंद करने के लिए रद्द करें चुनें।"
 
 #: prefs.js:274
 msgid ""
@@ -143,14 +139,34 @@ msgstr ""
 "स्क्रीन कर्टेन चालू होने पर सिस्टम कर्सर छिपाता है और कस्टम माउस नियंत्रण चालू करता है"
 
 #: prefs.js:512
+msgid "Brightness"
+msgstr "चमक"
+
+#: prefs.js:513
+msgid "Turn this off if you have problems with screen brightness"
+msgstr "यदि आपको स्क्रीन की चमक में समस्या आती है, तो इसे बंद करें"
+
+#: prefs.js:517
+msgid "Dim Backlight with brightnessctl"
+msgstr "brightnessctl के साथ बैकलाइट धुंधली करें"
+
+#: prefs.js:518
+msgid ""
+"Turns the screen backlight down to zero while the curtain is on. When off, "
+"only the black overlay hides the screen, and brightness is left alone"
+msgstr ""
+"स्क्रीन कर्टेन चालू रहने पर स्क्रीन बैकलाइट को शून्य तक कम करता है। बंद होने "
+"पर केवल काला ओवरले स्क्रीन को छिपाता है और चमक में कोई बदलाव नहीं होता"
+
+#: prefs.js:528
 msgid "Voice Rate Settings"
 msgstr "आवाज़ की गति सेटिंग्स"
 
-#: prefs.js:516
+#: prefs.js:532
 msgid "Voice Rate Adjustment"
 msgstr "आवाज़ की गति समायोजन"
 
-#: prefs.js:517
+#: prefs.js:533
 msgid ""
 "Alters the speech rate of the speech dispatcher voice output using up/down "
 "arrows or page up/page down"
@@ -158,10 +174,11 @@ msgstr ""
 "ऊपर और नीचे तीर कुंजियों या Page Up और Page Down से Speech Dispatcher आवाज़ की गति "
 "बदलता है"
 
-#: prefs.js:539
+#. Give the slider a name for screen readers (the row title is not inherited)
+#: prefs.js:555
 msgid "Voice rate"
 msgstr "आवाज़ की गति"
 
-#: prefs.js:583
+#: prefs.js:599
 msgid "Press Enter to set or change shortcut"
 msgstr "शॉर्टकट सेट करने या बदलने के लिए Enter दबाएं"

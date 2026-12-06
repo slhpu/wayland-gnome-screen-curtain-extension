@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: screen-curtain@accessibility.local\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 09:54+1000\n"
+"POT-Creation-Date: 2026-12-05 14:54+1000\n"
 "PO-Revision-Date: 2026-12-01 03:56+0000\n"
 "Language-Team: \n"
 "Language: ru\n"
@@ -12,41 +12,38 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: extension.js:227
+#: extension.js:247
 msgid "Screen curtain is on"
 msgstr "Экранная шторка включена"
 
-#: extension.js:229 extension.js:257
+#. When curtain is off, shortcut output must be "screen curtain is off"
+#: extension.js:249 extension.js:277
 msgid "Screen curtain is off"
 msgstr "Экранная шторка выключена"
 
-#: extension.js:242
+#: extension.js:262
 msgid "Pointer inhibition is disabled"
 msgstr "Блокировка указателя отключена"
 
-#: extension.js:251
+#: extension.js:271
 msgid "Mouse cursor visible"
 msgstr "Курсор мыши виден"
 
-#: extension.js:253
+#: extension.js:273
 msgid "Mouse cursor hidden"
 msgstr "Курсор мыши скрыт"
 
-#: extension.js:961
+#: extension.js:1110
 msgid "Screen curtain on"
 msgstr "Экранная шторка включена"
 
-#: extension.js:967
+#: extension.js:1116
 msgid "Screen curtain off"
 msgstr "Экранная шторка выключена"
 
-#: prefs.js:45
+#: prefs.js:45 prefs.js:71
 msgid "Not set"
 msgstr "Не задано"
-
-#: prefs.js:71
-msgid "not set"
-msgstr "не задано"
 
 #: prefs.js:80
 msgid "Current shortcut:"
@@ -149,14 +146,34 @@ msgstr ""
 "шторка активна"
 
 #: prefs.js:512
+msgid "Brightness"
+msgstr "Яркость"
+
+#: prefs.js:513
+msgid "Turn this off if you have problems with screen brightness"
+msgstr "Отключите этот параметр, если возникают проблемы с яркостью экрана"
+
+#: prefs.js:517
+msgid "Dim Backlight with brightnessctl"
+msgstr "Приглушать подсветку с помощью brightnessctl"
+
+#: prefs.js:518
+msgid ""
+"Turns the screen backlight down to zero while the curtain is on. When off, "
+"only the black overlay hides the screen, and brightness is left alone"
+msgstr ""
+"Снижает подсветку экрана до нуля, пока шторка включена. Когда она "
+"выключена, экран скрывает только чёрное наложение, а яркость не изменяется"
+
+#: prefs.js:528
 msgid "Voice Rate Settings"
 msgstr "Настройки скорости речи"
 
-#: prefs.js:516
+#: prefs.js:532
 msgid "Voice Rate Adjustment"
 msgstr "Регулировка скорости речи"
 
-#: prefs.js:517
+#: prefs.js:533
 msgid ""
 "Alters the speech rate of the speech dispatcher voice output using up/down "
 "arrows or page up/page down"
@@ -164,10 +181,11 @@ msgstr ""
 "Изменяет скорость речи голоса Speech Dispatcher стрелками вверх и вниз или "
 "клавишами Page Up и Page Down"
 
-#: prefs.js:539
+#. Give the slider a name for screen readers (the row title is not inherited)
+#: prefs.js:555
 msgid "Voice rate"
 msgstr "Скорость речи"
 
-#: prefs.js:583
+#: prefs.js:599
 msgid "Press Enter to set or change shortcut"
 msgstr "Нажмите Enter, чтобы задать или изменить сочетание клавиш"

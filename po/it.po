@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: screen-curtain@accessibility.local\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 09:54+1000\n"
+"POT-Creation-Date: 2026-12-05 14:54+1000\n"
 "PO-Revision-Date: 2026-12-01 03:56+0000\n"
 "Language-Team: \n"
 "Language: it\n"
@@ -11,41 +11,38 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: extension.js:227
+#: extension.js:247
 msgid "Screen curtain is on"
 msgstr "La cortina dello schermo è attiva"
 
-#: extension.js:229 extension.js:257
+#. When curtain is off, shortcut output must be "screen curtain is off"
+#: extension.js:249 extension.js:277
 msgid "Screen curtain is off"
 msgstr "La cortina dello schermo è disattivata"
 
-#: extension.js:242
+#: extension.js:262
 msgid "Pointer inhibition is disabled"
 msgstr "Il blocco del puntatore è disattivato"
 
-#: extension.js:251
+#: extension.js:271
 msgid "Mouse cursor visible"
 msgstr "Cursore del mouse visibile"
 
-#: extension.js:253
+#: extension.js:273
 msgid "Mouse cursor hidden"
 msgstr "Cursore del mouse nascosto"
 
-#: extension.js:961
+#: extension.js:1110
 msgid "Screen curtain on"
 msgstr "Cortina dello schermo attiva"
 
-#: extension.js:967
+#: extension.js:1116
 msgid "Screen curtain off"
 msgstr "Cortina dello schermo disattivata"
 
-#: prefs.js:45
+#: prefs.js:45 prefs.js:71
 msgid "Not set"
 msgstr "Non impostato"
-
-#: prefs.js:71
-msgid "not set"
-msgstr "non impostato"
 
 #: prefs.js:80
 msgid "Current shortcut:"
@@ -152,14 +149,37 @@ msgstr ""
 "mouse quando la cortina è attiva"
 
 #: prefs.js:512
+msgid "Brightness"
+msgstr "Luminosità"
+
+#: prefs.js:513
+msgid "Turn this off if you have problems with screen brightness"
+msgstr ""
+"Disattiva questa opzione se riscontri problemi con la luminosità dello "
+"schermo"
+
+#: prefs.js:517
+msgid "Dim Backlight with brightnessctl"
+msgstr "Riduci la retroilluminazione con brightnessctl"
+
+#: prefs.js:518
+msgid ""
+"Turns the screen backlight down to zero while the curtain is on. When off, "
+"only the black overlay hides the screen, and brightness is left alone"
+msgstr ""
+"Porta a zero la retroilluminazione dello schermo mentre la cortina è attiva. "
+"Quando è disattivata, solo la sovrapposizione nera nasconde lo schermo e la "
+"luminosità non viene modificata"
+
+#: prefs.js:528
 msgid "Voice Rate Settings"
 msgstr "Impostazioni della velocità della voce"
 
-#: prefs.js:516
+#: prefs.js:532
 msgid "Voice Rate Adjustment"
 msgstr "Regolazione della velocità della voce"
 
-#: prefs.js:517
+#: prefs.js:533
 msgid ""
 "Alters the speech rate of the speech dispatcher voice output using up/down "
 "arrows or page up/page down"
@@ -167,10 +187,11 @@ msgstr ""
 "Modifica la velocità di lettura della voce di Speech Dispatcher con le "
 "frecce su e giù o Pag su e Pag giù"
 
-#: prefs.js:539
+#. Give the slider a name for screen readers (the row title is not inherited)
+#: prefs.js:555
 msgid "Voice rate"
 msgstr "Velocità della voce"
 
-#: prefs.js:583
+#: prefs.js:599
 msgid "Press Enter to set or change shortcut"
 msgstr "Premi Invio per impostare o modificare la scorciatoia"

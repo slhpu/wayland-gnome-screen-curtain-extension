@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: screen-curtain@accessibility.local\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 09:54+1000\n"
+"POT-Creation-Date: 2026-12-05 14:54+1000\n"
 "PO-Revision-Date: 2026-12-01 04:27+0000\n"
 "Language-Team: \n"
 "Language: sv\n"
@@ -11,41 +11,38 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: extension.js:227
+#: extension.js:247
 msgid "Screen curtain is on"
 msgstr "Skärmridån är på"
 
-#: extension.js:229 extension.js:257
+#. When curtain is off, shortcut output must be "screen curtain is off"
+#: extension.js:249 extension.js:277
 msgid "Screen curtain is off"
 msgstr "Skärmridån är av"
 
-#: extension.js:242
+#: extension.js:262
 msgid "Pointer inhibition is disabled"
 msgstr "Pekarspärren är inaktiverad"
 
-#: extension.js:251
+#: extension.js:271
 msgid "Mouse cursor visible"
 msgstr "Muspekaren är synlig"
 
-#: extension.js:253
+#: extension.js:273
 msgid "Mouse cursor hidden"
 msgstr "Muspekaren är dold"
 
-#: extension.js:961
+#: extension.js:1110
 msgid "Screen curtain on"
 msgstr "Skärmridå på"
 
-#: extension.js:967
+#: extension.js:1116
 msgid "Screen curtain off"
 msgstr "Skärmridå av"
 
-#: prefs.js:45
+#: prefs.js:45 prefs.js:71
 msgid "Not set"
 msgstr "Inte angiven"
-
-#: prefs.js:71
-msgid "not set"
-msgstr "inte angiven"
 
 #: prefs.js:80
 msgid "Current shortcut:"
@@ -77,8 +74,8 @@ msgid ""
 "That key combination is already in use. Press a different one, or choose "
 "Cancel to close."
 msgstr ""
-"Den tangentkombinationen används redan. Tryck på en annan eller välj "
-"Avbryt för att stänga."
+"Den tangentkombinationen används redan. Tryck på en annan eller välj Avbryt "
+"för att stänga."
 
 #: prefs.js:274
 msgid ""
@@ -149,14 +146,35 @@ msgstr ""
 "Döljer systempekaren och aktiverar egen mushantering när skärmridån är aktiv"
 
 #: prefs.js:512
+msgid "Brightness"
+msgstr "Ljusstyrka"
+
+#: prefs.js:513
+msgid "Turn this off if you have problems with screen brightness"
+msgstr "Stäng av detta om du har problem med skärmens ljusstyrka"
+
+#: prefs.js:517
+msgid "Dim Backlight with brightnessctl"
+msgstr "Dämpa bakgrundsbelysningen med brightnessctl"
+
+#: prefs.js:518
+msgid ""
+"Turns the screen backlight down to zero while the curtain is on. When off, "
+"only the black overlay hides the screen, and brightness is left alone"
+msgstr ""
+"Sänker skärmens bakgrundsbelysning till noll medan skärmridån är på. När "
+"den är av döljer bara det svarta överlägget skärmen och ljusstyrkan lämnas "
+"orörd"
+
+#: prefs.js:528
 msgid "Voice Rate Settings"
 msgstr "Inställningar för talhastighet"
 
-#: prefs.js:516
+#: prefs.js:532
 msgid "Voice Rate Adjustment"
 msgstr "Justering av talhastighet"
 
-#: prefs.js:517
+#: prefs.js:533
 msgid ""
 "Alters the speech rate of the speech dispatcher voice output using up/down "
 "arrows or page up/page down"
@@ -164,10 +182,11 @@ msgstr ""
 "Ändrar talhastigheten för Speech Dispatcher-rösten med upp- och nedpilarna "
 "eller Page Up och Page Down"
 
-#: prefs.js:539
+#. Give the slider a name for screen readers (the row title is not inherited)
+#: prefs.js:555
 msgid "Voice rate"
 msgstr "Talhastighet"
 
-#: prefs.js:583
+#: prefs.js:599
 msgid "Press Enter to set or change shortcut"
 msgstr "Tryck på Enter för att ange eller ändra genvägen"

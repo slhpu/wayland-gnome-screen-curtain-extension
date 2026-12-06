@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: screen-curtain@accessibility.local\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 09:54+1000\n"
+"POT-Creation-Date: 2026-12-05 14:54+1000\n"
 "PO-Revision-Date: 2026-12-03 10:17+1000\n"
 "Language-Team: \n"
 "Language: ar\n"
@@ -12,40 +12,37 @@ msgstr ""
 "Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5);\n"
 
-#: extension.js:227
+#: extension.js:247
 msgid "Screen curtain is on"
 msgstr "ستارة الشاشة قيد التشغيل"
 
-#: extension.js:229 extension.js:257
+#. When curtain is off, shortcut output must be "screen curtain is off"
+#: extension.js:249 extension.js:277
 msgid "Screen curtain is off"
 msgstr "ستارة الشاشة متوقفة"
 
-#: extension.js:242
+#: extension.js:262
 msgid "Pointer inhibition is disabled"
 msgstr "منع المؤشر معطّل"
 
-#: extension.js:251
+#: extension.js:271
 msgid "Mouse cursor visible"
 msgstr "مؤشر الماوس مرئي"
 
-#: extension.js:253
+#: extension.js:273
 msgid "Mouse cursor hidden"
 msgstr "مؤشر الماوس مخفي"
 
-#: extension.js:961
+#: extension.js:1110
 msgid "Screen curtain on"
 msgstr "ستارة الشاشة قيد التشغيل"
 
-#: extension.js:967
+#: extension.js:1116
 msgid "Screen curtain off"
 msgstr "ستارة الشاشة متوقفة"
 
-#: prefs.js:45
+#: prefs.js:45 prefs.js:71
 msgid "Not set"
-msgstr "غير معيّن"
-
-#: prefs.js:71
-msgid "not set"
 msgstr "غير معيّن"
 
 #: prefs.js:80
@@ -53,7 +50,7 @@ msgid "Current shortcut:"
 msgstr "الاختصار الحالي:"
 
 #: prefs.js:105
-msgid "New accelerator..."
+msgid "New accelerator…"
 msgstr "اختصار جديد…"
 
 #: prefs.js:106
@@ -83,8 +80,7 @@ msgstr ""
 #: prefs.js:274
 msgid ""
 "Shortcut cleared. Press a new key combination, or choose Cancel to close."
-msgstr ""
-"تم مسح الاختصار. اضغط على تركيبة مفاتيح جديدة، أو اختر إلغاء للإغلاق."
+msgstr "تم مسح الاختصار. اضغط على تركيبة مفاتيح جديدة، أو اختر إلغاء للإغلاق."
 
 #: prefs.js:465
 msgid "General"
@@ -145,25 +141,47 @@ msgid ""
 msgstr "يخفي مؤشر النظام ويفعّل المعالجة المخصصة للماوس عندما تكون الستارة نشطة"
 
 #: prefs.js:512
+msgid "Brightness"
+msgstr "السطوع"
+
+#: prefs.js:513
+msgid "Turn this off if you have problems with screen brightness"
+msgstr "أوقف تشغيل هذا إذا واجهت مشكلات في سطوع الشاشة"
+
+#: prefs.js:517
+msgid "Dim Backlight with brightnessctl"
+msgstr "تعتيم الإضاءة الخلفية باستخدام brightnessctl"
+
+#: prefs.js:518
+msgid ""
+"Turns the screen backlight down to zero while the curtain is on. When off, "
+"only the black overlay hides the screen, and brightness is left alone"
+msgstr ""
+"يخفض إضاءة الشاشة الخلفية إلى الصفر أثناء تشغيل الستارة. وعند إيقافها، "
+"تخفي الطبقة السوداء الشاشة فقط ويُترك السطوع دون تغيير"
+
+
+#: prefs.js:528
 msgid "Voice Rate Settings"
 msgstr "إعدادات سرعة الصوت"
 
-#: prefs.js:516
+#: prefs.js:532
 msgid "Voice Rate Adjustment"
 msgstr "ضبط سرعة الصوت"
 
-#: prefs.js:517
+#: prefs.js:533
 msgid ""
 "Alters the speech rate of the speech dispatcher voice output using up/down "
 "arrows or page up/page down"
 msgstr ""
-"يغيّر سرعة نطق صوت Speech Dispatcher باستخدام الأسهم لأعلى ولأسفل أو "
-"مفتاحي Page Up وPage Down"
+"يغيّر سرعة نطق صوت Speech Dispatcher باستخدام الأسهم لأعلى ولأسفل أو مفتاحي "
+"Page Up وPage Down"
 
-#: prefs.js:539
+#. Give the slider a name for screen readers (the row title is not inherited)
+#: prefs.js:555
 msgid "Voice rate"
 msgstr "سرعة الصوت"
 
-#: prefs.js:583
+#: prefs.js:599
 msgid "Press Enter to set or change shortcut"
 msgstr "اضغط على Enter لتعيين الاختصار أو تغييره"
