@@ -23,6 +23,11 @@ const STATE_FILE_NAME = 'saved-brightness.json';
 // (also protects against a tampered state file).
 const SAFE_DEVICE_RE = /^[A-Za-z0-9_.:@+][A-Za-z0-9_.:@+-]*$/;
 const SAFE_VALUE_RE = /^\d+%?$/;
+// A saved "original" brightness below this fraction of the device maximum is
+// treated as unusable (e.g. 655 of 65535, about 1%). Such a value is what a
+// resume can leave behind after the curtain dimmed the panel, and restoring to
+// it would look like a black screen. The fallback is used instead.
+const MIN_USABLE_BRIGHTNESS_FRACTION = 0.02;
 
 // MouseSpriteContent adapted from Soft Brightness Plus copied largely from cursor.js
 const MouseSpriteContent = GObject.registerClass({
@@ -119,6 +124,8 @@ export default class ScreenCurtainExtension extends Extension {
         this._idleWakeId = 0;
         // One-shot safety-net re-sync after unlock/resume
         this._resyncTimeoutId = 0;
+        // Final brightness restore after resume when the curtain must not be showing
+        this._resumeRestoreTimeoutId = 0;
         this._lockedChangedId = 0;
         this._windowCreatedIdleIds = new Set();
         this._brightnessGeneration = 0;
@@ -146,6 +153,18 @@ export default class ScreenCurtainExtension extends Extension {
         this._inhibitionChangedId = this._settings.connect('changed::pointer-inhibition', () => {
             if (this._curtainActive) {
                 this._updateMouseInhibitionState();
+            }
+        });
+
+        // Apply the brightness control switch immediately when it is toggled in preferences
+        this._brightnessControlChangedId = this._settings.connect('changed::brightness-control', () => {
+            if (!this._settings) return;
+            if (!this._isBrightnessControlEnabled()) {
+                // Switched off: put the backlight back and forget the saved levels
+                this._restoreBrightness();
+            } else if (this._curtainActive && !this._isShieldUp()) {
+                // Switched on while the curtain is showing: dim the backlight now
+                this._setBrightnessToZero();
             }
         });
 
@@ -318,6 +337,11 @@ export default class ScreenCurtainExtension extends Extension {
             this._curtainActiveChangedId = 0;
         }
 
+        if (this._brightnessControlChangedId && this._settings) {
+            this._settings.disconnect(this._brightnessControlChangedId);
+            this._brightnessControlChangedId = 0;
+        }
+
         // Clean up all background listeners, event connections, and timers
         if (this._idleInitId) {
             GLib.source_remove(this._idleInitId);
@@ -360,6 +384,11 @@ export default class ScreenCurtainExtension extends Extension {
         if (this._resyncTimeoutId) {
             GLib.source_remove(this._resyncTimeoutId);
             this._resyncTimeoutId = 0;
+        }
+
+        if (this._resumeRestoreTimeoutId) {
+            GLib.source_remove(this._resumeRestoreTimeoutId);
+            this._resumeRestoreTimeoutId = 0;
         }
 
         if (this._lockedChangedId && Main.screenShield) {
@@ -462,6 +491,11 @@ export default class ScreenCurtainExtension extends Extension {
         } else if (this._curtainActive || this._overlays.length > 0) {
             this._clearCurtainLayers();
         }
+
+        // Saved originals are kept across suspend. If the curtain is no longer
+        // wanted, nothing should stay dimmed, so put the brightness back now.
+        if (!this._isCurtainWanted() && this._savedBrightnessMap.size > 0)
+            this._restoreBrightness();
     }
 
     // Sync on the next idle, then once more shortly after. Waking displays
@@ -487,6 +521,35 @@ export default class ScreenCurtainExtension extends Extension {
             this._syncCurtain();
             return GLib.SOURCE_REMOVE;
         });
+    }
+
+    // Read a backlight device's maximum raw brightness, or null if unknown
+    _readMaxBrightness(device) {
+        if (!device || device === '__default__' || !SAFE_DEVICE_RE.test(device)) return null;
+        try {
+            const path = GLib.build_filenamev(['/sys/class/backlight', device, 'max_brightness']);
+            const [ok, contents] = GLib.file_get_contents(path);
+            if (!ok || !contents) return null;
+            const max = parseInt(new TextDecoder().decode(contents).trim(), 10);
+            return Number.isFinite(max) && max > 0 ? max : null;
+        } catch (_e) {
+            return null;
+        }
+    }
+
+    // True if `value` is a safe, nonzero brightness that is not suspiciously close to 0
+    _isUsableBrightness(value, device) {
+        if (typeof value !== 'string' || !SAFE_VALUE_RE.test(value)) return false;
+        // Reject any zero form ('0', '00', '0%')
+        if (/^0+%?$/.test(value)) return false;
+
+        const number = parseInt(value, 10);
+        if (value.endsWith('%'))
+            return number / 100 >= MIN_USABLE_BRIGHTNESS_FRACTION;
+
+        const max = this._readMaxBrightness(device);
+        // Without a known maximum we can only insist on nonzero
+        return max === null || number / max >= MIN_USABLE_BRIGHTNESS_FRACTION;
     }
 
     // Location of the file that survives crashes/logouts
@@ -525,7 +588,12 @@ export default class ScreenCurtainExtension extends Extension {
                 if (typeof value !== 'string' || !SAFE_VALUE_RE.test(value)) continue;
                 // A zero value in the file would restore to a black screen; ignore it
                 if (/^0+%?$/.test(value)) continue;
-                this._savedBrightnessMap.set(name, value);
+                // A near-zero value (e.g. saved by an older version after a bad
+                // resume) is just as dark, so restore to the fallback instead
+                this._savedBrightnessMap.set(
+                    name,
+                    this._isUsableBrightness(value, name) ? value : FALLBACK_RESTORE_BRIGHTNESS
+                );
             }
         } catch (e) {
             console.error(`ScreenCurtain: Failed to load saved brightness: ${e.message}`);
@@ -535,8 +603,8 @@ export default class ScreenCurtainExtension extends Extension {
     // Remember the pre-curtain brightness for a device exactly once.
     _rememberBrightness(name, current) {
         if (this._savedBrightnessMap.has(name)) return;
-        // Reject any zero form ('0', '00', '0%') so we never persist a dark restore target
-        const usable = typeof current === 'string' && SAFE_VALUE_RE.test(current) && !/^0+%?$/.test(current);
+        // Reject zero and near-zero values so we never persist a dark restore target
+        const usable = this._isUsableBrightness(current, name);
         this._savedBrightnessMap.set(name, usable ? current : FALLBACK_RESTORE_BRIGHTNESS);
         this._persistSavedBrightness();
     }
@@ -850,7 +918,15 @@ export default class ScreenCurtainExtension extends Extension {
     }
 
     // Save previous hardware brightness levels across all backlight devices and drop backlight brightness to 0
+    // True unless the user switched brightness control off in preferences
+    _isBrightnessControlEnabled() {
+        return this._settings ? this._settings.get_boolean('brightness-control') : true;
+    }
+
     _setBrightnessToZero() {
+        // Restoring saved levels is never blocked by the switch, so turning it off
+        // while the screen is dimmed can still bring the brightness back
+        if (!this._isBrightnessControlEnabled()) return;
         if (!this._ensureBrightnessCtl()) return;
 
         const generation = ++this._brightnessGeneration;
@@ -891,19 +967,63 @@ export default class ScreenCurtainExtension extends Extension {
         });
     }
 
+    // GNOME Shell 49+ owns the brightness state (Main.brightnessManager) and, on
+    // 51, saves one level per monitor and re-applies it on every monitors-changed
+    // (hotplug, resume). Writing the backlight with brightnessctl bypasses that
+    // state, so a level the Shell captured while the curtain had the panel at 0
+    // gets re-applied later as the minimum (about 1%). After restoring, correct
+    // the Shell only in that stuck-near-zero case. Writing the Shell's scale on
+    // every restore changes the backlight slightly (its scale does not map 1:1
+    // to the raw value), and the drift builds up with each curtain toggle.
+    // Guarded: absent on GNOME 48-.
+    _syncShellBrightness(value, device) {
+        const scale = Main.brightnessManager?.globalScale;
+        if (!scale || typeof value !== 'string') return;
+
+        try {
+            let fraction;
+            if (value.endsWith('%')) {
+                fraction = parseInt(value, 10) / 100;
+            } else {
+                const max = this._readMaxBrightness(device);
+                if (!max) return;
+                fraction = parseInt(value, 10) / max;
+            }
+            if (!Number.isFinite(fraction)) return;
+
+            // Only fix a Shell level stuck near zero while the real level is clearly higher
+            if (scale.value <= MIN_USABLE_BRIGHTNESS_FRACTION &&
+                fraction > MIN_USABLE_BRIGHTNESS_FRACTION)
+                scale.value = Math.min(1, fraction);
+        } catch (e) {
+            console.warn(`ScreenCurtain: Could not sync Shell brightness: ${e.message}`);
+        }
+    }
+
     // Restore hardware brightness back to original pre-curtain levels across all saved backlight devices
-    _restoreBrightness() {
+    // keepSaved: send the restore but keep the saved originals (in memory and on
+    // disk). Used around suspend, where the async restore may not finish before
+    // the machine sleeps, so the originals must survive until after resume.
+    _restoreBrightness({ keepSaved = false } = {}) {
         const generation = ++this._brightnessGeneration;
         if (!this._ensureBrightnessCtl() || this._savedBrightnessMap.size === 0) return;
 
         try {
+            let syncedShell = false;
             for (const [device, savedValue] of this._savedBrightnessMap.entries()) {
                 const targetDevice = device === '__default__' ? null : device;
                 this._runBrightnessctl(savedValue, targetDevice, generation);
+                // The Shell's scale is global, so one device (the first) is enough
+                if (!syncedShell) {
+                    this._syncShellBrightness(savedValue, device);
+                    syncedShell = true;
+                }
             }
-            this._savedBrightnessMap.clear();
-            // Values are restored, so drop the on-disk copy too
-            this._persistSavedBrightness();
+            if (!keepSaved) {
+                this._savedBrightnessMap.clear();
+                // Values are restored, so drop the on-disk copy too
+                this._persistSavedBrightness();
+            }
         } catch (e) {
             console.error(`ScreenCurtain: Failed to restore brightness: ${e.message}`);
         }
@@ -923,19 +1043,47 @@ export default class ScreenCurtainExtension extends Extension {
                     let [sleeping] = parameters.deep_unpack();
 
                     if (sleeping) {
-                        this._restoreBrightness();
+                        // Best effort only: the async restore may not finish before
+                        // the system sleeps, so keep the saved originals for resume.
+                        this._restoreBrightness({ keepSaved: true });
                         this._clearCurtainLayers();
                     } else {
-                        // Resume. If the lock screen is up, the shield handler
-                        // takes over on unlock; otherwise redraw (with a retry) because
-                        // monitors may not be back yet. _syncCurtain checks all of this.
-                        this._scheduleSync();
+                        this._onResume();
                     }
                 }
             );
         } catch (e) {
             console.error(`ScreenCurtain: Failed to connect to sleep signal: ${e.message}`);
         }
+    }
+
+    // After resume the backlight may be at 0 or at a stray low value, because
+    // the restore at suspend time may not have completed.
+    _onResume() {
+        if (this._resumeRestoreTimeoutId) {
+            GLib.source_remove(this._resumeRestoreTimeoutId);
+            this._resumeRestoreTimeoutId = 0;
+        }
+
+        if (this._isShieldUp() || !this._isCurtainWanted()) {
+            // The lock/auth screen (or the normal desktop) must be visible, and
+            // no shield signal will fire to fix the brightness, so restore now.
+            // Keep the originals for a moment in case the system adjusts the
+            // backlight again right after waking, then do the final restore.
+            this._restoreBrightness({ keepSaved: true });
+            this._resumeRestoreTimeoutId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 1500, () => {
+                this._resumeRestoreTimeoutId = 0;
+                if (this._settings && (this._isShieldUp() || !this._isCurtainWanted()))
+                    this._restoreBrightness();
+                return GLib.SOURCE_REMOVE;
+            });
+            return;
+        }
+
+        // Unlocked and wanted: redraw (with a retry) because monitors may not be
+        // back yet. Saved originals are still in the map, so the curtain will not
+        // mistake a low post-resume value for the user's real brightness.
+        this._scheduleSync();
     }
 
     // Toggle active status of curtain, updating settings, hardware brightness, and voice feedback
