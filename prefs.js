@@ -68,7 +68,7 @@ const ShortcutSettingWidget = GObject.registerClass({
 
     // Show the current shortcut in the subtitle so Orca speaks it when the row is focused
     _updateSubtitle() {
-        let current = _('not set');
+        let current = _('Not set');
         if (this.shortcut) {
             const [ok, keyval, mods] = Gtk.accelerator_parse(this.shortcut);
             if (ok && keyval)
@@ -507,7 +507,23 @@ export default class ScreenCurtainPreferences extends ExtensionPreferences {
         inhibitionGroup.add(inhibitionRow);
         page.add(inhibitionGroup);
 
-        // 5. Voice rate
+        // 5. Brightness control
+        const brightnessGroup = new Adw.PreferencesGroup({
+            title: _('Brightness'),
+            description: _('Turn this off if you have problems with screen brightness')
+        });
+
+        const brightnessRow = new Adw.SwitchRow({
+            title: _('Dim Backlight with brightnessctl'),
+            subtitle: _('Turns the screen backlight down to zero while the curtain is on. When off, only the black overlay hides the screen, and brightness is left alone')
+        });
+
+        settings.bind('brightness-control', brightnessRow, 'active', Gio.SettingsBindFlags.DEFAULT);
+
+        brightnessGroup.add(brightnessRow);
+        page.add(brightnessGroup);
+
+        // 6. Voice rate
         const speechGroup = new Adw.PreferencesGroup({
             title: _('Voice Rate Settings')
         });
