@@ -38,9 +38,9 @@ By default this is: `Ctrl + Alt + U`
 
 - Pure black curtain overlays mapped across all active monitors.
 
-- Hardware backlight dimming via brightnessctl integration.
+- Hardware backlight dimming via brightnessctl integration. This is mainly for laptop use, as most external monitors will not expose a backlight to /sys/class/backlight/
 
-- Toggle switch in preferences to turn off backlight dimming if it causes any issues.
+- Toggle switch in preferences to turn off backlight dimming if it causes any issues, useful in multi monitor setups and desktop configurations.
 
 - Wayland unredirect inhibition to prevent fullscreen windows from bypassing the compositor layer.
 
