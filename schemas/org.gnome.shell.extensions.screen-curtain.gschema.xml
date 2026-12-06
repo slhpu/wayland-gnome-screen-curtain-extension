@@ -21,6 +21,10 @@
       <default>['&lt;Control&gt;&lt;Super&gt;m']</default>
       <summary>Custom keyboard shortcut to check the state of the screen curtain</summary>
     </key>
+    <key name="brightness-control" type="b">
+      <default>true</default>
+      <summary>Dim the screen backlight with brightnessctl while the curtain is on</summary>
+    </key>
     <key name="pointer-inhibition" type="b">
       <default>true</default>
       <summary>Enable or disable pointer inhibition and custom cursor handling</summary>
