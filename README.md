@@ -40,6 +40,8 @@ By default this is: `Ctrl + Alt + U`
 
 - Hardware backlight dimming via brightnessctl integration.
 
+- Toggle switch in preferences to turn off backlight dimming if it causes any issues.
+
 - Wayland unredirect inhibition to prevent fullscreen windows from bypassing the compositor layer.
 
 - Automatic sleep, suspend, and lock screen state safety handling.
