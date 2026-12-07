@@ -97,7 +97,7 @@ On ubuntu:
 sudo apt update && sudo apt install brightnessctl
 ``` 
 
-----Brightnessctl backlight permissions: Come back to this after finishing your installation----
+**----Brightnessctl backlight permissions: Come back to this after finishing your installation----**
 
 Hardware Backlight & `brightnessctl` Permissions. 
 This extension checks whether `brightnessctl` is available in your `PATH`. If `brightnessctl` is not installed, the extension skips hardware backlight control automatically and runs without backlight errors. If `brightnessctl` is installed, permissions on your display backlight device may vary by distribution and driver (more common on Ubuntu than on Fedora. 
@@ -142,7 +142,9 @@ Add your user account to the video group:
 sudo usermod -aG video $USER
 ``` 
 
-----Log out and log back in (or reboot) so session and group permissions take effect----
+Log out and log back in (or reboot) so session and group permissions take effect
+
+**----**
 
 Next, clone or download this repository into your local GNOME extensions directory:
 
