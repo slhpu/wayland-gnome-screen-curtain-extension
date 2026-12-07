@@ -1,6 +1,6 @@
 # Wayland Screen Curtain for Accessibility and Privacy
 
-A GNOME Shell extension built for Wayland compositors that creates a pure black screen blackout overlay, dims the hardware backlight while the screen curtain is active using brightnessctl, suppresses mouse cursor visibility, and delivers Speech Dispatcher audio feedback.
+A GNOME Shell extension built for Wayland compositors that creates a pure black screen blackout overlay, dims compatible hardware backlights while the screen curtain is active using brightnessctl, suppresses mouse cursor visibility, and delivers Speech Dispatcher audio feedback.
 
 ## Prerequisites:
 
@@ -10,9 +10,9 @@ Gnome Extension Manager, you will need the extension manager installed to access
 
 Follow the installation instructions to install it on your system.
 
-This extension utilizes brightnessctl to dim the hardware backlight while the screen curtain is active. 
+This extension utilizes brightnessctl to dim compatible hardware backlights while the screen curtain is active, generally this will work for laptops and some external monitors. 
 
-Please ensure brightnessctl is installed via your system package manager, you will find steps in the installation instructions. 
+Please ensure brightnessctl is installed via your system package manager if you want this feature, you will find steps in the installation instructions. 
 
 This is not a hard requirement, the extension will check your PATH environment variable to check if brightnessctl is installed and if it is not that code will not execute.
 
@@ -83,19 +83,21 @@ On Ubuntu 26.04 run
 sudo apt update && sudo apt install gnome-shell-extension-manager
 ```
 
-Ensure brightnessctl is installed on your system.
+Install brightnessctl if you need backlight dimming:
 
-On fedora
+On fedora:
 
 ```
 sudo dnf install brightnessctl
 ``` 
 
-On ubuntu
+On ubuntu:
 
 ```
 sudo apt update && sudo apt install brightnessctl
 ``` 
+
+----Brightnessctl backlight permissions: Come back to this after finishing your installation----
 
 Hardware Backlight & `brightnessctl` Permissions. 
 This extension checks whether `brightnessctl` is available in your `PATH`. If `brightnessctl` is not installed, the extension skips hardware backlight control automatically and runs without backlight errors. If `brightnessctl` is installed, permissions on your display backlight device may vary by distribution and driver (more common on Ubuntu than on Fedora. 
@@ -114,7 +116,7 @@ ScreenCurtain: brightnessctl set 0 (amdgpu_bl1) failed (exit 1): Can't modify br
 
 you can either configure permissions as shown below or uninstall brightnessctl if you prefer not to manage hardware backlight permissions.
 
-2. Example Fix for Ubuntu Backlight Permissions
+2. Example Fix for Ubuntu 26.04.1 Backlight Permissions
 
 Inspect existing backlight permissions and group ownership:
 
@@ -140,7 +142,7 @@ Add your user account to the video group:
 sudo usermod -aG video $USER
 ``` 
 
-Log out and log back in (or reboot) so session and group permissions take effect.
+----Log out and log back in (or reboot) so session and group permissions take effect----
 
 Next, clone or download this repository into your local GNOME extensions directory:
 
