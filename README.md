@@ -144,7 +144,7 @@ sudo usermod -aG video $USER
 
 Log out and log back in (or reboot) so session and group permissions take effect
 
-**----**
+**----End of brightnessctl permissions**
 
 Next, clone or download this repository into your local GNOME extensions directory:
 
