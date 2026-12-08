@@ -182,7 +182,7 @@ Add your user account to the video group:
 sudo usermod -aG video $USER
 ``` 
 
-Log out and log back in (or reboot) so session and group permissions take effect
+Log out and log back in (or reboot) so session and group permissions take effect 
 
 ## Update and Fresh Install
 
