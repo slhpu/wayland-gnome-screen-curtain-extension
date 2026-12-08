@@ -10,18 +10,25 @@ A GNOME Shell extension built for Gnome Wayland compositors that creates a pure 
   Follow the installation instructions to install it on your system.
 
 - This extension utilizes brightnessctl to dim compatible hardware backlights while the screen curtain is active, generally this will work for laptops and some external monitors. 
+
   Please ensure brightnessctl is installed via your system package manager if you want this feature, you will find steps in the installation instructions. 
+
   This is not a hard requirement, the extension will check your PATH environment variable to check if brightnessctl is installed and if it is not that code will not execute.
+
   Depending on your system and hardware backlight device brighnessctl may not have the permissions to run from within the extension even if it is installed. You can check this after installing the extension by         following the installation instructions.
 
 ## Features:
 
 - Customizable keyboard shortcuts in preferences to toggle the screen curtain and check the screen curtain state.
+
   By default these are:
+
   Toggle screen curtain; `Ctrl + Alt + M`
+
   Check screen curtain status; `Ctrl + Super + M`
 
 - Customizable keyboard shortcut in preferences to toggle mouse inhibition while the curtain is active.
+
   By default this is: `Ctrl + Alt + U`
 
 - Toggle switch in preferences to disable or enable mouse inhibition entirely for mouse tracking and flat review if you ever run into any issues.
