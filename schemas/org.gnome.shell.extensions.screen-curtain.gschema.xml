@@ -29,6 +29,10 @@
       <default>true</default>
       <summary>Enable or disable pointer inhibition and custom cursor handling</summary>
     </key>
+    <key name="brightness-auto-disabled" type="b">
+      <default>false</default>
+      <summary>The extension itself turned brightness control off because it was not available (internal, not shown in preferences)</summary>
+    </key>
   </schema>
 </schemalist>
 
