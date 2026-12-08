@@ -93,7 +93,7 @@ On Ubuntu 26.04 run
 sudo apt update && sudo apt install gnome-shell-extension-manager
 ```
 
-Install brightnessctl if you need backlight dimming:
+Install brightnessctl if you want backlight dimming:
 
 On fedora:
 
@@ -182,7 +182,9 @@ Add your user account to the video group:
 sudo usermod -aG video $USER
 ``` 
 
-Log out and log back in (or reboot) so session and group permissions take effect 
+Log out and log back in (or reboot) so session and group permissions take effect.
+
+Note: If you install brightnessctl while the extension is already running, you will need to disable and re-enable the extension to get backlight dimming working.
 
 ## Update and Fresh Install
 
