@@ -7,30 +7,22 @@ A GNOME Shell extension built for Gnome Wayland compositors that creates a pure 
 - Gnome Wayland session, this has only been tested for gnome 50 and 51, but may also work on earlier gnome wayland sessions if you change the metadata.json file to accommodate the version.
 
 - Gnome Extension Manager, you will need the extension manager installed to access the preferences window.
-
-Follow the installation instructions to install it on your system.
+  Follow the installation instructions to install it on your system.
 
 - This extension utilizes brightnessctl to dim compatible hardware backlights while the screen curtain is active, generally this will work for laptops and some external monitors. 
-
-Please ensure brightnessctl is installed via your system package manager if you want this feature, you will find steps in the installation instructions. 
-
-This is not a hard requirement, the extension will check your PATH environment variable to check if brightnessctl is installed and if it is not that code will not execute.
-
-Depending on your system and hardware backlight device brighnessctl may not have the permissions to run from within the extension even if it is installed. You can check this after installing the extension by following the installation instructions.
+  Please ensure brightnessctl is installed via your system package manager if you want this feature, you will find steps in the installation instructions. 
+  This is not a hard requirement, the extension will check your PATH environment variable to check if brightnessctl is installed and if it is not that code will not execute.
+  Depending on your system and hardware backlight device brighnessctl may not have the permissions to run from within the extension even if it is installed. You can check this after installing the extension by         following the installation instructions.
 
 ## Features:
 
 - Customizable keyboard shortcuts in preferences to toggle the screen curtain and check the screen curtain state.
-
-By default these are:
-
-Toggle screen curtain; `Ctrl + Alt + M`
-
-Check screen curtain status; `Ctrl + Super + M`
+  By default these are:
+  Toggle screen curtain; `Ctrl + Alt + M`
+  Check screen curtain status; `Ctrl + Super + M`
 
 - Customizable keyboard shortcut in preferences to toggle mouse inhibition while the curtain is active.
-
-By default this is: `Ctrl + Alt + U`
+  By default this is: `Ctrl + Alt + U`
 
 - Toggle switch in preferences to disable or enable mouse inhibition entirely for mouse tracking and flat review if you ever run into any issues.
 
@@ -50,16 +42,27 @@ By default this is: `Ctrl + Alt + U`
 
 - gettext locale language support for the following languages, although no guarantees on the translations:
     - Spanish
+      
     - Italian
+      
     - French
+      
     - Russian
+      
     - German
+      
     - Brazilian Portuguese
+      
     - Simplified Chinese
+      
     - Polish
+      
     - Swedish
+      
     - Hindi
+      
     - Arabic
+      
 
 ## Installation:
 
@@ -97,7 +100,37 @@ On ubuntu:
 sudo apt update && sudo apt install brightnessctl
 ``` 
 
-**----Brightnessctl backlight permissions: Come back to this after finishing your installation----**
+Next, clone or download this repository into your local GNOME extensions directory:
+
+To run the below command, ensure git is installed first.
+
+On fedora.
+
+```
+sudo dnf innstall git
+``` 
+
+On Ubuntu.
+
+```
+sudo apt update && sudo apt install git
+``` 
+
+Now clone the repository.
+
+```
+git clone https://github.com/slhpu/wayland-gnome-screen-curtain-extension.git ~/.local/share/gnome-shell/extensions/screen-curtain@accessibility.local
+```
+
+Restart GNOME Shell or log out and back in.
+
+Enable the extension using Extension Manager or via terminal: 
+
+```
+gnome-extensions enable screen-curtain@accessibility.local
+```
+
+**----Brightnessctl backlight permissions----**
 
 Hardware Backlight & `brightnessctl` Permissions. 
 This extension checks whether `brightnessctl` is available in your `PATH`. If `brightnessctl` is not installed, the extension skips hardware backlight control automatically and runs without backlight errors. If `brightnessctl` is installed, permissions on your display backlight device may vary by distribution and driver (more common on Ubuntu than on Fedora. 
@@ -143,38 +176,6 @@ sudo usermod -aG video $USER
 ``` 
 
 Log out and log back in (or reboot) so session and group permissions take effect
-
-**----End of brightnessctl permissions----**
-
-Next, clone or download this repository into your local GNOME extensions directory:
-
-To run the below command, ensure git is installed first.
-
-On fedora.
-
-```
-sudo dnf innstall git
-``` 
-
-On Ubuntu.
-
-```
-sudo apt update && sudo apt install git
-``` 
-
-Now clone the repository.
-
-```
-git clone https://github.com/slhpu/wayland-gnome-screen-curtain-extension.git ~/.local/share/gnome-shell/extensions/screen-curtain@accessibility.local
-```
-
-Restart GNOME Shell or log out and back in.
-
-Enable the extension using Extension Manager or via terminal: 
-
-```
-gnome-extensions enable screen-curtain@accessibility.local
-```
 
 ## Update and Fresh Install
 
