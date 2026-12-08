@@ -152,8 +152,14 @@ export default class ScreenCurtainExtension extends Extension {
         this._savedBrightnessMap = new Map();
         this._missingBrightnessCtlLogged = false;
         this._missingSeatLogged = false;
+        /* Check once, now, that brightness control can work at all: brightnessctl
+           must be installed AND the system must have a backlight class device
+           (a desktop with only external monitors has none). If either is missing,
+           none of the brightness code runs for this session.
+        */
+        this._checkBrightnessAvailable();
         // Reload values saved by a previous session that ended while dimmed
-        this._loadSavedBrightness();
+        if (this._brightnessAvailable) this._loadSavedBrightness();
 
         // Mouse cloning properties
         this._cursorSprite = null;
@@ -190,9 +196,6 @@ export default class ScreenCurtainExtension extends Extension {
                 this._setCurtainState(desiredState);
             }
         });
-
-        // Check if brightnessctl utility is installed in system path
-        this._hasBrightnessCtl = GLib.find_program_in_path('brightnessctl') !== null;
 
         // Create master actor container for stage overlays (non-reactive so pointer clicks pass through)
         this._actorGroup = new St.Widget({
@@ -243,8 +246,7 @@ export default class ScreenCurtainExtension extends Extension {
             SHORTCUT_ACTION_MODES,
             /* Toggle the *wanted* state (the setting), not "overlays drawn".
                The action mode keeps this off the lock screen; the shield check
-               is a second guard for the moments around locking and unlocking.
-            */
+               is a second guard for the moments around locking and unlocking. */
             () => {
                 if (this._isShieldUp()) return;
                 this._setCurtainState(!this._isCurtainWanted());
@@ -444,7 +446,7 @@ export default class ScreenCurtainExtension extends Extension {
         this._cursorTracker = null;
         this._dbusConnection = null;
         this._savedBrightnessMap.clear();
-        this._hasBrightnessCtl = false;
+        this._brightnessAvailable = false;
         this._missingBrightnessCtlLogged = false;
         this._isRestacking = false;
     }
@@ -710,21 +712,18 @@ export default class ScreenCurtainExtension extends Extension {
     _getBrightnessCtlBin() {
         let bin = GLib.find_program_in_path('brightnessctl');
         if (bin) {
-            this._hasBrightnessCtl = true;
             this._missingBrightnessCtlLogged = false;
             return bin;
         }
         const fallbackPaths = ['/usr/bin/brightnessctl', '/bin/brightnessctl', '/usr/local/bin/brightnessctl'];
         for (const candidate of fallbackPaths) {
             if (GLib.file_test(candidate, GLib.FileTest.IS_EXECUTABLE)) {
-                this._hasBrightnessCtl = true;
                 this._missingBrightnessCtlLogged = false;
                 return candidate;
             }
         }
-        this._hasBrightnessCtl = false;
         if (!this._missingBrightnessCtlLogged) {
-            console.error('ScreenCurtain: brightnessctl not found; hardware backlight dimming will be skipped');
+            console.error('ScreenCurtain: brightnessctl not found; hardware backlight dimming is off until the extension is re-enabled');
             this._missingBrightnessCtlLogged = true;
         }
         return null;
@@ -732,7 +731,27 @@ export default class ScreenCurtainExtension extends Extension {
 
     // Verify brightnessctl availability on demand in case PATH changed after enable()
     _ensureBrightnessCtl() {
-        return this._getBrightnessCtlBin() !== null;
+        return this._brightnessAvailable === true;
+    }
+
+    // Sets the flag every brightness path is gated on: true only if brightnessctl
+    // is installed and a backlight class device exists. Runs once, from enable().
+    _checkBrightnessAvailable() {
+        const hasBin = this._getBrightnessCtlBin() !== null;
+        const hasDevice = hasBin && this._readSysfsBacklightDevices().length > 0;
+
+        if (hasBin && !hasDevice)
+            console.log('ScreenCurtain: no backlight device found; hardware backlight dimming is off for this session');
+
+        this._brightnessAvailable = hasBin && hasDevice;
+
+        /* Brightness control cannot work here, so show that in preferences too.
+           This only ever turns the switch off, and only when it was on; it is
+           never turned back on automatically, so the user's own choice stands. */
+        if (!this._brightnessAvailable && this._settings?.get_boolean('brightness-control')) {
+            this._settings.set_boolean('brightness-control', false);
+            console.log('ScreenCurtain: turned the brightness control preference off because brightness control is not available');
+        }
     }
 
     // Read backlight devices directly from /sys/class/backlight to avoid synchronous compositor blocking
@@ -866,7 +885,7 @@ export default class ScreenCurtainExtension extends Extension {
         try {
             const argv = device
                 ? [bin, '-d', device, 'get']
-                : [bin, 'get'];
+                : [bin, '-c', 'backlight', 'get']; // class-limited so the fallback never touches LEDs
             const proc = Gio.Subprocess.new(
                 argv,
                 Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE
@@ -909,7 +928,7 @@ export default class ScreenCurtainExtension extends Extension {
         try {
             const argv = device
                 ? [bin, '-d', device, 'set', value.toString()]
-                : [bin, 'set', value.toString()];
+                : [bin, '-c', 'backlight', 'set', value.toString()]; // class-limited, as above
             const proc = Gio.Subprocess.new(
                 argv,
                 Gio.SubprocessFlags.STDOUT_PIPE | Gio.SubprocessFlags.STDERR_PIPE
@@ -987,6 +1006,23 @@ export default class ScreenCurtainExtension extends Extension {
         });
     }
 
+    /* Best-effort guess whether a backlight device is the laptop's own panel.
+       External monitors exposed by the ddcci driver sit on an I2C bus; internal
+       panels register through the GPU, ACPI or a platform driver.
+    */
+    _isInternalBacklight(device) {
+        if (!device || device === '__default__' || !SAFE_DEVICE_RE.test(device)) return false;
+        if (device.startsWith('ddcci')) return false;
+
+        try {
+            const target = GLib.file_read_link(GLib.build_filenamev(['/sys/class/backlight', device]));
+            if (/ddcci|\/i2c-\d+\//.test(target)) return false;
+        } catch (_e) {
+            // Not a symlink or unreadable: judge by the name alone
+        }
+        return true;
+    }
+
     /* GNOME Shell 49+ owns the brightness state (Main.brightnessManager) and, on
        51, saves one level per monitor and re-applies it on every monitors-changed
        (hotplug, resume). Writing the backlight with brightnessctl bypasses that
@@ -1031,16 +1067,17 @@ export default class ScreenCurtainExtension extends Extension {
         if (!this._ensureBrightnessCtl() || this._savedBrightnessMap.size === 0) return;
 
         try {
-            let syncedShell = false;
             for (const [device, savedValue] of this._savedBrightnessMap.entries()) {
                 const targetDevice = device === '__default__' ? null : device;
                 this._runBrightnessctl(savedValue, targetDevice, generation);
-                // The Shell's scale is global, so one device (the first) is enough
-                if (!syncedShell) {
-                    this._syncShellBrightness(savedValue, device);
-                    syncedShell = true;
-                }
             }
+
+            // The Shell's scale is global, so sync it from one device: the
+            // internal panel if there is one, otherwise the first saved device
+            const entries = [...this._savedBrightnessMap.entries()];
+            const shellEntry = entries.find(([device]) => this._isInternalBacklight(device)) ?? entries[0];
+            if (shellEntry)
+                this._syncShellBrightness(shellEntry[1], shellEntry[0]);
             if (!keepSaved) {
                 this._savedBrightnessMap.clear();
                 // Values are restored, so drop the on-disk copy too
