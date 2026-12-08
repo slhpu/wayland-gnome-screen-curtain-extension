@@ -13,7 +13,7 @@ A GNOME Shell extension built for Gnome Wayland compositors that creates a pure 
 
   Please ensure brightnessctl is installed via your system package manager if you want this feature, you will find steps in the installation instructions. 
 
-  This is not a hard requirement, the extension will check your PATH environment variable to check if brightnessctl is installed and if it is not that code will not execute.
+  This is not a hard requirement, the extension will check your system to see if brightnessctl is installed and if it is not that code will not execute.
 
   Depending on your system and hardware backlight device brighnessctl may not have the permissions to run from within the extension even if it is installed. You can check this after installing the extension by         following the installation instructions.
 
@@ -37,7 +37,7 @@ A GNOME Shell extension built for Gnome Wayland compositors that creates a pure 
 
 - Pure black curtain overlays mapped across all active monitors.
 
-- Hardware backlight dimming via brightnessctl integration. This is mainly for laptop use, as most external monitors will not expose a backlight to /sys/class/backlight/
+- Hardware backlight dimming via brightnessctl integration. This is mainly for laptop use, as most external monitors will not expose a backlight to brightnessctl.
 
 - Toggle switch in preferences to turn off backlight dimming if it causes any issues, useful in multi monitor setups and desktop configurations.
 
@@ -48,6 +48,7 @@ A GNOME Shell extension built for Gnome Wayland compositors that creates a pure 
 - Speech Dispatcher audio feedback for curtain state changes.
 
 - gettext locale language support for the following languages, although no guarantees on the translations:
+    
     - Spanish
       
     - Italian
@@ -70,7 +71,6 @@ A GNOME Shell extension built for Gnome Wayland compositors that creates a pure 
       
     - Arabic
       
-
 ## Installation:
 
 First install the Gnome Extension Manager
@@ -137,10 +137,10 @@ Enable the extension using Extension Manager or via terminal:
 gnome-extensions enable screen-curtain@accessibility.local
 ```
 
-**----Brightnessctl backlight permissions----**
+**Brightnessctl backlight permissions**
 
 Hardware Backlight & `brightnessctl` Permissions. 
-This extension checks whether `brightnessctl` is available in your `PATH`. If `brightnessctl` is not installed, the extension skips hardware backlight control automatically and runs without backlight errors. If `brightnessctl` is installed, permissions on your display backlight device may vary by distribution and driver (more common on Ubuntu than on Fedora. 
+This extension checks whether `brightnessctl` is available on your system. If `brightnessctl` is not installed, the extension skips hardware backlight control automatically and runs without backlight errors. If `brightnessctl` is installed, permissions on your display backlight device may vary by distribution and driver (more common on Ubuntu than on Fedora. 
 
 1. Check for `brightnessctl` Errors With the extension enabled, monitor GNOME Shell logs while toggling the screen curtain:
 
