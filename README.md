@@ -1,16 +1,16 @@
 # Wayland Screen Curtain for Accessibility and Privacy
 
-A GNOME Shell extension built for Wayland compositors that creates a pure black screen blackout overlay, dims compatible hardware backlights while the screen curtain is active using brightnessctl, suppresses mouse cursor visibility, and delivers Speech Dispatcher audio feedback.
+A GNOME Shell extension built for Gnome Wayland compositors that creates a pure black screen blackout overlay, dims compatible hardware backlights while the screen curtain is active using brightnessctl, suppresses mouse cursor visibility, and delivers Speech Dispatcher audio feedback.
 
 ## Prerequisites:
 
-Gnome Wayland session, this has only been tested for gnome 50 and 51, but may also work on earlier gnome wayland sessions if you change the metadata.json file to accommodate the version.
+- Gnome Wayland session, this has only been tested for gnome 50 and 51, but may also work on earlier gnome wayland sessions if you change the metadata.json file to accommodate the version.
 
-Gnome Extension Manager, you will need the extension manager installed to access the preferences window.
+- Gnome Extension Manager, you will need the extension manager installed to access the preferences window.
 
 Follow the installation instructions to install it on your system.
 
-This extension utilizes brightnessctl to dim compatible hardware backlights while the screen curtain is active, generally this will work for laptops and some external monitors. 
+- This extension utilizes brightnessctl to dim compatible hardware backlights while the screen curtain is active, generally this will work for laptops and some external monitors. 
 
 Please ensure brightnessctl is installed via your system package manager if you want this feature, you will find steps in the installation instructions. 
 
