@@ -15,7 +15,7 @@ A GNOME Shell extension built for Gnome Wayland compositors that creates a pure 
 
   This is not a hard requirement, the extension will check your system to see if brightnessctl is installed and if it is not that code will not execute.
 
-  Depending on your system and hardware backlight device brighnessctl may not have the permissions to run from within the extension even if it is installed. You can check this after installing the extension by         following the installation instructions.
+  Depending on your system and hardware backlight device brighnessctl may not have the permissions to run from within the extension even if it is installed. You can check this after installing the extension   by following the installation instructions.
 
 ## Features:
 
@@ -154,7 +154,7 @@ If you see permission errors such as:
 ScreenCurtain: brightnessctl set 0 (amdgpu_bl1) failed (exit 1): Can't modify brightness: Permission denied
 ``` 
 
-you can either configure permissions as shown below or uninstall brightnessctl if you prefer not to manage hardware backlight permissions.
+You can either configure permissions as shown below or toggle off backlight dimming in the preferences or uninstall brightnessctl if you prefer not to manage hardware backlight permissions.
 
 2. Example Fix for Ubuntu 26.04.1 Backlight Permissions
 
