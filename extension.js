@@ -107,11 +107,11 @@ class CursorTrackerPointerWatcher {
     }
 }
 
-/* Keyboard shortcuts work in a normal session but not on the lock, unlock or
-   login screens. The curtain clears itself there and comes back after unlock,
-   so changing it on the lock screen would only let someone at a locked screen
-   flip a saved setting. Listed explicitly rather than ALL minus some modes,
-   because bitwise maths on ALL can produce a negative number. */
+// Keyboard shortcuts work in a normal session but not on the lock, unlock or
+// login screens. The curtain clears itself there and comes back after unlock,
+// so changing it on the lock screen would only let someone at a locked screen
+// flip a saved setting. Listed explicitly rather than ALL minus some modes,
+// because bitwise maths on ALL can produce a negative number.
 const SHORTCUT_ACTION_MODES =
     Shell.ActionMode.NORMAL |
     Shell.ActionMode.OVERVIEW |
@@ -152,11 +152,10 @@ export default class ScreenCurtainExtension extends Extension {
         this._savedBrightnessMap = new Map();
         this._missingBrightnessCtlLogged = false;
         this._missingSeatLogged = false;
-        /* Check once, now, that brightness control can work at all: brightnessctl
-           must be installed AND the system must have a backlight class device
-           (a desktop with only external monitors has none). If either is missing,
-           none of the brightness code runs for this session.
-        */
+        // Check once, now, that brightness control can work at all: brightnessctl
+        // must be installed AND the system must have a backlight class device
+        // (a desktop with only external monitors has none). If either is missing,
+        // none of the brightness code runs for this session.
         this._checkBrightnessAvailable();
         // Reload values saved by a previous session that ended while dimmed
         if (this._brightnessAvailable) this._loadSavedBrightness();
@@ -179,6 +178,11 @@ export default class ScreenCurtainExtension extends Extension {
         // Apply the brightness control switch immediately when it is toggled in preferences
         this._brightnessControlChangedId = this._settings.connect('changed::brightness-control', () => {
             if (!this._settings) return;
+            // The extension only writes this switch during enable(), before this
+            // handler is connected, so any change seen here is the user's. Their
+            // choice replaces the automatic one.
+            if (this._settings.get_boolean('brightness-auto-disabled'))
+                this._settings.set_boolean('brightness-auto-disabled', false);
             if (!this._isBrightnessControlEnabled()) {
                 // Switched off: put the backlight back and forget the saved levels
                 this._restoreBrightness();
@@ -244,9 +248,9 @@ export default class ScreenCurtainExtension extends Extension {
             this._settings,
             Meta.KeyBindingFlags.NONE,
             SHORTCUT_ACTION_MODES,
-            /* Toggle the *wanted* state (the setting), not "overlays drawn".
-               The action mode keeps this off the lock screen; the shield check
-               is a second guard for the moments around locking and unlocking. */
+            // Toggle the *wanted* state (the setting), not "overlays drawn".
+            // The action mode keeps this off the lock screen; the shield check
+            // is a second guard for the moments around locking and unlocking.
             () => {
                 if (this._isShieldUp()) return;
                 this._setCurtainState(!this._isCurtainWanted());
@@ -745,12 +749,22 @@ export default class ScreenCurtainExtension extends Extension {
 
         this._brightnessAvailable = hasBin && hasDevice;
 
-        /* Brightness control cannot work here, so show that in preferences too.
-           This only ever turns the switch off, and only when it was on; it is
-           never turned back on automatically, so the user's own choice stands. */
-        if (!this._brightnessAvailable && this._settings?.get_boolean('brightness-control')) {
-            this._settings.set_boolean('brightness-control', false);
-            console.log('ScreenCurtain: turned the brightness control preference off because brightness control is not available');
+        if (!this._settings) return;
+
+        if (!this._brightnessAvailable) {
+            // Brightness control cannot work here, so show that in preferences
+            // too, and remember that the extension (not the user) turned it off.
+            if (this._settings.get_boolean('brightness-control')) {
+                this._settings.set_boolean('brightness-control', false);
+                this._settings.set_boolean('brightness-auto-disabled', true);
+                console.log('ScreenCurtain: turned the brightness control preference off because brightness control is not available');
+            }
+        } else if (this._settings.get_boolean('brightness-auto-disabled')) {
+            // It works now, and only the extension had turned it off, so turn it
+            // back on. A switch the user turned off themselves is never touched.
+            this._settings.set_boolean('brightness-control', true);
+            this._settings.set_boolean('brightness-auto-disabled', false);
+            console.log('ScreenCurtain: brightness control is available again; turned the preference back on');
         }
     }
 
@@ -1006,10 +1020,9 @@ export default class ScreenCurtainExtension extends Extension {
         });
     }
 
-    /* Best-effort guess whether a backlight device is the laptop's own panel.
-       External monitors exposed by the ddcci driver sit on an I2C bus; internal
-       panels register through the GPU, ACPI or a platform driver.
-    */
+    // Best-effort guess whether a backlight device is the laptop's own panel.
+    // External monitors exposed by the ddcci driver sit on an I2C bus; internal
+    // panels register through the GPU, ACPI or a platform driver.
     _isInternalBacklight(device) {
         if (!device || device === '__default__' || !SAFE_DEVICE_RE.test(device)) return false;
         if (device.startsWith('ddcci')) return false;
