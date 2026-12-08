@@ -13,9 +13,10 @@ import GObject from 'gi://GObject';
 import { Extension, gettext as _ } from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
-// Values used for persisting/restoring brightness safely.
-// If we cannot learn a usable pre-curtain brightness, restore to this level
-// instead of leaving the panel at 0 forever.
+/* Values used for persisting/restoring brightness safely.
+   If we cannot learn a usable pre-curtain brightness, restore to this level
+   instead of leaving the panel at 0 forever.
+*/
 const FALLBACK_RESTORE_BRIGHTNESS = '50%';
 const STATE_DIR_NAME = 'screen-curtain';
 const STATE_FILE_NAME = 'saved-brightness.json';
@@ -23,10 +24,11 @@ const STATE_FILE_NAME = 'saved-brightness.json';
 // (also protects against a tampered state file).
 const SAFE_DEVICE_RE = /^[A-Za-z0-9_.:@+][A-Za-z0-9_.:@+-]*$/;
 const SAFE_VALUE_RE = /^\d+%?$/;
-// A saved "original" brightness below this fraction of the device maximum is
-// treated as unusable (e.g. 655 of 65535, about 1%). Such a value is what a
-// resume can leave behind after the curtain dimmed the panel, and restoring to
-// it would look like a black screen. The fallback is used instead.
+/* A saved "original" brightness below this fraction of the device maximum is
+   treated as unusable (e.g. 655 of 65535, about 1%). Such a value is what a
+   resume can leave behind after the curtain dimmed the panel, and restoring to
+   it would look like a black screen. The fallback is used instead.
+*/
 const MIN_USABLE_BRIGHTNESS_FRACTION = 0.02;
 
 // MouseSpriteContent adapted from Soft Brightness Plus copied largely from cursor.js
@@ -104,6 +106,18 @@ class CursorTrackerPointerWatcher {
         };
     }
 }
+
+/* Keyboard shortcuts work in a normal session but not on the lock, unlock or
+   login screens. The curtain clears itself there and comes back after unlock,
+   so changing it on the lock screen would only let someone at a locked screen
+   flip a saved setting. Listed explicitly rather than ALL minus some modes,
+   because bitwise maths on ALL can produce a negative number. */
+const SHORTCUT_ACTION_MODES =
+    Shell.ActionMode.NORMAL |
+    Shell.ActionMode.OVERVIEW |
+    Shell.ActionMode.SYSTEM_MODAL |
+    Shell.ActionMode.LOOKING_GLASS |
+    Shell.ActionMode.POPUP;
 
 export default class ScreenCurtainExtension extends Extension {
     enable() {
@@ -226,11 +240,15 @@ export default class ScreenCurtainExtension extends Extension {
             'curtain-shortcut',
             this._settings,
             Meta.KeyBindingFlags.NONE,
-            Shell.ActionMode.ALL,
-            // Toggle the *wanted* state (the setting), not "overlays drawn".
-            // _curtainActive is false while locked, which used to make this
-            // shortcut say "on" and do nothing when pressed on the lock screen.
-            () => this._setCurtainState(!this._isCurtainWanted())
+            SHORTCUT_ACTION_MODES,
+            /* Toggle the *wanted* state (the setting), not "overlays drawn".
+               The action mode keeps this off the lock screen; the shield check
+               is a second guard for the moments around locking and unlocking.
+            */
+            () => {
+                if (this._isShieldUp()) return;
+                this._setCurtainState(!this._isCurtainWanted());
+            }
         );
 
         // Register status announcement shortcut keybinding
@@ -238,11 +256,12 @@ export default class ScreenCurtainExtension extends Extension {
             'status-shortcut',
             this._settings,
             Meta.KeyBindingFlags.NONE,
-            Shell.ActionMode.ALL,
+            SHORTCUT_ACTION_MODES,
             () => {
+                if (this._isShieldUp()) return;
                 // Repair any drift between "wanted" and "drawn" before reporting
                 this._syncCurtain();
-                // Report the wanted state so it is still correct while locked
+                // Report the wanted state
                 if (this._isCurtainWanted()) {
                     this._speakFeedback(_('Screen curtain is on'));
                 } else {
@@ -256,8 +275,9 @@ export default class ScreenCurtainExtension extends Extension {
             'mouse-shortcut',
             this._settings,
             Meta.KeyBindingFlags.NONE,
-            Shell.ActionMode.ALL,
+            SHORTCUT_ACTION_MODES,
             () => {
+                if (this._isShieldUp()) return;
                 if (!this._settings.get_boolean('pointer-inhibition')) {
                     this._speakFeedback(_('Pointer inhibition is disabled'));
                     return;
@@ -967,15 +987,16 @@ export default class ScreenCurtainExtension extends Extension {
         });
     }
 
-    // GNOME Shell 49+ owns the brightness state (Main.brightnessManager) and, on
-    // 51, saves one level per monitor and re-applies it on every monitors-changed
-    // (hotplug, resume). Writing the backlight with brightnessctl bypasses that
-    // state, so a level the Shell captured while the curtain had the panel at 0
-    // gets re-applied later as the minimum (about 1%). After restoring, correct
-    // the Shell only in that stuck-near-zero case. Writing the Shell's scale on
-    // every restore changes the backlight slightly (its scale does not map 1:1
-    // to the raw value), and the drift builds up with each curtain toggle.
-    // Guarded: absent on GNOME 48-.
+    /* GNOME Shell 49+ owns the brightness state (Main.brightnessManager) and, on
+       51, saves one level per monitor and re-applies it on every monitors-changed
+       (hotplug, resume). Writing the backlight with brightnessctl bypasses that
+       state, so a level the Shell captured while the curtain had the panel at 0
+       gets re-applied later as the minimum (about 1%). After restoring, correct
+       the Shell only in that stuck-near-zero case. Writing the Shell's scale on
+       every restore changes the backlight slightly (its scale does not map 1:1
+       to the raw value), and the drift builds up with each curtain toggle.
+       Guarded..
+    */
     _syncShellBrightness(value, device) {
         const scale = Main.brightnessManager?.globalScale;
         if (!scale || typeof value !== 'string') return;
@@ -1000,10 +1021,11 @@ export default class ScreenCurtainExtension extends Extension {
         }
     }
 
-    // Restore hardware brightness back to original pre-curtain levels across all saved backlight devices
-    // keepSaved: send the restore but keep the saved originals (in memory and on
-    // disk). Used around suspend, where the async restore may not finish before
-    // the machine sleeps, so the originals must survive until after resume.
+    /* Restore hardware brightness back to original pre-curtain levels across all saved backlight devices
+       keepSaved: send the restore but keep the saved originals (in memory and on
+       disk). Used around suspend, where the async restore may not finish before
+       the machine sleeps, so the originals must survive until after resume.
+    */
     _restoreBrightness({ keepSaved = false } = {}) {
         const generation = ++this._brightnessGeneration;
         if (!this._ensureBrightnessCtl() || this._savedBrightnessMap.size === 0) return;
@@ -1066,10 +1088,11 @@ export default class ScreenCurtainExtension extends Extension {
         }
 
         if (this._isShieldUp() || !this._isCurtainWanted()) {
-            // The lock/auth screen (or the normal desktop) must be visible, and
-            // no shield signal will fire to fix the brightness, so restore now.
-            // Keep the originals for a moment in case the system adjusts the
-            // backlight again right after waking, then do the final restore.
+            /* The lock/auth screen (or the normal desktop) must be visible, and
+               no shield signal will fire to fix the brightness, so restore now.
+               Keep the originals for a moment in case the system adjusts the
+               backlight again right after waking, then do the final restore.
+            */
             this._restoreBrightness({ keepSaved: true });
             this._resumeRestoreTimeoutId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 1500, () => {
                 this._resumeRestoreTimeoutId = 0;
@@ -1080,9 +1103,9 @@ export default class ScreenCurtainExtension extends Extension {
             return;
         }
 
-        // Unlocked and wanted: redraw (with a retry) because monitors may not be
-        // back yet. Saved originals are still in the map, so the curtain will not
-        // mistake a low post-resume value for the user's real brightness.
+        /* Unlocked and wanted: redraw (with a retry) because monitors may not be
+           back yet. Saved originals are still in the map, so the curtain will not
+           mistake a low post-resume value for the user's real brightness. */
         this._scheduleSync();
     }
 
