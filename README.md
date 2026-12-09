@@ -186,11 +186,9 @@ Log out and log back in (or reboot) so session and group permissions take effect
 
 **Note: If you install brightnessctl while the extension is already running, you will need to disable and re-enable the extension to get backlight dimming working.**
 
-**This is similar if you have a specialized dock or external monitor with a brightnessctl compatible backlight, if it is plugged in on boot, the extension should pick it up, but if you hot-plug it without another** 
+**This is similar if you have a specialized dock or external monitor with a brightnessctl compatible backlight.** 
 
-**compatible backlight available when the extension started, you will need to disable and re-enable the extension to get hardware dimming. If there was a compatible backlight available when the extension started** 
-
-**then all you should need to do on hot plug is toggle the screen curtain, as your driver may load into `/sys/class/backlight` slower than it takes the extension to draw a curtain layer.**
+If it is plugged in on boot, the extension should pick it up, but if you hot-plug it without another compatible backlight available when the extension started, you will need to disable and re-enable the extension to get hardware dimming. If there was a compatible backlight available when the extension started then all you should need to do on hot plug is toggle the screen curtain, as your driver may load into `/sys/class/backlight` slower than it takes the extension to draw a curtain layer.
 
 ## Update and Fresh Install
 
