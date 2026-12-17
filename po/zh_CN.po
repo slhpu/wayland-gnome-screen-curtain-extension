@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: screen-curtain@accessibility.local\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 15:18+1000\n"
+"POT-Creation-Date: 2026-12-17 12:24+1000\n"
 "PO-Revision-Date: 2026-12-01 06:28+0000\n"
 "Language-Team: \n"
 "Language: zh_CN\n"
@@ -108,8 +108,8 @@ msgid "Delete screen curtain status shortcut"
 msgstr "删除黑屏幕帘状态快捷键"
 
 #: prefs.js:488
-msgid "Mouse Visibility Shortcut"
-msgstr "鼠标可见性快捷键"
+msgid "Mouse Pointer Behavior"
+msgstr "鼠标指针行为"
 
 #: prefs.js:489
 msgid "Mouse Visibility Keybind"
@@ -119,53 +119,53 @@ msgstr "鼠标可见性按键"
 msgid "Delete mouse visibility shortcut"
 msgstr "删除鼠标可见性快捷键"
 
-#: prefs.js:495
-msgid "Mouse Pointer Behavior"
-msgstr "鼠标指针行为"
-
-#: prefs.js:499
+#: prefs.js:494
 msgid "Toggle Mouse Pointer"
 msgstr "切换鼠标指针"
 
-#: prefs.js:500
+#: prefs.js:495
 msgid ""
-"Toggles whether the Mouse Pointer is hidden or visible, useful for any "
-"problems with mouse tracking."
-msgstr "切换鼠标指针的隐藏或可见状态，在鼠标跟踪出现问题时很有用。"
+"Toggles whether the Mouse Pointer is hidden or visible while the curtain is "
+"active, useful for any problems with mouse tracking. Toggle using this "
+"switch, or the above keybind if set"
+msgstr ""
+"切换黑屏幕帘启用时鼠标指针是否隐藏或可见，有助于解决鼠标跟踪问题。可使用"
+"此开关或上方已设置的按键进行切换"
 
-#: prefs.js:517
+#: prefs.js:511
 msgid "Hardware Backlight Brightness"
 msgstr "硬件背光亮度"
 
-#: prefs.js:521
+#: prefs.js:515
 msgid "Hardware Backlight Brightness Control"
 msgstr "硬件背光亮度控制"
 
-#: prefs.js:522
+#: prefs.js:516
 msgid "Turn this off if you have problems with hardware backlight dimming."
 msgstr "如果硬件背光调暗出现问题，请关闭此选项。"
 
-#: prefs.js:538
+#: prefs.js:532
 msgid "Voice Rate Settings"
 msgstr "语速设置"
 
-#: prefs.js:542
+#: prefs.js:536
 msgid "Voice Rate Adjustment"
 msgstr "语速调整"
 
-#: prefs.js:543
+#: prefs.js:537
 msgid ""
-"Alters the speech rate of the speech dispatcher voice output using up/down "
-"arrows or page up/page down"
+"Alters the speech rate of the speech dispatcher voice output. Use the arrow "
+"keys or page up and page down to adjust the slider."
 msgstr ""
-"使用上下方向键或 Page Up 和 Page Down 调整 Speech Dispatcher 语音输出的速度"
+"调整 Speech Dispatcher 语音输出的速度。使用方向键或 Page Up 和 Page "
+"Down 调整滑块。"
 
 #. Give the slider a name for screen readers (the row title is not inherited)
-#: prefs.js:565
+#: prefs.js:559
 msgid "Voice rate"
 msgstr "语速"
 
-#: prefs.js:609
+#: prefs.js:603
 msgid "Press Enter to set or change shortcut"
 msgstr "按 Enter 设置或更改快捷键"
 

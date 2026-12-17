@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: screen-curtain@accessibility.local\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 15:18+1000\n"
+"POT-Creation-Date: 2026-12-17 12:24+1000\n"
 "PO-Revision-Date: 2026-12-01 04:27+0000\n"
 "Language-Team: \n"
 "Language: sv\n"
@@ -113,8 +113,8 @@ msgid "Delete screen curtain status shortcut"
 msgstr "Ta bort genvägen för skärmridåns status"
 
 #: prefs.js:488
-msgid "Mouse Visibility Shortcut"
-msgstr "Genväg för muspekarens synlighet"
+msgid "Mouse Pointer Behavior"
+msgstr "Muspekarens beteende"
 
 #: prefs.js:489
 msgid "Mouse Visibility Keybind"
@@ -124,58 +124,56 @@ msgstr "Tangentkombination för muspekarens synlighet"
 msgid "Delete mouse visibility shortcut"
 msgstr "Ta bort genvägen för muspekarens synlighet"
 
-#: prefs.js:495
-msgid "Mouse Pointer Behavior"
-msgstr "Muspekarens beteende"
-
-#: prefs.js:499
+#: prefs.js:494
 msgid "Toggle Mouse Pointer"
 msgstr "Växla muspekare"
 
-#: prefs.js:500
+#: prefs.js:495
 msgid ""
-"Toggles whether the Mouse Pointer is hidden or visible, useful for any "
-"problems with mouse tracking."
+"Toggles whether the Mouse Pointer is hidden or visible while the curtain is "
+"active, useful for any problems with mouse tracking. Toggle using this "
+"switch, or the above keybind if set"
 msgstr ""
-"Växlar om muspekaren är dold eller synlig, vilket är användbart vid "
-"problem med musspårning."
+"Växlar om muspekaren är dold eller synlig när ridån är aktiv, vilket är "
+"användbart vid problem med musspårning. Växla med denna knapp eller "
+"tangentkombinationen ovan om den är angiven"
 
-#: prefs.js:517
+#: prefs.js:511
 msgid "Hardware Backlight Brightness"
 msgstr "Ljusstyrka för maskinvarubakgrundsbelysning"
 
-#: prefs.js:521
+#: prefs.js:515
 msgid "Hardware Backlight Brightness Control"
 msgstr "Styrning av ljusstyrka för maskinvarubakgrundsbelysning"
 
-#: prefs.js:522
+#: prefs.js:516
 msgid "Turn this off if you have problems with hardware backlight dimming."
 msgstr ""
 "Stäng av detta om du har problem med nedtoning av "
 "maskinvarubakgrundsbelysning."
 
-#: prefs.js:538
+#: prefs.js:532
 msgid "Voice Rate Settings"
 msgstr "Inställningar för talhastighet"
 
-#: prefs.js:542
+#: prefs.js:536
 msgid "Voice Rate Adjustment"
 msgstr "Justering av talhastighet"
 
-#: prefs.js:543
+#: prefs.js:537
 msgid ""
-"Alters the speech rate of the speech dispatcher voice output using up/down "
-"arrows or page up/page down"
+"Alters the speech rate of the speech dispatcher voice output. Use the arrow "
+"keys or page up and page down to adjust the slider."
 msgstr ""
-"Ändrar talhastigheten för Speech Dispatcher-rösten med upp- och nedpilarna "
-"eller Page Up och Page Down"
+"Ändrar talhastigheten för Speech Dispatcher-rösten. Använd piltangenterna "
+"eller Page Up och Page Down för att justera skjutreglaget."
 
 #. Give the slider a name for screen readers (the row title is not inherited)
-#: prefs.js:565
+#: prefs.js:559
 msgid "Voice rate"
 msgstr "Talhastighet"
 
-#: prefs.js:609
+#: prefs.js:603
 msgid "Press Enter to set or change shortcut"
 msgstr "Tryck på Enter för att ange eller ändra genvägen"
 

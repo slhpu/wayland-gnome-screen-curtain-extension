@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: screen-curtain@accessibility.local\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 15:18+1000\n"
+"POT-Creation-Date: 2026-12-17 12:24+1000\n"
 "PO-Revision-Date: 2026-12-03 10:17+0000\n"
 "Language-Team: \n"
 "Language: ar\n"
@@ -111,8 +111,8 @@ msgid "Delete screen curtain status shortcut"
 msgstr "حذف اختصار حالة ستارة الشاشة"
 
 #: prefs.js:488
-msgid "Mouse Visibility Shortcut"
-msgstr "اختصار إظهار مؤشر الماوس"
+msgid "Mouse Pointer Behavior"
+msgstr "سلوك مؤشر الماوس"
 
 #: prefs.js:489
 msgid "Mouse Visibility Keybind"
@@ -122,58 +122,55 @@ msgstr "مفتاح إظهار مؤشر الماوس"
 msgid "Delete mouse visibility shortcut"
 msgstr "حذف اختصار إظهار مؤشر الماوس"
 
-#: prefs.js:495
-msgid "Mouse Pointer Behavior"
-msgstr "سلوك مؤشر الماوس"
-
-#: prefs.js:499
+#: prefs.js:494
 msgid "Toggle Mouse Pointer"
 msgstr "تبديل مؤشر الماوس"
 
-#: prefs.js:500
+#: prefs.js:495
 msgid ""
-"Toggles whether the Mouse Pointer is hidden or visible, useful for any "
-"problems with mouse tracking."
+"Toggles whether the Mouse Pointer is hidden or visible while the curtain is "
+"active, useful for any problems with mouse tracking. Toggle using this "
+"switch, or the above keybind if set"
 msgstr ""
-"يبدّل ما إذا كان مؤشر الماوس مخفيًا أو مرئيًا، وهو مفيد في حال وجود أي "
-"مشكلات في تتبّع الماوس."
+"يبدّل ما إذا كان مؤشر الماوس مخفيًا أو مرئيًا أثناء تفعيل الستارة، وهو "
+"مفيد في حال وجود أي مشكلات في تتبّع الماوس. بدّل باستخدام هذا المفتاح، "
+"أو تركيبة المفاتيح أعلاه إن كانت معيّنة"
 
-#: prefs.js:517
+#: prefs.js:511
 msgid "Hardware Backlight Brightness"
 msgstr "سطوع إضاءة الخلفية للأجهزة"
 
-#: prefs.js:521
+#: prefs.js:515
 msgid "Hardware Backlight Brightness Control"
 msgstr "التحكم في سطوع إضاءة الخلفية للأجهزة"
 
-#: prefs.js:522
+#: prefs.js:516
 msgid "Turn this off if you have problems with hardware backlight dimming."
 msgstr ""
-"أوقف تشغيل هذا الخيار إذا كنت تواجه مشكلات في تعتيم إضاءة الخلفية "
-"للأجهزة."
+"أوقف تشغيل هذا الخيار إذا كنت تواجه مشكلات في تعتيم إضاءة الخلفية للأجهزة."
 
-#: prefs.js:538
+#: prefs.js:532
 msgid "Voice Rate Settings"
 msgstr "إعدادات سرعة الصوت"
 
-#: prefs.js:542
+#: prefs.js:536
 msgid "Voice Rate Adjustment"
 msgstr "ضبط سرعة الصوت"
 
-#: prefs.js:543
+#: prefs.js:537
 msgid ""
-"Alters the speech rate of the speech dispatcher voice output using up/down "
-"arrows or page up/page down"
+"Alters the speech rate of the speech dispatcher voice output. Use the arrow "
+"keys or page up and page down to adjust the slider."
 msgstr ""
-"يغيّر سرعة نطق صوت Speech Dispatcher باستخدام الأسهم لأعلى ولأسفل أو مفتاحي "
-"Page Up وPage Down"
+"يغيّر سرعة نطق صوت Speech Dispatcher. استخدم مفاتيح الأسهم أو Page Up "
+"وPage Down لضبط شريط التمرير."
 
 #. Give the slider a name for screen readers (the row title is not inherited)
-#: prefs.js:565
+#: prefs.js:559
 msgid "Voice rate"
 msgstr "سرعة الصوت"
 
-#: prefs.js:609
+#: prefs.js:603
 msgid "Press Enter to set or change shortcut"
 msgstr "اضغط على Enter لتعيين الاختصار أو تغييره"
 

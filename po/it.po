@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: screen-curtain@accessibility.local\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 15:18+1000\n"
+"POT-Creation-Date: 2026-12-17 12:24+1000\n"
 "PO-Revision-Date: 2026-12-01 03:56+0000\n"
 "Language-Team: \n"
 "Language: it\n"
@@ -115,8 +115,8 @@ msgid "Delete screen curtain status shortcut"
 msgstr "Elimina la scorciatoia per lo stato della cortina dello schermo"
 
 #: prefs.js:488
-msgid "Mouse Visibility Shortcut"
-msgstr "Scorciatoia per la visibilità del mouse"
+msgid "Mouse Pointer Behavior"
+msgstr "Comportamento del puntatore del mouse"
 
 #: prefs.js:489
 msgid "Mouse Visibility Keybind"
@@ -126,58 +126,57 @@ msgstr "Combinazione di tasti per la visibilità del mouse"
 msgid "Delete mouse visibility shortcut"
 msgstr "Elimina la scorciatoia per la visibilità del mouse"
 
-#: prefs.js:495
-msgid "Mouse Pointer Behavior"
-msgstr "Comportamento del puntatore del mouse"
-
-#: prefs.js:499
+#: prefs.js:494
 msgid "Toggle Mouse Pointer"
 msgstr "Attiva o disattiva puntatore del mouse"
 
-#: prefs.js:500
+#: prefs.js:495
 msgid ""
-"Toggles whether the Mouse Pointer is hidden or visible, useful for any "
-"problems with mouse tracking."
+"Toggles whether the Mouse Pointer is hidden or visible while the curtain is "
+"active, useful for any problems with mouse tracking. Toggle using this "
+"switch, or the above keybind if set"
 msgstr ""
-"Attiva o disattiva se il puntatore del mouse è nascosto o visibile, utile in "
-"caso di problemi con il tracciamento del mouse."
+"Attiva o disattiva se il puntatore del mouse è nascosto o visibile mentre "
+"la cortina è attiva, utile in caso di problemi con il tracciamento del "
+"mouse. Attiva o disattiva tramite questo interruttore o la combinazione di "
+"tasti qui sopra, se impostata"
 
-#: prefs.js:517
+#: prefs.js:511
 msgid "Hardware Backlight Brightness"
 msgstr "Luminosità retroilluminazione hardware"
 
-#: prefs.js:521
+#: prefs.js:515
 msgid "Hardware Backlight Brightness Control"
 msgstr "Controllo luminosità retroilluminazione hardware"
 
-#: prefs.js:522
+#: prefs.js:516
 msgid "Turn this off if you have problems with hardware backlight dimming."
 msgstr ""
 "Disattiva questa opzione se riscontri problemi con l'attenuazione della "
 "retroilluminazione hardware."
 
-#: prefs.js:538
+#: prefs.js:532
 msgid "Voice Rate Settings"
 msgstr "Impostazioni della velocità della voce"
 
-#: prefs.js:542
+#: prefs.js:536
 msgid "Voice Rate Adjustment"
 msgstr "Regolazione della velocità della voce"
 
-#: prefs.js:543
+#: prefs.js:537
 msgid ""
-"Alters the speech rate of the speech dispatcher voice output using up/down "
-"arrows or page up/page down"
+"Alters the speech rate of the speech dispatcher voice output. Use the arrow "
+"keys or page up and page down to adjust the slider."
 msgstr ""
-"Modifica la velocità di lettura della voce di Speech Dispatcher con le "
-"frecce su e giù o Pag su e Pag giù"
+"Modifica la velocità della voce di Speech Dispatcher. Usa i tasti freccia o "
+"Pag su e Pag giù per regolare il cursore."
 
 #. Give the slider a name for screen readers (the row title is not inherited)
-#: prefs.js:565
+#: prefs.js:559
 msgid "Voice rate"
 msgstr "Velocità della voce"
 
-#: prefs.js:609
+#: prefs.js:603
 msgid "Press Enter to set or change shortcut"
 msgstr "Premi Invio per impostare o modificare la scorciatoia"
 

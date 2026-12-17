@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: screen-curtain@accessibility.local\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 15:18+1000\n"
+"POT-Creation-Date: 2026-12-17 12:24+1000\n"
 "PO-Revision-Date: 2026-12-01 06:28+0000\n"
 "Language-Team: \n"
 "Language: hi\n"
@@ -108,8 +108,8 @@ msgid "Delete screen curtain status shortcut"
 msgstr "स्क्रीन कर्टेन स्थिति शॉर्टकट हटाएं"
 
 #: prefs.js:488
-msgid "Mouse Visibility Shortcut"
-msgstr "माउस दृश्यता शॉर्टकट"
+msgid "Mouse Pointer Behavior"
+msgstr "माउस पॉइंटर व्यवहार"
 
 #: prefs.js:489
 msgid "Mouse Visibility Keybind"
@@ -119,57 +119,54 @@ msgstr "माउस दृश्यता कुंजी"
 msgid "Delete mouse visibility shortcut"
 msgstr "माउस दृश्यता शॉर्टकट हटाएं"
 
-#: prefs.js:495
-msgid "Mouse Pointer Behavior"
-msgstr "माउस पॉइंटर व्यवहार"
-
-#: prefs.js:499
+#: prefs.js:494
 msgid "Toggle Mouse Pointer"
 msgstr "माउस पॉइंटर टॉगल करें"
 
-#: prefs.js:500
+#: prefs.js:495
 msgid ""
-"Toggles whether the Mouse Pointer is hidden or visible, useful for any "
-"problems with mouse tracking."
+"Toggles whether the Mouse Pointer is hidden or visible while the curtain is "
+"active, useful for any problems with mouse tracking. Toggle using this "
+"switch, or the above keybind if set"
 msgstr ""
-"यह टॉगल करता है कि माउस पॉइंटर छिपा हुआ है या दिखाई दे रहा है, जो माउस "
-"ट्रैकिंग की किसी भी समस्या में उपयोगी है।"
+"यह टॉगल करता है कि कर्टेन सक्रिय होने पर माउस पॉइंटर छिपा रहे या दिखाई दे, "
+"जो माउस ट्रैकिंग से जुड़ी किसी भी समस्या के लिए उपयोगी है। इस स्विच या सेट "
+"होने पर ऊपर दी गई कुंजी से टॉगल करें।"
 
-#: prefs.js:517
+#: prefs.js:511
 msgid "Hardware Backlight Brightness"
 msgstr "हार्डवेयर बैकलाइट चमक"
 
-#: prefs.js:521
+#: prefs.js:515
 msgid "Hardware Backlight Brightness Control"
 msgstr "हार्डवेयर बैकलाइट चमक नियंत्रण"
 
-#: prefs.js:522
+#: prefs.js:516
 msgid "Turn this off if you have problems with hardware backlight dimming."
-msgstr ""
-"यदि आपको हार्डवेयर बैकलाइट डिमिंग में कोई समस्या आ रही है, तो इसे बंद करें।"
+msgstr "यदि आपको हार्डवेयर बैकलाइट डिमिंग में कोई समस्या आ रही है, तो इसे बंद करें।"
 
-#: prefs.js:538
+#: prefs.js:532
 msgid "Voice Rate Settings"
 msgstr "आवाज़ की गति सेटिंग्स"
 
-#: prefs.js:542
+#: prefs.js:536
 msgid "Voice Rate Adjustment"
 msgstr "आवाज़ की गति समायोजन"
 
-#: prefs.js:543
+#: prefs.js:537
 msgid ""
-"Alters the speech rate of the speech dispatcher voice output using up/down "
-"arrows or page up/page down"
+"Alters the speech rate of the speech dispatcher voice output. Use the arrow "
+"keys or page up and page down to adjust the slider."
 msgstr ""
-"ऊपर और नीचे तीर कुंजियों या Page Up और Page Down से Speech Dispatcher आवाज़ की गति "
-"बदलता है"
+"Speech Dispatcher आवाज़ आउटपुट की गति बदलता है। स्लाइडर समायोजित करने के लिए तीर "
+"कुंजियों या Page Up और Page Down का उपयोग करें।"
 
 #. Give the slider a name for screen readers (the row title is not inherited)
-#: prefs.js:565
+#: prefs.js:559
 msgid "Voice rate"
 msgstr "आवाज़ की गति"
 
-#: prefs.js:609
+#: prefs.js:603
 msgid "Press Enter to set or change shortcut"
 msgstr "शॉर्टकट सेट करने या बदलने के लिए Enter दबाएं"
 

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: screen-curtain@accessibility.local\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 15:18+1000\n"
+"POT-Creation-Date: 2026-12-17 12:24+1000\n"
 "PO-Revision-Date: 2026-12-01 03:56+0000\n"
 "Language-Team: \n"
 "Language: ru\n"
@@ -113,8 +113,8 @@ msgid "Delete screen curtain status shortcut"
 msgstr "Удалить сочетание клавиш для состояния экранной шторки"
 
 #: prefs.js:488
-msgid "Mouse Visibility Shortcut"
-msgstr "Сочетание клавиш для видимости мыши"
+msgid "Mouse Pointer Behavior"
+msgstr "Поведение указателя мыши"
 
 #: prefs.js:489
 msgid "Mouse Visibility Keybind"
@@ -124,58 +124,56 @@ msgstr "Комбинация клавиш для видимости мыши"
 msgid "Delete mouse visibility shortcut"
 msgstr "Удалить сочетание клавиш для видимости мыши"
 
-#: prefs.js:495
-msgid "Mouse Pointer Behavior"
-msgstr "Поведение указателя мыши"
-
-#: prefs.js:499
+#: prefs.js:494
 msgid "Toggle Mouse Pointer"
 msgstr "Переключить указатель мыши"
 
-#: prefs.js:500
+#: prefs.js:495
 msgid ""
-"Toggles whether the Mouse Pointer is hidden or visible, useful for any "
-"problems with mouse tracking."
+"Toggles whether the Mouse Pointer is hidden or visible while the curtain is "
+"active, useful for any problems with mouse tracking. Toggle using this "
+"switch, or the above keybind if set"
 msgstr ""
-"Переключает, скрыт или виден указатель мыши, что полезно при проблемах с "
-"отслеживанием мыши."
+"Переключает, скрыт или виден указатель мыши при активной шторке — полезно "
+"при проблемах с отслеживанием мыши. Переключайте этим переключателем или "
+"указанной выше комбинацией клавиш, если она задана"
 
-#: prefs.js:517
+#: prefs.js:511
 msgid "Hardware Backlight Brightness"
 msgstr "Яркость аппаратной подсветки"
 
-#: prefs.js:521
+#: prefs.js:515
 msgid "Hardware Backlight Brightness Control"
 msgstr "Управление яркостью аппаратной подсветки"
 
-#: prefs.js:522
+#: prefs.js:516
 msgid "Turn this off if you have problems with hardware backlight dimming."
 msgstr ""
 "Отключите этот параметр, если возникают проблемы с затемнением аппаратной "
 "подсветки."
 
-#: prefs.js:538
+#: prefs.js:532
 msgid "Voice Rate Settings"
 msgstr "Настройки скорости речи"
 
-#: prefs.js:542
+#: prefs.js:536
 msgid "Voice Rate Adjustment"
 msgstr "Регулировка скорости речи"
 
-#: prefs.js:543
+#: prefs.js:537
 msgid ""
-"Alters the speech rate of the speech dispatcher voice output using up/down "
-"arrows or page up/page down"
+"Alters the speech rate of the speech dispatcher voice output. Use the arrow "
+"keys or page up and page down to adjust the slider."
 msgstr ""
-"Изменяет скорость речи голоса Speech Dispatcher стрелками вверх и вниз или "
-"клавишами Page Up и Page Down"
+"Изменяет скорость речи голоса Speech Dispatcher. Используйте клавиши со "
+"стрелками или Page Up и Page Down для настройки ползунка."
 
 #. Give the slider a name for screen readers (the row title is not inherited)
-#: prefs.js:565
+#: prefs.js:559
 msgid "Voice rate"
 msgstr "Скорость речи"
 
-#: prefs.js:609
+#: prefs.js:603
 msgid "Press Enter to set or change shortcut"
 msgstr "Нажмите Enter, чтобы задать или изменить сочетание клавиш"
 

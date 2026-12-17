@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: screen-curtain@accessibility.local\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-08 15:18+1000\n"
+"POT-Creation-Date: 2026-12-17 12:24+1000\n"
 "PO-Revision-Date: 2026-12-01 03:56+0000\n"
 "Language-Team: \n"
 "Language: de\n"
@@ -112,8 +112,8 @@ msgid "Delete screen curtain status shortcut"
 msgstr "Tastenkürzel für den Status des Bildschirmvorhangs löschen"
 
 #: prefs.js:488
-msgid "Mouse Visibility Shortcut"
-msgstr "Tastenkürzel für die Mauszeigersichtbarkeit"
+msgid "Mouse Pointer Behavior"
+msgstr "Mauszeigerverhalten"
 
 #: prefs.js:489
 msgid "Mouse Visibility Keybind"
@@ -123,58 +123,58 @@ msgstr "Tastenkombination für die Mauszeigersichtbarkeit"
 msgid "Delete mouse visibility shortcut"
 msgstr "Tastenkürzel für die Mauszeigersichtbarkeit löschen"
 
-#: prefs.js:495
-msgid "Mouse Pointer Behavior"
-msgstr "Mauszeigerverhalten"
-
-#: prefs.js:499
+#: prefs.js:494
 msgid "Toggle Mouse Pointer"
 msgstr "Mauszeiger umschalten"
 
-#: prefs.js:500
+#: prefs.js:495
 msgid ""
-"Toggles whether the Mouse Pointer is hidden or visible, useful for any "
-"problems with mouse tracking."
+"Toggles whether the Mouse Pointer is hidden or visible while the curtain is "
+"active, useful for any problems with mouse tracking. Toggle using this "
+"switch, or the above keybind if set"
 msgstr ""
-"Schaltet um, ob der Mauszeiger ausgeblendet oder sichtbar ist; nützlich bei "
-"Problemen mit der Mausverfolgung."
+"Schaltet um, ob der Mauszeiger bei aktivem Bildschirmvorhang ausgeblendet "
+"oder sichtbar ist – hilfreich bei Problemen mit der Zeigerverfolgung. "
+"Umschalten über diesen Schalter oder über die oben festgelegte "
+"Tastenkombination."
 
-#: prefs.js:517
+#: prefs.js:511
 msgid "Hardware Backlight Brightness"
 msgstr "Hardware-Hintergrundbeleuchtung"
 
-#: prefs.js:521
+#: prefs.js:515
 msgid "Hardware Backlight Brightness Control"
 msgstr "Steuerung der Hardware-Hintergrundbeleuchtung"
 
-#: prefs.js:522
+#: prefs.js:516
 msgid "Turn this off if you have problems with hardware backlight dimming."
 msgstr ""
-"Deaktivieren Sie diese Option, wenn Probleme beim Dimmen der "
-"Hardware-Hintergrundbeleuchtung auftreten."
+"Deaktivieren Sie diese Option, wenn Probleme beim Dimmen der Hardware-"
+"Hintergrundbeleuchtung auftreten."
 
-#: prefs.js:538
+#: prefs.js:532
 msgid "Voice Rate Settings"
 msgstr "Einstellungen zur Sprechgeschwindigkeit"
 
-#: prefs.js:542
+#: prefs.js:536
 msgid "Voice Rate Adjustment"
 msgstr "Sprechgeschwindigkeit anpassen"
 
-#: prefs.js:543
+#: prefs.js:537
 msgid ""
-"Alters the speech rate of the speech dispatcher voice output using up/down "
-"arrows or page up/page down"
+"Alters the speech rate of the speech dispatcher voice output. Use the arrow "
+"keys or page up and page down to adjust the slider."
 msgstr ""
-"Ändert die Sprechgeschwindigkeit der Speech-Dispatcher-Stimme mit den "
-"Pfeiltasten nach oben und unten oder Bild auf und Bild ab"
+"Ändert die Sprechgeschwindigkeit der Speech-Dispatcher-Sprachausgabe. "
+"Verwenden Sie die Pfeiltasten oder Bild auf und Bild ab, um den "
+"Schieberegler anzupassen."
 
 #. Give the slider a name for screen readers (the row title is not inherited)
-#: prefs.js:565
+#: prefs.js:559
 msgid "Voice rate"
 msgstr "Sprechgeschwindigkeit"
 
-#: prefs.js:609
+#: prefs.js:603
 msgid "Press Enter to set or change shortcut"
 msgstr ""
 "Drücken Sie die Eingabetaste, um das Tastenkürzel festzulegen oder zu ändern"
