@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: screen-curtain@accessibility.local\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 12:24+1000\n"
+"POT-Creation-Date: 2026-12-17 16:30+1000\n"
 "PO-Revision-Date: 2026-12-03 10:17+0000\n"
 "Language-Team: \n"
 "Language: ar\n"
@@ -129,12 +129,14 @@ msgstr "تبديل مؤشر الماوس"
 #: prefs.js:495
 msgid ""
 "Toggles whether the Mouse Pointer is hidden or visible while the curtain is "
-"active, useful for any problems with mouse tracking. Toggle using this "
-"switch, or the above keybind if set"
+"active, useful for any problems with mouse tracking. While this switch is "
+"enabled, the above keybind acts as a quick toggle. If this switch is "
+"disabled, then the Mouse Pointer will always be visible."
 msgstr ""
 "يبدّل ما إذا كان مؤشر الماوس مخفيًا أو مرئيًا أثناء تفعيل الستارة، وهو "
-"مفيد في حال وجود أي مشكلات في تتبّع الماوس. بدّل باستخدام هذا المفتاح، "
-"أو تركيبة المفاتيح أعلاه إن كانت معيّنة"
+"مفيد في حال وجود أي مشكلات في تتبّع الماوس. عندما يكون هذا المفتاح "
+"مفعّلًا، تعمل تركيبة المفاتيح أعلاه كتبديل سريع. وإذا كان هذا المفتاح "
+"معطّلًا، فسيظل مؤشر الماوس مرئيًا دائمًا."
 
 #: prefs.js:511
 msgid "Hardware Backlight Brightness"
@@ -162,8 +164,8 @@ msgid ""
 "Alters the speech rate of the speech dispatcher voice output. Use the arrow "
 "keys or page up and page down to adjust the slider."
 msgstr ""
-"يغيّر سرعة نطق صوت Speech Dispatcher. استخدم مفاتيح الأسهم أو Page Up "
-"وPage Down لضبط شريط التمرير."
+"يغيّر سرعة نطق صوت Speech Dispatcher. استخدم مفاتيح الأسهم أو Page Up وPage "
+"Down لضبط شريط التمرير."
 
 #. Give the slider a name for screen readers (the row title is not inherited)
 #: prefs.js:559
@@ -173,4 +175,3 @@ msgstr "سرعة الصوت"
 #: prefs.js:603
 msgid "Press Enter to set or change shortcut"
 msgstr "اضغط على Enter لتعيين الاختصار أو تغييره"
-

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: screen-curtain@accessibility.local\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-17 12:24+1000\n"
+"POT-Creation-Date: 2026-12-17 16:30+1000\n"
 "PO-Revision-Date: 2026-12-01 06:28+0000\n"
 "Language-Team: \n"
 "Language: zh_CN\n"
@@ -126,11 +126,12 @@ msgstr "切换鼠标指针"
 #: prefs.js:495
 msgid ""
 "Toggles whether the Mouse Pointer is hidden or visible while the curtain is "
-"active, useful for any problems with mouse tracking. Toggle using this "
-"switch, or the above keybind if set"
+"active, useful for any problems with mouse tracking. While this switch is "
+"enabled, the above keybind acts as a quick toggle. If this switch is "
+"disabled, then the Mouse Pointer will always be visible."
 msgstr ""
-"切换黑屏幕帘启用时鼠标指针是否隐藏或可见，有助于解决鼠标跟踪问题。可使用"
-"此开关或上方已设置的按键进行切换"
+"切换黑屏幕帘启用时鼠标指针是否隐藏或可见，有助于解决鼠标跟踪问题。启用"
+"此开关时，上方按键可作为快速切换；禁用此开关时，鼠标指针将始终保持可见"
 
 #: prefs.js:511
 msgid "Hardware Backlight Brightness"
@@ -157,8 +158,8 @@ msgid ""
 "Alters the speech rate of the speech dispatcher voice output. Use the arrow "
 "keys or page up and page down to adjust the slider."
 msgstr ""
-"调整 Speech Dispatcher 语音输出的速度。使用方向键或 Page Up 和 Page "
-"Down 调整滑块。"
+"调整 Speech Dispatcher 语音输出的速度。使用方向键或 Page Up 和 Page Down 调整"
+"滑块。"
 
 #. Give the slider a name for screen readers (the row title is not inherited)
 #: prefs.js:559
@@ -168,4 +169,3 @@ msgstr "语速"
 #: prefs.js:603
 msgid "Press Enter to set or change shortcut"
 msgstr "按 Enter 设置或更改快捷键"
-
