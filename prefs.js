@@ -492,34 +492,44 @@ export default class ScreenCurtainPreferences extends ExtensionPreferences {
 
         // 4. Pointer inhibition
         const inhibitionGroup = new Adw.PreferencesGroup({
-            title: _('Pointer Behavior'),
-            description: _('Configure mouse cursor hiding and safety behaviour when the curtain is active')
+            title: _('Mouse Pointer Behavior'),
         });
 
-        const inhibitionRow = new Adw.SwitchRow({
-            title: _('Enable Pointer Inhibition & Custom Cursor'),
-            subtitle: _('Hides system cursor and enables custom mouse handling when curtain is active')
+        const inhibitionRow = new Adw.ActionRow({
+            title: _('Toggle Mouse Pointer'),
+            subtitle: _('Toggles whether the Mouse Pointer is hidden or visible, useful for any problems with mouse tracking.')
         });
 
         // Two-way binding between the switch and the GSettings boolean
-        settings.bind('pointer-inhibition', inhibitionRow, 'active', Gio.SettingsBindFlags.DEFAULT);
-
+        const inhibitionSwitch = new Gtk.Switch({ valign: Gtk.Align.CENTER });
+        inhibitionSwitch.update_property(
+            [Gtk.AccessibleProperty.LABEL, Gtk.AccessibleProperty.DESCRIPTION],
+            [inhibitionRow.title, inhibitionRow.subtitle]
+        );
+        settings.bind('pointer-inhibition', inhibitionSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
+        inhibitionRow.add_suffix(inhibitionSwitch);
+        inhibitionRow.activatable_widget = inhibitionSwitch; // clicking the row still toggles
         inhibitionGroup.add(inhibitionRow);
         page.add(inhibitionGroup);
 
         // 5. Brightness control
         const brightnessGroup = new Adw.PreferencesGroup({
-            title: _('Brightness'),
-            description: _('Turn this off if you have problems with screen brightness')
+            title: _('Hardware Backlight Brightness'),
         });
 
-        const brightnessRow = new Adw.SwitchRow({
-            title: _('Dim Backlight with brightnessctl'),
-            subtitle: _('Turns the screen backlight down to zero while the curtain is on. When off, only the black overlay hides the screen, and brightness is left alone')
+        const brightnessRow = new Adw.ActionRow({
+            title: _('Hardware Backlight Brightness Control'),
+            subtitle: _('Turn this off if you have problems with hardware backlight dimming.')
         });
 
-        settings.bind('brightness-control', brightnessRow, 'active', Gio.SettingsBindFlags.DEFAULT);
-
+        const brightnessSwitch = new Gtk.Switch({ valign: Gtk.Align.CENTER });
+        brightnessSwitch.update_property(
+            [Gtk.AccessibleProperty.LABEL, Gtk.AccessibleProperty.DESCRIPTION],
+            [brightnessRow.title, brightnessRow.subtitle]
+        );
+        settings.bind('brightness-control', brightnessSwitch, 'active', Gio.SettingsBindFlags.DEFAULT);
+        brightnessRow.add_suffix(brightnessSwitch);
+        brightnessRow.activatable_widget = brightnessSwitch; // clicking the row still toggles
         brightnessGroup.add(brightnessRow);
         page.add(brightnessGroup);
 
