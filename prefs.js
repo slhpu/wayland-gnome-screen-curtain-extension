@@ -482,22 +482,17 @@ export default class ScreenCurtainPreferences extends ExtensionPreferences {
             deleteLabel: _('Delete screen curtain status shortcut')
         });
 
-        // 3. Mouse visibility shortcut
-        this._addShortcutGroup(page, settings, signalIds, {
+        // 3. Mouse pointer behavior: the visibility shortcut and the inhibition switch
+        const inhibitionGroup = this._addShortcutGroup(page, settings, signalIds, {
             key: 'mouse-shortcut',
-            groupTitle: _('Mouse Visibility Shortcut'),
+            groupTitle: _('Mouse Pointer Behavior'),
             rowTitle: _('Mouse Visibility Keybind'),
             deleteLabel: _('Delete mouse visibility shortcut')
         });
 
-        // 4. Pointer inhibition
-        const inhibitionGroup = new Adw.PreferencesGroup({
-            title: _('Mouse Pointer Behavior'),
-        });
-
         const inhibitionRow = new Adw.ActionRow({
             title: _('Toggle Mouse Pointer'),
-            subtitle: _('Toggles whether the Mouse Pointer is hidden or visible, useful for any problems with mouse tracking.')
+            subtitle: _('Toggles whether the Mouse Pointer is hidden or visible while the curtain is active, useful for any problems with mouse tracking. Toggle using this switch, or the above keybind if set')
         });
 
         // Two-way binding between the switch and the GSettings boolean
@@ -510,9 +505,8 @@ export default class ScreenCurtainPreferences extends ExtensionPreferences {
         inhibitionRow.add_suffix(inhibitionSwitch);
         inhibitionRow.activatable_widget = inhibitionSwitch; // clicking the row still toggles
         inhibitionGroup.add(inhibitionRow);
-        page.add(inhibitionGroup);
 
-        // 5. Brightness control
+        // 4. Brightness control
         const brightnessGroup = new Adw.PreferencesGroup({
             title: _('Hardware Backlight Brightness'),
         });
@@ -533,14 +527,14 @@ export default class ScreenCurtainPreferences extends ExtensionPreferences {
         brightnessGroup.add(brightnessRow);
         page.add(brightnessGroup);
 
-        // 6. Voice rate
+        // 5. Voice rate
         const speechGroup = new Adw.PreferencesGroup({
             title: _('Voice Rate Settings')
         });
 
         const rateRow = new Adw.ActionRow({
             title: _('Voice Rate Adjustment'),
-            subtitle: _('Alters the speech rate of the speech dispatcher voice output using up/down arrows or page up/page down')
+            subtitle: _('Alters the speech rate of the speech dispatcher voice output. Use the arrow keys or page up and page down to adjust the slider.')
         });
 
         // -100 (slowest) to 100 (fastest), the range spd-say accepts; 0 is the default rate
@@ -627,5 +621,6 @@ export default class ScreenCurtainPreferences extends ExtensionPreferences {
 
         group.add(shortcutRow);
         page.add(group);
+        return group;
     }
 }
