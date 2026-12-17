@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: screen-curtain@accessibility.local\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 14:54+1000\n"
+"POT-Creation-Date: 2026-12-08 15:18+1000\n"
 "PO-Revision-Date: 2026-12-01 03:56+0000\n"
 "Language-Team: \n"
 "Language: de\n"
@@ -11,32 +11,32 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: extension.js:247
+#: extension.js:272
 msgid "Screen curtain is on"
 msgstr "Der Bildschirmvorhang ist an"
 
 #. When curtain is off, shortcut output must be "screen curtain is off"
-#: extension.js:249 extension.js:277
+#: extension.js:274 extension.js:303
 msgid "Screen curtain is off"
 msgstr "Der Bildschirmvorhang ist aus"
 
-#: extension.js:262
+#: extension.js:288
 msgid "Pointer inhibition is disabled"
 msgstr "Zeigersperre ist deaktiviert"
 
-#: extension.js:271
+#: extension.js:297
 msgid "Mouse cursor visible"
 msgstr "Mauszeiger sichtbar"
 
-#: extension.js:273
+#: extension.js:299
 msgid "Mouse cursor hidden"
 msgstr "Mauszeiger ausgeblendet"
 
-#: extension.js:1110
+#: extension.js:1183
 msgid "Screen curtain on"
 msgstr "Bildschirmvorhang an"
 
-#: extension.js:1116
+#: extension.js:1189
 msgid "Screen curtain off"
 msgstr "Bildschirmvorhang aus"
 
@@ -124,58 +124,44 @@ msgid "Delete mouse visibility shortcut"
 msgstr "Tastenkürzel für die Mauszeigersichtbarkeit löschen"
 
 #: prefs.js:495
-msgid "Pointer Behavior"
-msgstr "Zeigerverhalten"
+msgid "Mouse Pointer Behavior"
+msgstr "Mauszeigerverhalten"
 
-#: prefs.js:496
-msgid ""
-"Configure mouse cursor hiding and safety behaviour when the curtain is active"
-msgstr ""
-"Legt das Ausblenden des Mauszeigers und das Sicherheitsverhalten bei aktivem "
-"Bildschirmvorhang fest"
+#: prefs.js:499
+msgid "Toggle Mouse Pointer"
+msgstr "Mauszeiger umschalten"
 
 #: prefs.js:500
-msgid "Enable Pointer Inhibition & Custom Cursor"
-msgstr "Zeigersperre und eigenen Mauszeiger aktivieren"
-
-#: prefs.js:501
 msgid ""
-"Hides system cursor and enables custom mouse handling when curtain is active"
+"Toggles whether the Mouse Pointer is hidden or visible, useful for any "
+"problems with mouse tracking."
 msgstr ""
-"Blendet den Systemmauszeiger aus und aktiviert eine eigene Maussteuerung, "
-"solange der Vorhang aktiv ist"
-
-#: prefs.js:512
-msgid "Brightness"
-msgstr "Helligkeit"
-
-#: prefs.js:513
-msgid "Turn this off if you have problems with screen brightness"
-msgstr ""
-"Schalten Sie dies aus, wenn Sie Probleme mit der Bildschirmhelligkeit haben"
+"Schaltet um, ob der Mauszeiger ausgeblendet oder sichtbar ist; nützlich bei "
+"Problemen mit der Mausverfolgung."
 
 #: prefs.js:517
-msgid "Dim Backlight with brightnessctl"
-msgstr "Hintergrundbeleuchtung mit brightnessctl dimmen"
+msgid "Hardware Backlight Brightness"
+msgstr "Hardware-Hintergrundbeleuchtung"
 
-#: prefs.js:518
-msgid ""
-"Turns the screen backlight down to zero while the curtain is on. When off, "
-"only the black overlay hides the screen, and brightness is left alone"
+#: prefs.js:521
+msgid "Hardware Backlight Brightness Control"
+msgstr "Steuerung der Hardware-Hintergrundbeleuchtung"
+
+#: prefs.js:522
+msgid "Turn this off if you have problems with hardware backlight dimming."
 msgstr ""
-"Regelt die Hintergrundbeleuchtung des Bildschirms auf null herunter, solange "
-"der Vorhang aktiv ist. Wenn deaktiviert, blendet nur die schwarze "
-"Überlagerung den Bildschirm aus und die Helligkeit bleibt unverändert"
+"Deaktivieren Sie diese Option, wenn Probleme beim Dimmen der "
+"Hardware-Hintergrundbeleuchtung auftreten."
 
-#: prefs.js:528
+#: prefs.js:538
 msgid "Voice Rate Settings"
 msgstr "Einstellungen zur Sprechgeschwindigkeit"
 
-#: prefs.js:532
+#: prefs.js:542
 msgid "Voice Rate Adjustment"
 msgstr "Sprechgeschwindigkeit anpassen"
 
-#: prefs.js:533
+#: prefs.js:543
 msgid ""
 "Alters the speech rate of the speech dispatcher voice output using up/down "
 "arrows or page up/page down"
@@ -184,11 +170,12 @@ msgstr ""
 "Pfeiltasten nach oben und unten oder Bild auf und Bild ab"
 
 #. Give the slider a name for screen readers (the row title is not inherited)
-#: prefs.js:555
+#: prefs.js:565
 msgid "Voice rate"
 msgstr "Sprechgeschwindigkeit"
 
-#: prefs.js:599
+#: prefs.js:609
 msgid "Press Enter to set or change shortcut"
 msgstr ""
 "Drücken Sie die Eingabetaste, um das Tastenkürzel festzulegen oder zu ändern"
+

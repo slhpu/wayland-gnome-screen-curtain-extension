@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: screen-curtain@accessibility.local\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 14:54+1000\n"
+"POT-Creation-Date: 2026-12-08 15:18+1000\n"
 "PO-Revision-Date: 2026-12-01 03:56+0000\n"
 "Language-Team: \n"
 "Language: pt_BR\n"
@@ -11,32 +11,32 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: extension.js:247
+#: extension.js:272
 msgid "Screen curtain is on"
 msgstr "A cortina de tela está ativada"
 
 #. When curtain is off, shortcut output must be "screen curtain is off"
-#: extension.js:249 extension.js:277
+#: extension.js:274 extension.js:303
 msgid "Screen curtain is off"
 msgstr "A cortina de tela está desativada"
 
-#: extension.js:262
+#: extension.js:288
 msgid "Pointer inhibition is disabled"
 msgstr "O bloqueio do ponteiro está desativado"
 
-#: extension.js:271
+#: extension.js:297
 msgid "Mouse cursor visible"
 msgstr "Cursor do mouse visível"
 
-#: extension.js:273
+#: extension.js:299
 msgid "Mouse cursor hidden"
 msgstr "Cursor do mouse oculto"
 
-#: extension.js:1110
+#: extension.js:1183
 msgid "Screen curtain on"
 msgstr "Cortina de tela ativada"
 
-#: extension.js:1116
+#: extension.js:1189
 msgid "Screen curtain off"
 msgstr "Cortina de tela desativada"
 
@@ -124,57 +124,44 @@ msgid "Delete mouse visibility shortcut"
 msgstr "Excluir o atalho de visibilidade do mouse"
 
 #: prefs.js:495
-msgid "Pointer Behavior"
-msgstr "Comportamento do ponteiro"
+msgid "Mouse Pointer Behavior"
+msgstr "Comportamento do ponteiro do mouse"
 
-#: prefs.js:496
-msgid ""
-"Configure mouse cursor hiding and safety behaviour when the curtain is active"
-msgstr ""
-"Configura como o cursor do mouse é ocultado e o comportamento de segurança "
-"quando a cortina está ativa"
+#: prefs.js:499
+msgid "Toggle Mouse Pointer"
+msgstr "Alternar ponteiro do mouse"
 
 #: prefs.js:500
-msgid "Enable Pointer Inhibition & Custom Cursor"
-msgstr "Ativar bloqueio do ponteiro e cursor personalizado"
-
-#: prefs.js:501
 msgid ""
-"Hides system cursor and enables custom mouse handling when curtain is active"
+"Toggles whether the Mouse Pointer is hidden or visible, useful for any "
+"problems with mouse tracking."
 msgstr ""
-"Oculta o cursor do sistema e ativa o controle personalizado do mouse quando "
-"a cortina está ativa"
-
-#: prefs.js:512
-msgid "Brightness"
-msgstr "Brilho"
-
-#: prefs.js:513
-msgid "Turn this off if you have problems with screen brightness"
-msgstr "Desative isso se você tiver problemas com o brilho da tela"
+"Alterna se o ponteiro do mouse fica oculto ou visível, útil para qualquer "
+"problema com o rastreamento do mouse."
 
 #: prefs.js:517
-msgid "Dim Backlight with brightnessctl"
-msgstr "Escurecer a luz de fundo com brightnessctl"
+msgid "Hardware Backlight Brightness"
+msgstr "Brilho da luz de fundo do hardware"
 
-#: prefs.js:518
-msgid ""
-"Turns the screen backlight down to zero while the curtain is on. When off, "
-"only the black overlay hides the screen, and brightness is left alone"
+#: prefs.js:521
+msgid "Hardware Backlight Brightness Control"
+msgstr "Controle de brilho da luz de fundo do hardware"
+
+#: prefs.js:522
+msgid "Turn this off if you have problems with hardware backlight dimming."
 msgstr ""
-"Reduz a luz de fundo da tela a zero enquanto a cortina está ativada. Quando "
-"desativada, apenas a sobreposição preta oculta a tela e o brilho não é "
-"alterado"
+"Desative isso se você tiver problemas com a redução do brilho da luz de "
+"fundo do hardware."
 
-#: prefs.js:528
+#: prefs.js:538
 msgid "Voice Rate Settings"
 msgstr "Configurações da velocidade da voz"
 
-#: prefs.js:532
+#: prefs.js:542
 msgid "Voice Rate Adjustment"
 msgstr "Ajuste da velocidade da voz"
 
-#: prefs.js:533
+#: prefs.js:543
 msgid ""
 "Alters the speech rate of the speech dispatcher voice output using up/down "
 "arrows or page up/page down"
@@ -183,10 +170,11 @@ msgstr ""
 "para baixo ou Page Up e Page Down"
 
 #. Give the slider a name for screen readers (the row title is not inherited)
-#: prefs.js:555
+#: prefs.js:565
 msgid "Voice rate"
 msgstr "Velocidade da voz"
 
-#: prefs.js:599
+#: prefs.js:609
 msgid "Press Enter to set or change shortcut"
 msgstr "Pressione Enter para definir ou alterar o atalho"
+

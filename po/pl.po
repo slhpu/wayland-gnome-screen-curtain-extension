@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: screen-curtain@accessibility.local\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 14:54+1000\n"
+"POT-Creation-Date: 2026-12-08 15:18+1000\n"
 "PO-Revision-Date: 2026-12-01 04:27+0000\n"
 "Language-Team: \n"
 "Language: pl\n"
@@ -12,32 +12,32 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 "
 "|| n%100>=20) ? 1 : 2);\n"
 
-#: extension.js:247
+#: extension.js:272
 msgid "Screen curtain is on"
 msgstr "Kurtyna ekranu jest włączona"
 
 #. When curtain is off, shortcut output must be "screen curtain is off"
-#: extension.js:249 extension.js:277
+#: extension.js:274 extension.js:303
 msgid "Screen curtain is off"
 msgstr "Kurtyna ekranu jest wyłączona"
 
-#: extension.js:262
+#: extension.js:288
 msgid "Pointer inhibition is disabled"
 msgstr "Blokada wskaźnika jest wyłączona"
 
-#: extension.js:271
+#: extension.js:297
 msgid "Mouse cursor visible"
 msgstr "Kursor myszy widoczny"
 
-#: extension.js:273
+#: extension.js:299
 msgid "Mouse cursor hidden"
 msgstr "Kursor myszy ukryty"
 
-#: extension.js:1110
+#: extension.js:1183
 msgid "Screen curtain on"
 msgstr "Kurtyna ekranu włączona"
 
-#: extension.js:1116
+#: extension.js:1189
 msgid "Screen curtain off"
 msgstr "Kurtyna ekranu wyłączona"
 
@@ -126,57 +126,44 @@ msgid "Delete mouse visibility shortcut"
 msgstr "Usuń skrót widoczności myszy"
 
 #: prefs.js:495
-msgid "Pointer Behavior"
-msgstr "Zachowanie wskaźnika"
+msgid "Mouse Pointer Behavior"
+msgstr "Zachowanie wskaźnika myszy"
 
-#: prefs.js:496
-msgid ""
-"Configure mouse cursor hiding and safety behaviour when the curtain is active"
-msgstr ""
-"Określa ukrywanie kursora myszy i zachowanie bezpieczeństwa, gdy kurtyna "
-"jest aktywna"
+#: prefs.js:499
+msgid "Toggle Mouse Pointer"
+msgstr "Przełącz wskaźnik myszy"
 
 #: prefs.js:500
-msgid "Enable Pointer Inhibition & Custom Cursor"
-msgstr "Włącz blokadę wskaźnika i własny kursor"
-
-#: prefs.js:501
 msgid ""
-"Hides system cursor and enables custom mouse handling when curtain is active"
+"Toggles whether the Mouse Pointer is hidden or visible, useful for any "
+"problems with mouse tracking."
 msgstr ""
-"Ukrywa kursor systemowy i włącza własną obsługę myszy, gdy kurtyna jest "
-"aktywna"
-
-#: prefs.js:512
-msgid "Brightness"
-msgstr "Jasność"
-
-#: prefs.js:513
-msgid "Turn this off if you have problems with screen brightness"
-msgstr "Wyłącz tę opcję, jeśli występują problemy z jasnością ekranu"
+"Przełącza, czy wskaźnik myszy jest ukryty, czy widoczny, co przydaje się "
+"przy problemach ze śledzeniem myszy."
 
 #: prefs.js:517
-msgid "Dim Backlight with brightnessctl"
-msgstr "Przyciemnij podświetlenie za pomocą brightnessctl"
+msgid "Hardware Backlight Brightness"
+msgstr "Jasność podświetlenia sprzętowego"
 
-#: prefs.js:518
-msgid ""
-"Turns the screen backlight down to zero while the curtain is on. When off, "
-"only the black overlay hides the screen, and brightness is left alone"
+#: prefs.js:521
+msgid "Hardware Backlight Brightness Control"
+msgstr "Sterowanie jasnością podświetlenia sprzętowego"
+
+#: prefs.js:522
+msgid "Turn this off if you have problems with hardware backlight dimming."
 msgstr ""
-"Obniża podświetlenie ekranu do zera, gdy kurtyna jest włączona. Gdy jest "
-"wyłączona, ekran zasłania tylko czarna nakładka, a jasność pozostaje bez "
-"zmian"
+"Wyłącz tę opcję, jeśli występują problemy ze ściemnianiem podświetlenia "
+"sprzętowego."
 
-#: prefs.js:528
+#: prefs.js:538
 msgid "Voice Rate Settings"
 msgstr "Ustawienia szybkości mowy"
 
-#: prefs.js:532
+#: prefs.js:542
 msgid "Voice Rate Adjustment"
 msgstr "Regulacja szybkości mowy"
 
-#: prefs.js:533
+#: prefs.js:543
 msgid ""
 "Alters the speech rate of the speech dispatcher voice output using up/down "
 "arrows or page up/page down"
@@ -185,10 +172,11 @@ msgstr ""
 "klawiszami Page Up i Page Down"
 
 #. Give the slider a name for screen readers (the row title is not inherited)
-#: prefs.js:555
+#: prefs.js:565
 msgid "Voice rate"
 msgstr "Szybkość mowy"
 
-#: prefs.js:599
+#: prefs.js:609
 msgid "Press Enter to set or change shortcut"
 msgstr "Naciśnij Enter, aby ustawić lub zmienić skrót"
+

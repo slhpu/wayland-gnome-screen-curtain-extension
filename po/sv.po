@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: screen-curtain@accessibility.local\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 14:54+1000\n"
+"POT-Creation-Date: 2026-12-08 15:18+1000\n"
 "PO-Revision-Date: 2026-12-01 04:27+0000\n"
 "Language-Team: \n"
 "Language: sv\n"
@@ -11,32 +11,32 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: extension.js:247
+#: extension.js:272
 msgid "Screen curtain is on"
 msgstr "Skärmridån är på"
 
 #. When curtain is off, shortcut output must be "screen curtain is off"
-#: extension.js:249 extension.js:277
+#: extension.js:274 extension.js:303
 msgid "Screen curtain is off"
 msgstr "Skärmridån är av"
 
-#: extension.js:262
+#: extension.js:288
 msgid "Pointer inhibition is disabled"
 msgstr "Pekarspärren är inaktiverad"
 
-#: extension.js:271
+#: extension.js:297
 msgid "Mouse cursor visible"
 msgstr "Muspekaren är synlig"
 
-#: extension.js:273
+#: extension.js:299
 msgid "Mouse cursor hidden"
 msgstr "Muspekaren är dold"
 
-#: extension.js:1110
+#: extension.js:1183
 msgid "Screen curtain on"
 msgstr "Skärmridå på"
 
-#: extension.js:1116
+#: extension.js:1189
 msgid "Screen curtain off"
 msgstr "Skärmridå av"
 
@@ -125,56 +125,44 @@ msgid "Delete mouse visibility shortcut"
 msgstr "Ta bort genvägen för muspekarens synlighet"
 
 #: prefs.js:495
-msgid "Pointer Behavior"
-msgstr "Pekarbeteende"
+msgid "Mouse Pointer Behavior"
+msgstr "Muspekarens beteende"
 
-#: prefs.js:496
-msgid ""
-"Configure mouse cursor hiding and safety behaviour when the curtain is active"
-msgstr ""
-"Ställer in hur muspekaren döljs och hur skyddet fungerar när skärmridån är "
-"aktiv"
+#: prefs.js:499
+msgid "Toggle Mouse Pointer"
+msgstr "Växla muspekare"
 
 #: prefs.js:500
-msgid "Enable Pointer Inhibition & Custom Cursor"
-msgstr "Aktivera pekarspärr och egen pekare"
-
-#: prefs.js:501
 msgid ""
-"Hides system cursor and enables custom mouse handling when curtain is active"
+"Toggles whether the Mouse Pointer is hidden or visible, useful for any "
+"problems with mouse tracking."
 msgstr ""
-"Döljer systempekaren och aktiverar egen mushantering när skärmridån är aktiv"
-
-#: prefs.js:512
-msgid "Brightness"
-msgstr "Ljusstyrka"
-
-#: prefs.js:513
-msgid "Turn this off if you have problems with screen brightness"
-msgstr "Stäng av detta om du har problem med skärmens ljusstyrka"
+"Växlar om muspekaren är dold eller synlig, vilket är användbart vid "
+"problem med musspårning."
 
 #: prefs.js:517
-msgid "Dim Backlight with brightnessctl"
-msgstr "Dämpa bakgrundsbelysningen med brightnessctl"
+msgid "Hardware Backlight Brightness"
+msgstr "Ljusstyrka för maskinvarubakgrundsbelysning"
 
-#: prefs.js:518
-msgid ""
-"Turns the screen backlight down to zero while the curtain is on. When off, "
-"only the black overlay hides the screen, and brightness is left alone"
+#: prefs.js:521
+msgid "Hardware Backlight Brightness Control"
+msgstr "Styrning av ljusstyrka för maskinvarubakgrundsbelysning"
+
+#: prefs.js:522
+msgid "Turn this off if you have problems with hardware backlight dimming."
 msgstr ""
-"Sänker skärmens bakgrundsbelysning till noll medan skärmridån är på. När "
-"den är av döljer bara det svarta överlägget skärmen och ljusstyrkan lämnas "
-"orörd"
+"Stäng av detta om du har problem med nedtoning av "
+"maskinvarubakgrundsbelysning."
 
-#: prefs.js:528
+#: prefs.js:538
 msgid "Voice Rate Settings"
 msgstr "Inställningar för talhastighet"
 
-#: prefs.js:532
+#: prefs.js:542
 msgid "Voice Rate Adjustment"
 msgstr "Justering av talhastighet"
 
-#: prefs.js:533
+#: prefs.js:543
 msgid ""
 "Alters the speech rate of the speech dispatcher voice output using up/down "
 "arrows or page up/page down"
@@ -183,10 +171,11 @@ msgstr ""
 "eller Page Up och Page Down"
 
 #. Give the slider a name for screen readers (the row title is not inherited)
-#: prefs.js:555
+#: prefs.js:565
 msgid "Voice rate"
 msgstr "Talhastighet"
 
-#: prefs.js:599
+#: prefs.js:609
 msgid "Press Enter to set or change shortcut"
 msgstr "Tryck på Enter för att ange eller ändra genvägen"
+

@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: screen-curtain@accessibility.local\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 14:54+1000\n"
+"POT-Creation-Date: 2026-12-08 15:18+1000\n"
 "PO-Revision-Date: 2026-12-01 06:28+0000\n"
 "Language-Team: \n"
 "Language: hi\n"
@@ -11,32 +11,32 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: extension.js:247
+#: extension.js:272
 msgid "Screen curtain is on"
 msgstr "स्क्रीन कर्टेन चालू है"
 
 #. When curtain is off, shortcut output must be "screen curtain is off"
-#: extension.js:249 extension.js:277
+#: extension.js:274 extension.js:303
 msgid "Screen curtain is off"
 msgstr "स्क्रीन कर्टेन बंद है"
 
-#: extension.js:262
+#: extension.js:288
 msgid "Pointer inhibition is disabled"
 msgstr "पॉइंटर रोकना बंद है"
 
-#: extension.js:271
+#: extension.js:297
 msgid "Mouse cursor visible"
 msgstr "माउस कर्सर दिखाई दे रहा है"
 
-#: extension.js:273
+#: extension.js:299
 msgid "Mouse cursor hidden"
 msgstr "माउस कर्सर छिपा हुआ है"
 
-#: extension.js:1110
+#: extension.js:1183
 msgid "Screen curtain on"
 msgstr "स्क्रीन कर्टेन चालू"
 
-#: extension.js:1116
+#: extension.js:1189
 msgid "Screen curtain off"
 msgstr "स्क्रीन कर्टेन बंद"
 
@@ -120,53 +120,43 @@ msgid "Delete mouse visibility shortcut"
 msgstr "माउस दृश्यता शॉर्टकट हटाएं"
 
 #: prefs.js:495
-msgid "Pointer Behavior"
-msgstr "पॉइंटर व्यवहार"
+msgid "Mouse Pointer Behavior"
+msgstr "माउस पॉइंटर व्यवहार"
 
-#: prefs.js:496
-msgid ""
-"Configure mouse cursor hiding and safety behaviour when the curtain is active"
-msgstr "स्क्रीन कर्टेन चालू होने पर माउस कर्सर छिपाने और सुरक्षा व्यवहार की सेटिंग करता है"
+#: prefs.js:499
+msgid "Toggle Mouse Pointer"
+msgstr "माउस पॉइंटर टॉगल करें"
 
 #: prefs.js:500
-msgid "Enable Pointer Inhibition & Custom Cursor"
-msgstr "पॉइंटर रोकना और कस्टम कर्सर चालू करें"
-
-#: prefs.js:501
 msgid ""
-"Hides system cursor and enables custom mouse handling when curtain is active"
+"Toggles whether the Mouse Pointer is hidden or visible, useful for any "
+"problems with mouse tracking."
 msgstr ""
-"स्क्रीन कर्टेन चालू होने पर सिस्टम कर्सर छिपाता है और कस्टम माउस नियंत्रण चालू करता है"
-
-#: prefs.js:512
-msgid "Brightness"
-msgstr "चमक"
-
-#: prefs.js:513
-msgid "Turn this off if you have problems with screen brightness"
-msgstr "यदि आपको स्क्रीन की चमक में समस्या आती है, तो इसे बंद करें"
+"यह टॉगल करता है कि माउस पॉइंटर छिपा हुआ है या दिखाई दे रहा है, जो माउस "
+"ट्रैकिंग की किसी भी समस्या में उपयोगी है।"
 
 #: prefs.js:517
-msgid "Dim Backlight with brightnessctl"
-msgstr "brightnessctl के साथ बैकलाइट धुंधली करें"
+msgid "Hardware Backlight Brightness"
+msgstr "हार्डवेयर बैकलाइट चमक"
 
-#: prefs.js:518
-msgid ""
-"Turns the screen backlight down to zero while the curtain is on. When off, "
-"only the black overlay hides the screen, and brightness is left alone"
+#: prefs.js:521
+msgid "Hardware Backlight Brightness Control"
+msgstr "हार्डवेयर बैकलाइट चमक नियंत्रण"
+
+#: prefs.js:522
+msgid "Turn this off if you have problems with hardware backlight dimming."
 msgstr ""
-"स्क्रीन कर्टेन चालू रहने पर स्क्रीन बैकलाइट को शून्य तक कम करता है। बंद होने "
-"पर केवल काला ओवरले स्क्रीन को छिपाता है और चमक में कोई बदलाव नहीं होता"
+"यदि आपको हार्डवेयर बैकलाइट डिमिंग में कोई समस्या आ रही है, तो इसे बंद करें।"
 
-#: prefs.js:528
+#: prefs.js:538
 msgid "Voice Rate Settings"
 msgstr "आवाज़ की गति सेटिंग्स"
 
-#: prefs.js:532
+#: prefs.js:542
 msgid "Voice Rate Adjustment"
 msgstr "आवाज़ की गति समायोजन"
 
-#: prefs.js:533
+#: prefs.js:543
 msgid ""
 "Alters the speech rate of the speech dispatcher voice output using up/down "
 "arrows or page up/page down"
@@ -175,10 +165,11 @@ msgstr ""
 "बदलता है"
 
 #. Give the slider a name for screen readers (the row title is not inherited)
-#: prefs.js:555
+#: prefs.js:565
 msgid "Voice rate"
 msgstr "आवाज़ की गति"
 
-#: prefs.js:599
+#: prefs.js:609
 msgid "Press Enter to set or change shortcut"
 msgstr "शॉर्टकट सेट करने या बदलने के लिए Enter दबाएं"
+

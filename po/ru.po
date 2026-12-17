@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: screen-curtain@accessibility.local\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 14:54+1000\n"
+"POT-Creation-Date: 2026-12-08 15:18+1000\n"
 "PO-Revision-Date: 2026-12-01 03:56+0000\n"
 "Language-Team: \n"
 "Language: ru\n"
@@ -12,32 +12,32 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: extension.js:247
+#: extension.js:272
 msgid "Screen curtain is on"
 msgstr "Экранная шторка включена"
 
 #. When curtain is off, shortcut output must be "screen curtain is off"
-#: extension.js:249 extension.js:277
+#: extension.js:274 extension.js:303
 msgid "Screen curtain is off"
 msgstr "Экранная шторка выключена"
 
-#: extension.js:262
+#: extension.js:288
 msgid "Pointer inhibition is disabled"
 msgstr "Блокировка указателя отключена"
 
-#: extension.js:271
+#: extension.js:297
 msgid "Mouse cursor visible"
 msgstr "Курсор мыши виден"
 
-#: extension.js:273
+#: extension.js:299
 msgid "Mouse cursor hidden"
 msgstr "Курсор мыши скрыт"
 
-#: extension.js:1110
+#: extension.js:1183
 msgid "Screen curtain on"
 msgstr "Экранная шторка включена"
 
-#: extension.js:1116
+#: extension.js:1189
 msgid "Screen curtain off"
 msgstr "Экранная шторка выключена"
 
@@ -125,55 +125,44 @@ msgid "Delete mouse visibility shortcut"
 msgstr "Удалить сочетание клавиш для видимости мыши"
 
 #: prefs.js:495
-msgid "Pointer Behavior"
-msgstr "Поведение указателя"
+msgid "Mouse Pointer Behavior"
+msgstr "Поведение указателя мыши"
 
-#: prefs.js:496
-msgid ""
-"Configure mouse cursor hiding and safety behaviour when the curtain is active"
-msgstr ""
-"Настройка скрытия курсора мыши и защитного поведения при активной шторке"
+#: prefs.js:499
+msgid "Toggle Mouse Pointer"
+msgstr "Переключить указатель мыши"
 
 #: prefs.js:500
-msgid "Enable Pointer Inhibition & Custom Cursor"
-msgstr "Включить блокировку указателя и собственный курсор"
-
-#: prefs.js:501
 msgid ""
-"Hides system cursor and enables custom mouse handling when curtain is active"
+"Toggles whether the Mouse Pointer is hidden or visible, useful for any "
+"problems with mouse tracking."
 msgstr ""
-"Скрывает системный курсор и включает собственную обработку мыши, когда "
-"шторка активна"
-
-#: prefs.js:512
-msgid "Brightness"
-msgstr "Яркость"
-
-#: prefs.js:513
-msgid "Turn this off if you have problems with screen brightness"
-msgstr "Отключите этот параметр, если возникают проблемы с яркостью экрана"
+"Переключает, скрыт или виден указатель мыши, что полезно при проблемах с "
+"отслеживанием мыши."
 
 #: prefs.js:517
-msgid "Dim Backlight with brightnessctl"
-msgstr "Приглушать подсветку с помощью brightnessctl"
+msgid "Hardware Backlight Brightness"
+msgstr "Яркость аппаратной подсветки"
 
-#: prefs.js:518
-msgid ""
-"Turns the screen backlight down to zero while the curtain is on. When off, "
-"only the black overlay hides the screen, and brightness is left alone"
+#: prefs.js:521
+msgid "Hardware Backlight Brightness Control"
+msgstr "Управление яркостью аппаратной подсветки"
+
+#: prefs.js:522
+msgid "Turn this off if you have problems with hardware backlight dimming."
 msgstr ""
-"Снижает подсветку экрана до нуля, пока шторка включена. Когда она "
-"выключена, экран скрывает только чёрное наложение, а яркость не изменяется"
+"Отключите этот параметр, если возникают проблемы с затемнением аппаратной "
+"подсветки."
 
-#: prefs.js:528
+#: prefs.js:538
 msgid "Voice Rate Settings"
 msgstr "Настройки скорости речи"
 
-#: prefs.js:532
+#: prefs.js:542
 msgid "Voice Rate Adjustment"
 msgstr "Регулировка скорости речи"
 
-#: prefs.js:533
+#: prefs.js:543
 msgid ""
 "Alters the speech rate of the speech dispatcher voice output using up/down "
 "arrows or page up/page down"
@@ -182,10 +171,11 @@ msgstr ""
 "клавишами Page Up и Page Down"
 
 #. Give the slider a name for screen readers (the row title is not inherited)
-#: prefs.js:555
+#: prefs.js:565
 msgid "Voice rate"
 msgstr "Скорость речи"
 
-#: prefs.js:599
+#: prefs.js:609
 msgid "Press Enter to set or change shortcut"
 msgstr "Нажмите Enter, чтобы задать или изменить сочетание клавиш"
+
