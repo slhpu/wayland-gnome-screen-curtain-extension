@@ -492,7 +492,7 @@ export default class ScreenCurtainPreferences extends ExtensionPreferences {
 
         const inhibitionRow = new Adw.ActionRow({
             title: _('Toggle Mouse Pointer'),
-            subtitle: _('Toggles whether the Mouse Pointer is hidden or visible while the curtain is active, useful for any problems with mouse tracking. Toggle using this switch, or the above keybind if set')
+            subtitle: _('Toggles whether the Mouse Pointer is hidden or visible while the curtain is active, useful for any problems with mouse tracking. While this switch is enabled, the above keybind acts as a quick toggle. If this switch is disabled, then the Mouse Pointer will always be visible.')
         });
 
         // Two-way binding between the switch and the GSettings boolean
