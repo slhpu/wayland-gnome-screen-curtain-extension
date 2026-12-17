@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-05 14:54+1000\n"
+"POT-Creation-Date: 2026-12-08 15:18+1000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,32 +17,32 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: extension.js:247
+#: extension.js:272
 msgid "Screen curtain is on"
 msgstr ""
 
 #. When curtain is off, shortcut output must be "screen curtain is off"
-#: extension.js:249 extension.js:277
+#: extension.js:274 extension.js:303
 msgid "Screen curtain is off"
 msgstr ""
 
-#: extension.js:262
+#: extension.js:288
 msgid "Pointer inhibition is disabled"
 msgstr ""
 
-#: extension.js:271
+#: extension.js:297
 msgid "Mouse cursor visible"
 msgstr ""
 
-#: extension.js:273
+#: extension.js:299
 msgid "Mouse cursor hidden"
 msgstr ""
 
-#: extension.js:1110
+#: extension.js:1183
 msgid "Screen curtain on"
 msgstr ""
 
-#: extension.js:1116
+#: extension.js:1189
 msgid "Screen curtain off"
 msgstr ""
 
@@ -126,60 +126,50 @@ msgid "Delete mouse visibility shortcut"
 msgstr ""
 
 #: prefs.js:495
-msgid "Pointer Behavior"
+msgid "Mouse Pointer Behavior"
 msgstr ""
 
-#: prefs.js:496
-msgid ""
-"Configure mouse cursor hiding and safety behaviour when the curtain is active"
+#: prefs.js:499
+msgid "Toggle Mouse Pointer"
 msgstr ""
 
 #: prefs.js:500
-msgid "Enable Pointer Inhibition & Custom Cursor"
-msgstr ""
-
-#: prefs.js:501
 msgid ""
-"Hides system cursor and enables custom mouse handling when curtain is active"
-msgstr ""
-
-#: prefs.js:512
-msgid "Brightness"
-msgstr ""
-
-#: prefs.js:513
-msgid "Turn this off if you have problems with screen brightness"
+"Toggles whether the Mouse Pointer is hidden or visible, useful for any "
+"problems with mouse tracking."
 msgstr ""
 
 #: prefs.js:517
-msgid "Dim Backlight with brightnessctl"
+msgid "Hardware Backlight Brightness"
 msgstr ""
 
-#: prefs.js:518
-msgid ""
-"Turns the screen backlight down to zero while the curtain is on. When off, "
-"only the black overlay hides the screen, and brightness is left alone"
+#: prefs.js:521
+msgid "Hardware Backlight Brightness Control"
 msgstr ""
 
-#: prefs.js:528
+#: prefs.js:522
+msgid "Turn this off if you have problems with hardware backlight dimming."
+msgstr ""
+
+#: prefs.js:538
 msgid "Voice Rate Settings"
 msgstr ""
 
-#: prefs.js:532
+#: prefs.js:542
 msgid "Voice Rate Adjustment"
 msgstr ""
 
-#: prefs.js:533
+#: prefs.js:543
 msgid ""
 "Alters the speech rate of the speech dispatcher voice output using up/down "
 "arrows or page up/page down"
 msgstr ""
 
 #. Give the slider a name for screen readers (the row title is not inherited)
-#: prefs.js:555
+#: prefs.js:565
 msgid "Voice rate"
 msgstr ""
 
-#: prefs.js:599
+#: prefs.js:609
 msgid "Press Enter to set or change shortcut"
 msgstr ""
